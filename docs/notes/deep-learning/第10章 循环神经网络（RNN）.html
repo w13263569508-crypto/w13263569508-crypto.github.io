@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="1. 为什么需要循环神经网络？ 前面学习的模型： MLP CNN 都有一个共同特点： 输入之间通常被认为是相互独立的。 例如： MLP： 输入： 年龄、收入、地区 ↓ 预测： 是否购买 CNN： 输入： 图片像素 ↓ 预测： 图片类别 但是">
+<title>第10章 循环神经网络（RNN） · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details open><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html" aria-current="page">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details open><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html" aria-current="page">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../deep-learning.html">深度学习</a></div><h1>第10章 循环神经网络（RNN）</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">1. 为什么需要循环神经网络？</a></li><li><a href="#2-rnn-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3">2. RNN 的核心思想</a></li><li><a href="#3-%E4%BB%80%E4%B9%88%E6%98%AF%E9%9A%90%E8%97%8F%E7%8A%B6%E6%80%81-hidden-state">3. 什么是隐藏状态（Hidden State）？</a></li><li><a href="#4-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AB%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">4. 为什么叫循环神经网络？</a></li><li><a href="#5-rnn-%E7%9A%84%E5%8F%82%E6%95%B0%E5%85%B1%E4%BA%AB">5. RNN 的参数共享</a></li><li><a href="#6-rnn-%E7%9A%84%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E5%BD%A2%E5%BC%8F">6. RNN 的输入输出形式</a></li><li><a href="#6-1-%E5%A4%9A%E5%AF%B9%E4%B8%80-many-to-one">6.1 多对一（Many to One）</a></li><li><a href="#6-2-%E4%B8%80%E5%AF%B9%E5%A4%9A-one-to-many">6.2 一对多（One to Many）</a></li><li><a href="#6-3-%E5%A4%9A%E5%AF%B9%E5%A4%9A-many-to-many">6.3 多对多（Many to Many）</a></li><li><a href="#7-rnn-%E7%9A%84%E8%AE%AD%E7%BB%83-bptt">7. RNN 的训练：BPTT</a></li><li><a href="#8-rnn-%E6%9C%80%E5%A4%A7%E7%9A%84%E9%97%AE%E9%A2%98-%E9%95%BF%E6%9C%9F%E4%BE%9D%E8%B5%96">8. RNN 最大的问题：长期依赖</a></li><li><a href="#9-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E5%87%BA%E7%8E%B0%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1">9. 为什么会出现梯度消失？</a></li><li><a href="#10-%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1">10. 梯度消失</a></li><li><a href="#11-%E6%A2%AF%E5%BA%A6%E7%88%86%E7%82%B8">11. 梯度爆炸</a></li><li><a href="#12-%E6%A2%AF%E5%BA%A6%E8%A3%81%E5%89%AA-gradient-clipping">12. 梯度裁剪（Gradient Clipping）</a></li><li><a href="#13-rnn-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%94%B9%E8%BF%9B">13. RNN 为什么需要改进？</a></li><li><a href="#14-rnn-%E4%B8%8E-cnn-%E7%9A%84%E5%8C%BA%E5%88%AB">14. RNN 与 CNN 的区别</a></li><li><a href="#cnn">CNN</a></li><li><a href="#rnn">RNN</a></li><li><a href="#15-rnn-%E4%B8%8E-mlp-%E7%9A%84%E5%8C%BA%E5%88%AB">15. RNN 与 MLP 的区别</a></li><li><a href="#16-rnn-%E6%A0%B8%E5%BF%83%E6%80%BB%E7%BB%93">16. RNN 核心总结</a></li><li><a href="#rnn-%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98">RNN 解决的问题</a></li><li><a href="#rnn-%E6%A0%B8%E5%BF%83%E5%85%AC%E5%BC%8F">RNN 核心公式</a></li><li><a href="#hidden-state">Hidden State</a></li><li><a href="#rnn-%E8%AE%AD%E7%BB%83">RNN 训练</a></li><li><a href="#rnn-%E9%97%AE%E9%A2%98">RNN 问题</a></li><li><a href="#17-%E5%BD%93%E5%89%8D%E9%98%B6%E6%AE%B5%E9%9C%80%E8%A6%81%E6%8E%8C%E6%8F%A1">17. 当前阶段需要掌握</a></li></ul></details><article class="prose"><h2 id="1-为什么需要循环神经网络">1. 为什么需要循环神经网络？</h2>
+<p>前面学习的模型：</p>
+<ul>
+<li>MLP</li>
+<li>CNN</li>
+</ul>
+<p>都有一个共同特点：</p>
+<blockquote>
+<p>输入之间通常被认为是相互独立的。</p>
+</blockquote>
+<p>例如：</p>
+<p>MLP：</p>
+<p>输入：</p>
+<p>年龄、收入、地区</p>
+<p>↓</p>
+<p>预测：</p>
+<p>是否购买</p>
+<p>CNN：</p>
+<p>输入：</p>
+<p>图片像素</p>
+<p>↓</p>
+<p>预测：</p>
+<p>图片类别</p>
+<p>但是现实中有很多数据具有：</p>
+<blockquote>
+<p>顺序关系。</p>
+</blockquote>
+<p>例如：</p>
+<p>文本：</p>
+<pre tabindex="0"><code>我 喜欢 吃 苹果
+</code></pre>
+<p>语音：</p>
+<pre tabindex="0"><code>前面的声音会影响后面的声音
+</code></pre>
+<p>时间序列：</p>
+<pre tabindex="0"><code>昨天的天气影响今天
+</code></pre>
+<p>股票：</p>
+<pre tabindex="0"><code>前面的价格影响后续走势
+</code></pre>
+<p>这些数据叫：</p>
+<blockquote>
+<p>序列数据（Sequence Data）。</p>
+</blockquote>
+<p>因此需要：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>N</mi><mi>N</mi><mo stretchy="false">(</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>t</mi><mtext> </mtext><mi>N</mi><mi>e</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>l</mi><mtext> </mtext><mi>N</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>o</mi><mi>r</mi><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">RNN(Recurrent\ Neural\ Network)</annotation></semantics></math></span></div>
+<p>循环神经网络。</p>
+<hr/>
+<h2 id="2-rnn-的核心思想">2. RNN 的核心思想</h2>
+<p>RNN 最大的特点：</p>
+<blockquote>
+<p>当前计算不仅看当前输入，还会参考过去的信息。</p>
+</blockquote>
+<p>普通神经网络：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>W</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(Wx_t+b)</annotation></semantics></math></span></div>
+<p>只考虑当前输入：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_t</annotation></semantics></math></span></div>
+<hr/>
+<p>RNN：</p>
+<p>加入上一时刻状态：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mi>x</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(W_xx_t+W_hh_{t-1}+b)</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_t</annotation></semantics></math></span>：当前输入</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{t-1}</annotation></semantics></math></span>：上一时刻隐藏状态</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span>：当前隐藏状态</li>
+</ul>
+<p>简单理解：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>当前信息</mtext><mo>+</mo><mtext>历史信息</mtext><mo>→</mo><mtext>新的记忆</mtext></mrow><annotation encoding="application/x-tex">当前信息+历史信息
+\rightarrow
+新的记忆</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="3-什么是隐藏状态-hidden-state">3. 什么是隐藏状态（Hidden State）？</h2>
+<p>RNN 中最重要的概念：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span></div>
+<p>叫：</p>
+<blockquote>
+<p>隐藏状态。</p>
+</blockquote>
+<p>它可以理解成：</p>
+<blockquote>
+<p>模型截至当前时刻，对之前所有信息的总结。</p>
+</blockquote>
+<p>例如一句话：</p>
+<pre tabindex="0"><code>我 今天 很 开心
+</code></pre>
+<p>处理过程：</p>
+<p>第1步：</p>
+<p>输入：</p>
+<pre tabindex="0"><code>我
+</code></pre>
+<p>得到：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">h_1</annotation></semantics></math></span></div>
+<p>表示：</p>
+<p>"我"的信息。</p>
+<hr/>
+<p>第2步：</p>
+<p>输入：</p>
+<pre tabindex="0"><code>今天
+</code></pre>
+<p>结合：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">h_1</annotation></semantics></math></span></div>
+<p>得到：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">h_2</annotation></semantics></math></span></div>
+<p>表示：</p>
+<p>"我今天"的信息。</p>
+<hr/>
+<p>第3步：</p>
+<p>输入：</p>
+<pre tabindex="0"><code>很
+</code></pre>
+<p>结合：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">h_2</annotation></semantics></math></span></div>
+<p>得到：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">h_3</annotation></semantics></math></span></div>
+<p>表示：</p>
+<p>"我今天很"的信息。</p>
+<hr/>
+<p>所以：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span></div>
+<p>就是：</p>
+<blockquote>
+<p>当前时间点之前所有信息的压缩表示。</p>
+</blockquote>
+<hr/>
+<h2 id="4-为什么叫循环神经网络">4. 为什么叫循环神经网络？</h2>
+<p>因为：</p>
+<p>上一时刻的状态会传递到下一时刻。</p>
+<p>展开后：</p>
+<pre tabindex="0"><code>x1        x2        x3        x4
+
+↓         ↓         ↓         ↓
+
+h1  ---&gt;  h2  ---&gt;  h3  ---&gt;  h4
+</code></pre>
+<p>每一步：</p>
+<p>都会使用：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{t-1}</annotation></semantics></math></span></div>
+<p>计算：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span></div>
+<p>所以信息会沿时间方向循环传递。</p>
+<p>这就是：</p>
+<p>Recurrent：</p>
+<blockquote>
+<p>循环。</p>
+</blockquote>
+<hr/>
+<h2 id="5-rnn-的参数共享">5. RNN 的参数共享</h2>
+<p>RNN 一个重要特点：</p>
+<blockquote>
+<p>不同时间步使用同一套参数。</p>
+</blockquote>
+<p>例如：</p>
+<p>处理一句话：</p>
+<pre tabindex="0"><code>我 今天 很 开心
+</code></pre>
+<p>不是：</p>
+<p>第一个词：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W_1</annotation></semantics></math></span></div>
+<p>第二个词：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">W_2</annotation></semantics></math></span></div>
+<p>第三个词：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">W_3</annotation></semantics></math></span></div>
+<p>而是：</p>
+<p>所有时间：</p>
+<p>使用同一个：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>x</mi></msub><mo separator="true">,</mo><msub><mi>W</mi><mi>h</mi></msub><mo separator="true">,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">W_x,W_h,b</annotation></semantics></math></span></div>
+<p>这样：</p>
+<p>无论一句话多长：</p>
+<p>模型参数数量不会无限增加。</p>
+<hr/>
+<h2 id="6-rnn-的输入输出形式">6. RNN 的输入输出形式</h2>
+<p>RNN 可以根据任务设计不同结构。</p>
+<hr/>
+<h2 id="6-1-多对一-many-to-one">6.1 多对一（Many to One）</h2>
+<p>多个输入：</p>
+<p>得到一个输出。</p>
+<p>例如：</p>
+<p>情感分析：</p>
+<pre tabindex="0"><code>这 部 电影 非常 好看
+</code></pre>
+<p>输入：</p>
+<p>多个词。</p>
+<p>输出：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>正面</mtext><mi mathvariant="normal">/</mi><mtext>负面</mtext></mrow><annotation encoding="application/x-tex">正面/负面</annotation></semantics></math></span></div>
+<p>结构：</p>
+<pre tabindex="0"><code>x1 → x2 → x3 → x4
+
+                ↓
+
+                y
+</code></pre>
+<hr/>
+<h2 id="6-2-一对多-one-to-many">6.2 一对多（One to Many）</h2>
+<p>一个输入：</p>
+<p>生成多个输出。</p>
+<p>例如：</p>
+<p>图片描述：</p>
+<p>输入：</p>
+<p>图片</p>
+<p>输出：</p>
+<pre tabindex="0"><code>一
+只
+猫
+在
+睡觉
+</code></pre>
+<hr/>
+<h2 id="6-3-多对多-many-to-many">6.3 多对多（Many to Many）</h2>
+<p>每个输入对应一个输出。</p>
+<p>例如：</p>
+<p>词性标注：</p>
+<pre tabindex="0"><code>我   喜欢   苹果
+
+名词 动词  名词
+</code></pre>
+<hr/>
+<h2 id="7-rnn-的训练-bptt">7. RNN 的训练：BPTT</h2>
+<p>普通神经网络：</p>
+<p>反向传播：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>a</mi><mi>c</mi><mi>k</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>p</mi><mi>a</mi><mi>g</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">Backpropagation</annotation></semantics></math></span></div>
+<p>RNN：</p>
+<p>由于存在时间展开：</p>
+<p>因此叫：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>P</mi><mi>T</mi><mi>T</mi><mo stretchy="false">(</mo><mi>B</mi><mi>a</mi><mi>c</mi><mi>k</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>p</mi><mi>a</mi><mi>g</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mtext> </mtext><mi>T</mi><mi>h</mi><mi>r</mi><mi>o</mi><mi>u</mi><mi>g</mi><mi>h</mi><mtext> </mtext><mi>T</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">BPTT(Backpropagation\ Through\ Time)</annotation></semantics></math></span></div>
+<p>中文：</p>
+<blockquote>
+<p>时间反向传播。</p>
+</blockquote>
+<hr/>
+<p>例如：</p>
+<p>前向：</p>
+<pre tabindex="0"><code>h1 → h2 → h3 → h4 → Loss
+</code></pre>
+<p>反向：</p>
+<pre tabindex="0"><code>Loss → h4 → h3 → h2 → h1
+</code></pre>
+<p>本质：</p>
+<p>仍然是：</p>
+<blockquote>
+<p>反向传播。</p>
+</blockquote>
+<p>只是：</p>
+<p>把 RNN 按时间展开。</p>
+<hr/>
+<h2 id="8-rnn-最大的问题-长期依赖">8. RNN 最大的问题：长期依赖</h2>
+<p>理论上：</p>
+<p>RNN 可以记住很久以前的信息。</p>
+<p>例如：</p>
+<pre tabindex="0"><code>我出生在中国，
+后来去了美国，
+工作了很多年，
+我的母语是____。
+</code></pre>
+<p>模型应该记住：</p>
+<p>中国。</p>
+<p>但是：</p>
+<p>中间经过很多时间步：</p>
+<pre tabindex="0"><code>中国
+  ↓
+ h1
+  ↓
+ h2
+  ↓
+ h3
+  ↓
+ ...
+  ↓
+ h100
+</code></pre>
+<p>信息可能逐渐消失。</p>
+<p>这个问题叫：</p>
+<blockquote>
+<p>长期依赖问题（Long Term Dependency）。</p>
+</blockquote>
+<hr/>
+<h2 id="9-为什么会出现梯度消失">9. 为什么会出现梯度消失？</h2>
+<p>训练时：</p>
+<p>需要反向传播。</p>
+<p>例如：</p>
+<pre tabindex="0"><code>Loss
+
+  ↓
+
+h100
+
+  ↓
+
+h99
+
+  ↓
+
+h98
+
+  ↓
+
+...
+
+  ↓
+
+h1
+</code></pre>
+<p>梯度需要经过很多层。</p>
+<p>根据链式法则：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>L</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>h</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mo>∏</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi>h</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial Loss}{\partial h_1}
+=
+\prod
+\frac{\partial h_t}{\partial h_{t-1}}</annotation></semantics></math></span></div>
+<p>也就是：</p>
+<p>很多梯度连续相乘。</p>
+<hr/>
+<h2 id="10-梯度消失">10. 梯度消失</h2>
+<p>如果每一步梯度：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0.5</annotation></semantics></math></span></div>
+<p>经过很多次：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>0.5</mn><mn>100</mn></msup></mrow><annotation encoding="application/x-tex">0.5^{100}</annotation></semantics></math></span></div>
+<p>会接近：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span></div>
+<p>导致：</p>
+<p>梯度越来越小。</p>
+<p>最终：</p>
+<p>前面的参数几乎无法更新。</p>
+<p>这叫：</p>
+<blockquote>
+<p>梯度消失。</p>
+</blockquote>
+<hr/>
+<h2 id="11-梯度爆炸">11. 梯度爆炸</h2>
+<p>相反：</p>
+<p>如果每一步：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span></div>
+<p>那么：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mn>100</mn></msup></mrow><annotation encoding="application/x-tex">2^{100}</annotation></semantics></math></span></div>
+<p>会非常巨大。</p>
+<p>导致：</p>
+<ul>
+<li>参数更新过大</li>
+<li>模型不稳定</li>
+</ul>
+<p>这叫：</p>
+<blockquote>
+<p>梯度爆炸。</p>
+</blockquote>
+<hr/>
+<h2 id="12-梯度裁剪-gradient-clipping">12. 梯度裁剪（Gradient Clipping）</h2>
+<p>梯度爆炸可以通过：</p>
+<p>限制梯度大小。</p>
+<p>例如：</p>
+<p>如果：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mn>10000</mn></mrow><annotation encoding="application/x-tex">g=10000</annotation></semantics></math></span></div>
+<p>设置最大值：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">c=5</annotation></semantics></math></span></div>
+<p>那么：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">g=5</annotation></semantics></math></span></div>
+<p>防止参数更新过大。</p>
+<p>但是：</p>
+<p>梯度裁剪主要解决：</p>
+<blockquote>
+<p>梯度爆炸。</p>
+</blockquote>
+<p>对于：</p>
+<blockquote>
+<p>梯度消失</p>
+</blockquote>
+<p>帮助有限。</p>
+<hr/>
+<h2 id="13-rnn-为什么需要改进">13. RNN 为什么需要改进？</h2>
+<p>普通 RNN：</p>
+<p>每一步：</p>
+<pre tabindex="0"><code>旧状态
+   +
+当前输入
+   ↓
+重新计算
+</code></pre>
+<p>问题：</p>
+<p>重要信息可能被不断覆盖。</p>
+<p>例如：</p>
+<p>很久以前的信息：</p>
+<pre tabindex="0"><code>中国
+</code></pre>
+<p>经过很多次：</p>
+<pre tabindex="0"><code>更新
+更新
+更新
+</code></pre>
+<p>可能消失。</p>
+<p>所以需要一种机制：</p>
+<blockquote>
+<p>自动决定哪些信息保留，哪些信息遗忘。</p>
+</blockquote>
+<p>这就是：</p>
+<p>门控循环神经网络。</p>
+<p>包括：</p>
+<ul>
+<li>GRU</li>
+<li>LSTM</li>
+</ul>
+<hr/>
+<h2 id="14-rnn-与-cnn-的区别">14. RNN 与 CNN 的区别</h2>
+<h2 id="cnn">CNN</h2>
+<p>主要处理：</p>
+<p>空间关系。</p>
+<p>例如：</p>
+<p>图片：</p>
+<pre tabindex="0"><code>像素
+ ↓
+边缘
+ ↓
+形状
+</code></pre>
+<p>关注：</p>
+<blockquote>
+<p>哪里有什么。</p>
+</blockquote>
+<hr/>
+<h2 id="rnn">RNN</h2>
+<p>主要处理：</p>
+<p>时间关系。</p>
+<p>例如：</p>
+<p>文本：</p>
+<pre tabindex="0"><code>前面的词
+      ↓
+后面的词
+</code></pre>
+<p>关注：</p>
+<blockquote>
+<p>前后顺序。</p>
+</blockquote>
+<hr/>
+<h2 id="15-rnn-与-mlp-的区别">15. RNN 与 MLP 的区别</h2>
+<p>MLP：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h=f(Wx+b)</annotation></semantics></math></span></div>
+<p>每次输入独立。</p>
+<hr/>
+<p>RNN：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mi>x</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(W_xx_t+W_hh_{t-1}+b)</annotation></semantics></math></span></div>
+<p>增加：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{t-1}</annotation></semantics></math></span></div>
+<p>拥有：</p>
+<blockquote>
+<p>记忆能力。</p>
+</blockquote>
+<hr/>
+<h2 id="16-rnn-核心总结">16. RNN 核心总结</h2>
+<h2 id="rnn-解决的问题">RNN 解决的问题</h2>
+<p>普通神经网络无法处理：</p>
+<blockquote>
+<p>有顺序关系的数据。</p>
+</blockquote>
+<p>例如：</p>
+<ul>
+<li>文本</li>
+<li>语音</li>
+<li>时间序列</li>
+</ul>
+<hr/>
+<h2 id="rnn-核心公式">RNN 核心公式</h2>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mi>x</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(W_xx_t+W_hh_{t-1}+b)</annotation></semantics></math></span></div>
+<p>含义：</p>
+<p>当前状态：</p>
+<p>=</p>
+<p>当前输入</p>
+<ul>
+<li></li>
+</ul>
+<p>过去记忆</p>
+<hr/>
+<h2 id="hidden-state">Hidden State</h2>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span></div>
+<p>表示：</p>
+<blockquote>
+<p>当前时间点之前所有信息的压缩表示。</p>
+</blockquote>
+<hr/>
+<h2 id="rnn-训练">RNN 训练</h2>
+<p>使用：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>P</mi><mi>T</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">BPTT</annotation></semantics></math></span></div>
+<p>即：</p>
+<p>时间展开后的反向传播。</p>
+<hr/>
+<h2 id="rnn-问题">RNN 问题</h2>
+<p>长序列：</p>
+<p>↓</p>
+<p>梯度连续相乘</p>
+<p>↓</p>
+<p>梯度消失 / 爆炸</p>
+<p>↓</p>
+<p>难以学习长期依赖。</p>
+<hr/>
+<h2 id="17-当前阶段需要掌握">17. 当前阶段需要掌握</h2>
+<p>必须理解：</p>
+<ul>
+<li>为什么需要 RNN</li>
+<li>RNN 如何保存历史信息</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span> 的含义</li>
+<li>RNN 为什么叫循环</li>
+<li>参数共享</li>
+<li>BPTT 的思想</li>
+<li>长期依赖问题</li>
+</ul>
+<p>知道即可：</p>
+<ul>
+<li>梯度具体推导</li>
+<li>BPTT 数学证明</li>
+<li>偏导展开过程</li>
+</ul>
+<p>下一步学习：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>N</mi><mi>N</mi><mo>→</mo><mi>G</mi><mi>R</mi><mi>U</mi><mi mathvariant="normal">/</mi><mi>L</mi><mi>S</mi><mi>T</mi><mi>M</mi><mo>→</mo><mi>A</mi><mi>t</mi><mi>t</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>→</mo><mi>T</mi><mi>r</mi><mi>a</mi><mi>n</mi><mi>s</mi><mi>f</mi><mi>o</mi><mi>r</mi><mi>m</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">RNN
+\rightarrow
+GRU/LSTM
+\rightarrow
+Attention
+\rightarrow
+Transformer</annotation></semantics></math></span></div>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html"><small>上一篇</small>第9章 卷积神经网络（CNN）</a><a href="../llm/transformer.html"><small>下一篇</small>Transformer 从输入到输出</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">1. 为什么需要循环神经网络？</a></li><li><a href="#2-rnn-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3">2. RNN 的核心思想</a></li><li><a href="#3-%E4%BB%80%E4%B9%88%E6%98%AF%E9%9A%90%E8%97%8F%E7%8A%B6%E6%80%81-hidden-state">3. 什么是隐藏状态（Hidden State）？</a></li><li><a href="#4-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AB%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">4. 为什么叫循环神经网络？</a></li><li><a href="#5-rnn-%E7%9A%84%E5%8F%82%E6%95%B0%E5%85%B1%E4%BA%AB">5. RNN 的参数共享</a></li><li><a href="#6-rnn-%E7%9A%84%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E5%BD%A2%E5%BC%8F">6. RNN 的输入输出形式</a></li><li><a href="#6-1-%E5%A4%9A%E5%AF%B9%E4%B8%80-many-to-one">6.1 多对一（Many to One）</a></li><li><a href="#6-2-%E4%B8%80%E5%AF%B9%E5%A4%9A-one-to-many">6.2 一对多（One to Many）</a></li><li><a href="#6-3-%E5%A4%9A%E5%AF%B9%E5%A4%9A-many-to-many">6.3 多对多（Many to Many）</a></li><li><a href="#7-rnn-%E7%9A%84%E8%AE%AD%E7%BB%83-bptt">7. RNN 的训练：BPTT</a></li><li><a href="#8-rnn-%E6%9C%80%E5%A4%A7%E7%9A%84%E9%97%AE%E9%A2%98-%E9%95%BF%E6%9C%9F%E4%BE%9D%E8%B5%96">8. RNN 最大的问题：长期依赖</a></li><li><a href="#9-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E5%87%BA%E7%8E%B0%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1">9. 为什么会出现梯度消失？</a></li><li><a href="#10-%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1">10. 梯度消失</a></li><li><a href="#11-%E6%A2%AF%E5%BA%A6%E7%88%86%E7%82%B8">11. 梯度爆炸</a></li><li><a href="#12-%E6%A2%AF%E5%BA%A6%E8%A3%81%E5%89%AA-gradient-clipping">12. 梯度裁剪（Gradient Clipping）</a></li><li><a href="#13-rnn-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%94%B9%E8%BF%9B">13. RNN 为什么需要改进？</a></li><li><a href="#14-rnn-%E4%B8%8E-cnn-%E7%9A%84%E5%8C%BA%E5%88%AB">14. RNN 与 CNN 的区别</a></li><li><a href="#cnn">CNN</a></li><li><a href="#rnn">RNN</a></li><li><a href="#15-rnn-%E4%B8%8E-mlp-%E7%9A%84%E5%8C%BA%E5%88%AB">15. RNN 与 MLP 的区别</a></li><li><a href="#16-rnn-%E6%A0%B8%E5%BF%83%E6%80%BB%E7%BB%93">16. RNN 核心总结</a></li><li><a href="#rnn-%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98">RNN 解决的问题</a></li><li><a href="#rnn-%E6%A0%B8%E5%BF%83%E5%85%AC%E5%BC%8F">RNN 核心公式</a></li><li><a href="#hidden-state">Hidden State</a></li><li><a href="#rnn-%E8%AE%AD%E7%BB%83">RNN 训练</a></li><li><a href="#rnn-%E9%97%AE%E9%A2%98">RNN 问题</a></li><li><a href="#17-%E5%BD%93%E5%89%8D%E9%98%B6%E6%AE%B5%E9%9C%80%E8%A6%81%E6%8E%8C%E6%8F%A1">17. 当前阶段需要掌握</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>

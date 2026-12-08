@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="对应《动手学机器学习》第一部分。目标不是做数学证明题，而是建立足以继续学习逻辑斯谛回归、神经网络的底座：看得懂数据、模型、损失函数、优化与泛化之间的关系。 0. 前五章到底讲了一件什么事 机器学习可以浓缩为下面这件事： 从历史样本 (x, ">
+<title>第 1-5 章：机器学习基础复习 · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details open><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html" aria-current="page">第 1-5 章：机器学习基础复习</a></li><li><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details open><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html" aria-current="page">第 1-5 章：机器学习基础复习</a></li><li><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../math.html">数学与机器学习</a></div><h1>第 1-5 章：机器学习基础复习</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#0-%E5%89%8D%E4%BA%94%E7%AB%A0%E5%88%B0%E5%BA%95%E8%AE%B2%E4%BA%86%E4%B8%80%E4%BB%B6%E4%BB%80%E4%B9%88%E4%BA%8B">0. 前五章到底讲了一件什么事</a></li><li><a href="#1-%E7%AC%AC-1-%E7%AB%A0-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E7%9B%AE%E6%A0%87%E6%98%AF%E6%B3%9B%E5%8C%96">1. 第 1 章：机器学习的目标是泛化</a></li><li class=indent><a href="#1-1-%E6%A0%B7%E6%9C%AC-%E7%89%B9%E5%BE%81-%E6%A0%87%E7%AD%BE">1.1 样本、特征、标签</a></li><li class=indent><a href="#1-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AE%AD%E7%BB%83%E9%9B%86%E9%AB%98%E5%88%86%E4%B8%8D%E5%A4%9F">1.2 为什么训练集高分不够</a></li><li class=indent><a href="#1-3-%E5%BD%92%E7%BA%B3%E5%81%8F%E7%BD%AE-%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%B8%A6%E7%9A%84-%E5%85%88%E5%A4%A9%E5%81%87%E8%AE%BE">1.3 归纳偏置：模型自带的“先天假设”</a></li><li class=indent><a href="#1-4-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%BE%B9%E7%95%8C">1.4 机器学习的边界</a></li><li><a href="#2-%E7%AC%AC-2-%E7%AB%A0-%E6%A8%A1%E5%9E%8B%E8%AE%A1%E7%AE%97%E4%B8%8E%E4%BC%98%E5%8C%96%E7%9A%84%E6%95%B0%E5%AD%A6%E8%AF%AD%E8%A8%80">2. 第 2 章：模型计算与优化的数学语言</a></li><li class=indent><a href="#2-1-%E5%90%91%E9%87%8F-%E7%9F%A9%E9%98%B5%E4%B8%8E-shape">2.1 向量、矩阵与 shape</a></li><li class=indent><a href="#2-2-%E5%AF%BC%E6%95%B0%E5%92%8C%E6%A2%AF%E5%BA%A6-%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E5%8F%82%E6%95%B0%E8%AF%A5%E5%BE%80%E5%93%AA%E8%B0%83">2.2 导数和梯度：怎么知道参数该往哪调</a></li><li class=indent><a href="#2-3-%E5%AD%A6%E4%B9%A0%E7%8E%87%E4%B8%BA%E4%BB%80%E4%B9%88%E9%87%8D%E8%A6%81">2.3 学习率为什么重要</a></li><li class=indent><a href="#2-4-%E5%87%B8%E5%87%BD%E6%95%B0%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E7%9A%84%E4%BA%8B">2.4 凸函数告诉我们的事</a></li><li><a href="#3-%E7%AC%AC-3-%E7%AB%A0-knn---%E7%9B%B8%E4%BC%BC%E6%A0%B7%E6%9C%AC%E6%9C%89%E7%9B%B8%E4%BC%BC%E7%BB%93%E6%9E%9C">3. 第 3 章：KNN - 相似样本有相似结果</a></li><li class=indent><a href="#3-1-knn-%E5%9C%A8%E5%81%9A%E4%BB%80%E4%B9%88">3.1 KNN 在做什么</a></li><li class=indent><a href="#3-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E5%AE%9A%E8%A6%81%E7%90%86%E8%A7%A3%E6%A0%87%E5%87%86%E5%8C%96">3.2 为什么一定要理解标准化</a></li><li class=indent><a href="#3-3-k-%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E9%80%89">3.3 K 到底怎么选</a></li><li class=indent><a href="#3-4-knn-%E7%9A%84%E5%AE%9A%E4%BD%8D">3.4 KNN 的定位</a></li><li><a href="#4-%E7%AC%AC-4-%E7%AB%A0-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92---%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%AE%AD%E7%BB%83%E7%9A%84%E5%8F%82%E6%95%B0%E6%A8%A1%E5%9E%8B">4. 第 4 章：线性回归 - 第一个可训练的参数模型</a></li><li class=indent><a href="#4-1-%E6%A8%A1%E5%9E%8B%E5%BD%A2%E5%BC%8F">4.1 模型形式</a></li><li class=indent><a href="#4-2-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8-mse">4.2 损失函数为什么用 MSE</a></li><li class=indent><a href="#4-3-%E4%B8%A4%E7%A7%8D%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95">4.3 两种训练方法</a></li><li class=indent><a href="#4-4-%E4%BB%8E%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E8%BF%9E%E5%88%B0%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92">4.4 从线性回归连到逻辑斯谛回归</a></li><li><a href="#5-%E7%AC%AC-5-%E7%AB%A0-%E6%B3%9B%E5%8C%96-%E6%AD%A3%E5%88%99%E5%8C%96%E5%92%8C%E5%8F%AF%E4%BF%A1%E8%AF%84%E4%BC%B0">5. 第 5 章：泛化、正则化和可信评估</a></li><li class=indent><a href="#5-1-%E6%AC%A0%E6%8B%9F%E5%90%88-%E8%BF%87%E6%8B%9F%E5%90%88%E4%B8%8E%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE">5.1 欠拟合、过拟合与偏差-方差</a></li><li class=indent><a href="#5-2-%E6%AD%A3%E5%88%99%E5%8C%96%E5%9C%A8%E7%BA%A6%E6%9D%9F%E4%BB%80%E4%B9%88">5.2 正则化在约束什么</a></li><li class=indent><a href="#5-3-%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E5%8F%AF%E7%94%A8%E6%80%A7">5.3 特征工程与可用性</a></li><li class=indent><a href="#5-4-%E5%8F%82%E6%95%B0-%E8%B6%85%E5%8F%82%E6%95%B0%E5%92%8C%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E8%81%8C%E8%B4%A3">5.4 参数、超参数和数据集的职责</a></li><li class=indent><a href="#5-5-%E6%95%B0%E6%8D%AE%E6%B3%84%E6%BC%8F-%E6%9C%80%E5%8D%B1%E9%99%A9%E7%9A%84%E5%81%87%E9%AB%98%E5%88%86%E6%9D%A5%E6%BA%90">5.5 数据泄漏：最危险的假高分来源</a></li><li><a href="#6-%E4%BD%9C%E4%B8%BA-java-%E5%B7%A5%E7%A8%8B%E5%B8%88-%E5%BA%94%E8%AF%A5%E9%A2%9D%E5%A4%96%E5%B8%A6%E8%B5%B0%E4%BB%80%E4%B9%88">6. 作为 Java 工程师，应该额外带走什么</a></li><li><a href="#7-%E9%80%9A%E8%BF%87%E6%9C%AC%E7%AB%A0%E5%A4%8D%E4%B9%A0%E7%9A%84%E6%A0%87%E5%87%86">7. 通过本章复习的标准</a></li></ul></details><article class="prose"><blockquote>
+<p>对应《动手学机器学习》第一部分。目标不是做数学证明题，而是建立足以继续学习逻辑斯谛回归、神经网络的底座：看得懂数据、模型、损失函数、优化与泛化之间的关系。</p>
+</blockquote>
+<h2 id="0-前五章到底讲了一件什么事">0. 前五章到底讲了一件什么事</h2>
+<p>机器学习可以浓缩为下面这件事：</p>
+<pre tabindex="0"><code class="language-text">从历史样本 (x, y) 中，找一组参数 θ
+让模型 fθ(x) 的预测尽量接近 y
+同时避免只记住训练样本，而是能对新样本有效。
+</code></pre>
+<p>对应到工程过程：</p>
+<pre tabindex="0"><code class="language-text">业务目标 → 定义标签 y → 构造特征 X → 划分 train/valid/test
+→ 训练参数 → 用验证集选择方案 → 测试集最终验收 → 部署与监控
+</code></pre>
+<p>后面所有模型只是这条流程中 <code>fθ(x)</code> 的形状不同：KNN 用邻居投票，线性回归用直线，逻辑斯谛回归在线性分数外套 sigmoid，神经网络叠更多非线性层。</p>
+<hr/>
+<h2 id="1-第-1-章-机器学习的目标是泛化">1. 第 1 章：机器学习的目标是泛化</h2>
+<h3 id="1-1-样本-特征-标签">1.1 样本、特征、标签</h3>
+<p>假设要预测用户是否会流失：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用户</th>
+<th style="text-align:right">近 7 天登录次数</th>
+<th style="text-align:right">最近消费金额</th>
+<th style="text-align:right">是否流失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">199</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>一行是一个<strong>样本</strong>。</li>
+<li>登录次数、金额是<strong>特征</strong> <code>x</code>；它们是模型可以使用的输入。</li>
+<li>是否流失是<strong>标签</strong> <code>y</code>；它是希望预测的目标。</li>
+<li>特征组成矩阵 <code>X</code>，标签组成向量 <code>y</code>。</li>
+</ul>
+<p>监督学习就是给定许多 <code>(x, y)</code>，学习从 <code>x</code> 到 <code>y</code> 的映射。<code>y</code> 是离散类别叫分类；<code>y</code> 是连续数值叫回归。</p>
+<h3 id="1-2-为什么训练集高分不够">1.2 为什么训练集高分不够</h3>
+<p>如果一个模型把训练集每个用户都背下来，训练集会很准，但新用户一来就失效。这叫<strong>过拟合</strong>。真正想要的是模型学到能重复出现的模式，也就是<strong>泛化能力</strong>。</p>
+<p>可以把训练集理解为历年真题，测试集理解为真正的高考题：反复背真题答案不等于会解新题。</p>
+<h3 id="1-3-归纳偏置-模型自带的-先天假设">1.3 归纳偏置：模型自带的“先天假设”</h3>
+<p>有限数据不足以唯一确定规律，模型必须带某种偏好：</p>
+<ul>
+<li>线性回归偏好“输出可由特征加权相加解释”。</li>
+<li>KNN 偏好“相似样本有相似标签”。</li>
+<li>正则化偏好“别用特别极端、特别复杂的规则”。</li>
+</ul>
+<p>这不是缺点。没有假设，模型无法从有限样本推广到未知样本；关键是选择与业务数据大致匹配的假设，并通过验证集检验。</p>
+<h3 id="1-4-机器学习的边界">1.4 机器学习的边界</h3>
+<p>机器学习不能凭空弥补：标签错误、样本偏差、未来信息泄漏、业务机制突变。模型输出的不是事实，而是基于训练数据的估计。尤其是上线后，数据分布改变会让模型效果下降。</p>
+<hr/>
+<h2 id="2-第-2-章-模型计算与优化的数学语言">2. 第 2 章：模型计算与优化的数学语言</h2>
+<h3 id="2-1-向量-矩阵与-shape">2.1 向量、矩阵与 shape</h3>
+<p>单个样本有 <code>d</code> 个特征：<code>x = [x₁, x₂, ..., x_d]</code>，它是长度为 <code>d</code> 的向量。共有 <code>n</code> 个样本时，把它们按行堆叠为矩阵：</p>
+<p><code>X ∈ R^(n×d)</code></p>
+<p>线性模型的权重 <code>w ∈ R^d</code>。于是：</p>
+<p><code>Xw ∈ R^n</code></p>
+<p>得到每个样本一个预测值。维度含义比记法更重要：<strong>矩阵左边的列数要等于右边的行数</strong>。后面看 NumPy、PyTorch 报错，先检查 shape，往往比盯公式有效。</p>
+<h3 id="2-2-导数和梯度-怎么知道参数该往哪调">2.2 导数和梯度：怎么知道参数该往哪调</h3>
+<p>模型有参数 <code>θ</code>，损失函数写成 <code>L(θ)</code>。导数表示某个参数稍微变化时损失如何变化；多参数时，所有偏导组成<strong>梯度</strong> <code>∇L(θ)</code>。</p>
+<ul>
+<li>梯度指向损失上升最快方向。</li>
+<li>因而向反方向更新，可以让损失局部下降最快。</li>
+</ul>
+<p><code>θ ← θ - η∇L(θ)</code></p>
+<p>其中 <code>η</code> 是学习率。它不是神秘公式，就是“当前参数减去一小步上坡方向”。</p>
+<h3 id="2-3-学习率为什么重要">2.3 学习率为什么重要</h3>
+<ul>
+<li><code>η</code> 太大：一步跨过谷底，左右震荡，甚至发散。</li>
+<li><code>η</code> 太小：方向没错但每次只挪一点，训练极慢。</li>
+<li>损失下降但很慢：可能是学习率偏小、特征尺度差异大，或模型本身不合适。</li>
+</ul>
+<p>实践中首先观察 loss 曲线；不要只因为“还没收敛”就无限增大迭代次数。</p>
+<h3 id="2-4-凸函数告诉我们的事">2.4 凸函数告诉我们的事</h3>
+<p>凸函数像一个碗，从任何位置往下走，都不会被坏的局部低点困住。普通线性回归的 MSE 是凸优化，所以理论上容易找到全局最优。</p>
+<p>后面的神经网络通常不是凸优化，可能有很多山谷；但梯度下降仍然有效。你当前不需要证明凸性，只需知道：线性回归是理解优化流程的理想起点，不能把它的“容易优化”直接套到所有模型上。</p>
+<hr/>
+<h2 id="3-第-3-章-knn---相似样本有相似结果">3. 第 3 章：KNN - 相似样本有相似结果</h2>
+<h3 id="3-1-knn-在做什么">3.1 KNN 在做什么</h3>
+<p>给一个新样本，计算它和训练集中每个样本的距离，取最近的 K 个：</p>
+<ul>
+<li>分类：这 K 个邻居多数投票。</li>
+<li>回归：这 K 个邻居的标签取平均（也可按距离加权）。</li>
+</ul>
+<p>欧氏距离直觉上就是平面两点间的直线距离：</p>
+<p><code>d(x, x') = √Σ(x_j - x'_j)²</code></p>
+<h3 id="3-2-为什么一定要理解标准化">3.2 为什么一定要理解标准化</h3>
+<p>特征 <code>年龄=30</code>、<code>年收入=300000</code> 放在一起算距离，收入的数值范围会几乎完全支配结果；年龄等于没参与。标准化通常将每列转为均值 0、标准差 1：</p>
+<p><code>x' = (x - mean_train) / std_train</code></p>
+<p>注意 <code>mean</code> 和 <code>std</code> 必须只从训练集算出来。否则测试集信息参与了处理，便是数据泄漏。</p>
+<h3 id="3-3-k-到底怎么选">3.3 K 到底怎么选</h3>
+<ul>
+<li><code>K=1</code>：边界很曲折，一个噪声点就可能改变预测。低偏差、高方差，易过拟合。</li>
+<li>K 很大：很多不同区域的样本被混在一起。高偏差、低方差，易欠拟合。</li>
+</ul>
+<p>不要凭感觉选 K：列出候选值，用交叉验证选验证效果更好的一个。</p>
+<h3 id="3-4-knn-的定位">3.4 KNN 的定位</h3>
+<p>KNN 训练阶段几乎不做事，只是保存样本；预测时才做大量距离计算。所以它<strong>训练快、预测慢、内存大</strong>，也容易被无关特征和高维空间干扰。它很适合作为直观的基线，但大型线上系统很少直接用朴素 KNN 做核心预测。</p>
+<hr/>
+<h2 id="4-第-4-章-线性回归---第一个可训练的参数模型">4. 第 4 章：线性回归 - 第一个可训练的参数模型</h2>
+<h3 id="4-1-模型形式">4.1 模型形式</h3>
+<p><code>ŷ = wᵀx + b</code></p>
+<p><code>w</code> 表示各特征的加权影响，<code>b</code> 是截距。二手房价格可写成：</p>
+<p><code>价格 = w₁×面积 + w₂×房龄 + w₃×地段编码 + b</code></p>
+<p>它不意味着现实关系真的严格线性；它是一个最重要的可解释基线。通过特征变换（如平方项、交叉项）也可表达一部分非线性。</p>
+<h3 id="4-2-损失函数为什么用-mse">4.2 损失函数为什么用 MSE</h3>
+<p>对 n 个样本，常用：</p>
+<p><code>MSE = (1/n) Σ(ŷᵢ - yᵢ)²</code></p>
+<p>平方有两个作用：正负误差不会抵消，偏差越大惩罚越重。最小化 MSE 就是在寻找整体上最贴近真实标签的一条直线/超平面。</p>
+<p>它也有缺点：对极端异常值特别敏感，因为误差被平方放大。业务数据出现明显异常订单时，不能只怪模型，应检查数据质量或考虑更稳健的处理。</p>
+<h3 id="4-3-两种训练方法">4.3 两种训练方法</h3>
+<p><strong>解析法（最小二乘）</strong>：通过矩阵运算直接求最优 <code>w</code>。优点是不用调学习率；限制是数据很大或矩阵条件不好时并不总方便。</p>
+<p><strong>梯度下降</strong>：从一个初始 <code>w、b</code> 出发，反复计算预测、MSE、梯度和更新。它是最通用的训练范式：第 6 章的逻辑斯谛回归、后面的神经网络都沿用这套流程，只是模型和损失不同。</p>
+<h3 id="4-4-从线性回归连到逻辑斯谛回归">4.4 从线性回归连到逻辑斯谛回归</h3>
+<p>线性回归输出可以是任意实数，不适合直接表达概率：它可能预测 <code>-0.3</code> 或 <code>1.4</code>。第 6 章会保留线性打分 <code>z=wᵀx+b</code>，再用 sigmoid 将它压缩到 <code>(0,1)</code>，并把 MSE 换成交叉熵，专门解决分类问题。</p>
+<hr/>
+<h2 id="5-第-5-章-泛化-正则化和可信评估">5. 第 5 章：泛化、正则化和可信评估</h2>
+<h3 id="5-1-欠拟合-过拟合与偏差-方差">5.1 欠拟合、过拟合与偏差-方差</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>训练集</th>
+<th>验证集</th>
+<th>本质</th>
+<th>常见处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欠拟合</td>
+<td>差</td>
+<td>差</td>
+<td>模型没学到规律，高偏差</td>
+<td>更好特征、更强模型、训练更充分</td>
+</tr>
+<tr>
+<td>合适</td>
+<td>好</td>
+<td>好</td>
+<td>学到稳定规律</td>
+<td>保持并做最终测试</td>
+</tr>
+<tr>
+<td>过拟合</td>
+<td>很好</td>
+<td>明显差</td>
+<td>记住了噪声，高方差</td>
+<td>更多数据、正则化、简化模型、交叉验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>训练误差和验证误差要一起看。模型变复杂时训练误差几乎一定下降，但验证误差可能先下降后上升；最低点附近往往才是最合适的复杂度。</p>
+<h3 id="5-2-正则化在约束什么">5.2 正则化在约束什么</h3>
+<p>训练目标不再只追求拟合数据，而是：</p>
+<p><code>总损失 = 数据损失 + λ × 模型复杂度</code></p>
+<p><code>λ</code> 是正则化强度，是超参数。</p>
+<ul>
+<li>L2：常写作 <code>Σw²</code>，惩罚特别大的权重，让模型更平滑、稳定。</li>
+<li>L1：常写作 <code>Σ|w|</code>，会推动部分权重精确变为 0，具有稀疏/特征选择效果。</li>
+</ul>
+<p>不要把正则化理解为“万能提升技巧”。它在减轻过拟合的同时也可能使模型欠拟合，强度要通过验证集选择。</p>
+<h3 id="5-3-特征工程与可用性">5.3 特征工程与可用性</h3>
+<p>模型只看数值，不理解业务。特征工程是在不泄漏未来信息的前提下，把业务状态转成可计算信息：</p>
+<ul>
+<li>类别：城市、品类可编码为 one-hot 或其他编码。</li>
+<li>时间：时间戳常拆成小时、星期几、距上次行为间隔。</li>
+<li>聚合：近 7 天支付次数通常比“所有历史支付次数”更能反映当前状态。</li>
+</ul>
+<p>关键约束：预测时必须拿得到特征。如果预测“明天是否流失”却使用“未来 7 天登录次数”，离线分数再高也没有价值。</p>
+<h3 id="5-4-参数-超参数和数据集的职责">5.4 参数、超参数和数据集的职责</h3>
+<ul>
+<li><strong>参数</strong>：模型从训练数据中学到的，如 <code>w、b</code>。</li>
+<li><strong>超参数</strong>：训练前或训练过程中人为选择的，如 K、学习率、<code>λ</code>、树深度。</li>
+<li><strong>训练集</strong>：拟合参数。</li>
+<li><strong>验证集</strong>：选择特征、模型和超参数。</li>
+<li><strong>测试集</strong>：在方案已冻结后只评估一次，估计真实上线表现。</li>
+</ul>
+<p>数据少时，用 K 折交叉验证：轮流把不同部分作为验证集，得到多次得分后取平均。它比一次随机划分更稳定，但成本更高。</p>
+<h3 id="5-5-数据泄漏-最危险的假高分来源">5.5 数据泄漏：最危险的假高分来源</h3>
+<p>泄漏指模型在训练或调参中看到了本不该知道的信息。典型例子：</p>
+<ol>
+<li>先对全量数据做标准化，再切 train/test。</li>
+<li>使用预测时刻之后才产生的字段。</li>
+<li>同一用户的高度相似记录同时出现在训练集和测试集。</li>
+<li>用测试集结果持续选择超参数。</li>
+</ol>
+<p>正确做法是：先切数据；所有预处理器只在训练集 <code>fit</code>；验证集和测试集只 <code>transform</code>。sklearn 中用 <code>Pipeline</code> 可以把这件事固定下来。</p>
+<pre tabindex="0"><code class="language-python">pipe = make_pipeline(StandardScaler(), Model(...))
+pipe.fit(X_train, y_train)       # scaler 只学习训练集统计量
+pipe.predict(X_test)             # 测试集只使用已学到的变换
+</code></pre>
+<hr/>
+<h2 id="6-作为-java-工程师-应该额外带走什么">6. 作为 Java 工程师，应该额外带走什么</h2>
+<p>把模型看作一个版本化的依赖，而非魔法函数：</p>
+<pre tabindex="0"><code class="language-text">特征契约 + 预处理版本 + 模型参数版本 + 阈值策略 + 效果监控
+</code></pre>
+<p>模型上线至少需要回答：输入字段来自哪里、缺失怎么办、特征何时生成、模型文件和预处理器是否匹配、哪个版本正在服务、预测错误的业务代价是什么。你的工程经验在这些问题上非常有价值。</p>
+<hr/>
+<h2 id="7-通过本章复习的标准">7. 通过本章复习的标准</h2>
+<p>你不需要手推矩阵求导，但应该能脱离笔记回答：</p>
+<ol>
+<li>为什么训练集表现好不等于模型可用？</li>
+<li><code>X(n×d) @ w(d)</code> 的结果为什么是 n 个预测？</li>
+<li>梯度下降公式中每一项各代表什么？学习率太大/太小分别怎样？</li>
+<li>KNN 为什么要标准化？为什么训练快、预测慢？</li>
+<li>线性回归的 <code>wᵀx+b</code> 和 MSE 分别在做什么？</li>
+<li>欠拟合与过拟合怎样从训练/验证误差判断？</li>
+<li>L1、L2 正则化解决什么问题？</li>
+<li>参数和超参数有什么区别？train、validation、test 各自做什么？</li>
+<li>说出两个数据泄漏例子，以及如何避免。</li>
+<li>为什么线性回归不直接用于二分类？</li>
+</ol>
+<p>能讲清这 10 个问题，你就能很自然地进入第 6 章：它只是在“线性模型 + 损失 + 梯度下降 + 泛化评估”这套框架上，换成了更适合二分类的概率输出与交叉熵损失。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html"><small>上一篇</small>和鲸numpy+pandas训练营复习笔记</a><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html"><small>下一篇</small>参数化模型总结：从线性模型到深度学习</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#0-%E5%89%8D%E4%BA%94%E7%AB%A0%E5%88%B0%E5%BA%95%E8%AE%B2%E4%BA%86%E4%B8%80%E4%BB%B6%E4%BB%80%E4%B9%88%E4%BA%8B">0. 前五章到底讲了一件什么事</a></li><li><a href="#1-%E7%AC%AC-1-%E7%AB%A0-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E7%9B%AE%E6%A0%87%E6%98%AF%E6%B3%9B%E5%8C%96">1. 第 1 章：机器学习的目标是泛化</a></li><li class=indent><a href="#1-1-%E6%A0%B7%E6%9C%AC-%E7%89%B9%E5%BE%81-%E6%A0%87%E7%AD%BE">1.1 样本、特征、标签</a></li><li class=indent><a href="#1-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AE%AD%E7%BB%83%E9%9B%86%E9%AB%98%E5%88%86%E4%B8%8D%E5%A4%9F">1.2 为什么训练集高分不够</a></li><li class=indent><a href="#1-3-%E5%BD%92%E7%BA%B3%E5%81%8F%E7%BD%AE-%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%B8%A6%E7%9A%84-%E5%85%88%E5%A4%A9%E5%81%87%E8%AE%BE">1.3 归纳偏置：模型自带的“先天假设”</a></li><li class=indent><a href="#1-4-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%BE%B9%E7%95%8C">1.4 机器学习的边界</a></li><li><a href="#2-%E7%AC%AC-2-%E7%AB%A0-%E6%A8%A1%E5%9E%8B%E8%AE%A1%E7%AE%97%E4%B8%8E%E4%BC%98%E5%8C%96%E7%9A%84%E6%95%B0%E5%AD%A6%E8%AF%AD%E8%A8%80">2. 第 2 章：模型计算与优化的数学语言</a></li><li class=indent><a href="#2-1-%E5%90%91%E9%87%8F-%E7%9F%A9%E9%98%B5%E4%B8%8E-shape">2.1 向量、矩阵与 shape</a></li><li class=indent><a href="#2-2-%E5%AF%BC%E6%95%B0%E5%92%8C%E6%A2%AF%E5%BA%A6-%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E5%8F%82%E6%95%B0%E8%AF%A5%E5%BE%80%E5%93%AA%E8%B0%83">2.2 导数和梯度：怎么知道参数该往哪调</a></li><li class=indent><a href="#2-3-%E5%AD%A6%E4%B9%A0%E7%8E%87%E4%B8%BA%E4%BB%80%E4%B9%88%E9%87%8D%E8%A6%81">2.3 学习率为什么重要</a></li><li class=indent><a href="#2-4-%E5%87%B8%E5%87%BD%E6%95%B0%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E7%9A%84%E4%BA%8B">2.4 凸函数告诉我们的事</a></li><li><a href="#3-%E7%AC%AC-3-%E7%AB%A0-knn---%E7%9B%B8%E4%BC%BC%E6%A0%B7%E6%9C%AC%E6%9C%89%E7%9B%B8%E4%BC%BC%E7%BB%93%E6%9E%9C">3. 第 3 章：KNN - 相似样本有相似结果</a></li><li class=indent><a href="#3-1-knn-%E5%9C%A8%E5%81%9A%E4%BB%80%E4%B9%88">3.1 KNN 在做什么</a></li><li class=indent><a href="#3-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E5%AE%9A%E8%A6%81%E7%90%86%E8%A7%A3%E6%A0%87%E5%87%86%E5%8C%96">3.2 为什么一定要理解标准化</a></li><li class=indent><a href="#3-3-k-%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E9%80%89">3.3 K 到底怎么选</a></li><li class=indent><a href="#3-4-knn-%E7%9A%84%E5%AE%9A%E4%BD%8D">3.4 KNN 的定位</a></li><li><a href="#4-%E7%AC%AC-4-%E7%AB%A0-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92---%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%AE%AD%E7%BB%83%E7%9A%84%E5%8F%82%E6%95%B0%E6%A8%A1%E5%9E%8B">4. 第 4 章：线性回归 - 第一个可训练的参数模型</a></li><li class=indent><a href="#4-1-%E6%A8%A1%E5%9E%8B%E5%BD%A2%E5%BC%8F">4.1 模型形式</a></li><li class=indent><a href="#4-2-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8-mse">4.2 损失函数为什么用 MSE</a></li><li class=indent><a href="#4-3-%E4%B8%A4%E7%A7%8D%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95">4.3 两种训练方法</a></li><li class=indent><a href="#4-4-%E4%BB%8E%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E8%BF%9E%E5%88%B0%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92">4.4 从线性回归连到逻辑斯谛回归</a></li><li><a href="#5-%E7%AC%AC-5-%E7%AB%A0-%E6%B3%9B%E5%8C%96-%E6%AD%A3%E5%88%99%E5%8C%96%E5%92%8C%E5%8F%AF%E4%BF%A1%E8%AF%84%E4%BC%B0">5. 第 5 章：泛化、正则化和可信评估</a></li><li class=indent><a href="#5-1-%E6%AC%A0%E6%8B%9F%E5%90%88-%E8%BF%87%E6%8B%9F%E5%90%88%E4%B8%8E%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE">5.1 欠拟合、过拟合与偏差-方差</a></li><li class=indent><a href="#5-2-%E6%AD%A3%E5%88%99%E5%8C%96%E5%9C%A8%E7%BA%A6%E6%9D%9F%E4%BB%80%E4%B9%88">5.2 正则化在约束什么</a></li><li class=indent><a href="#5-3-%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E5%8F%AF%E7%94%A8%E6%80%A7">5.3 特征工程与可用性</a></li><li class=indent><a href="#5-4-%E5%8F%82%E6%95%B0-%E8%B6%85%E5%8F%82%E6%95%B0%E5%92%8C%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E8%81%8C%E8%B4%A3">5.4 参数、超参数和数据集的职责</a></li><li class=indent><a href="#5-5-%E6%95%B0%E6%8D%AE%E6%B3%84%E6%BC%8F-%E6%9C%80%E5%8D%B1%E9%99%A9%E7%9A%84%E5%81%87%E9%AB%98%E5%88%86%E6%9D%A5%E6%BA%90">5.5 数据泄漏：最危险的假高分来源</a></li><li><a href="#6-%E4%BD%9C%E4%B8%BA-java-%E5%B7%A5%E7%A8%8B%E5%B8%88-%E5%BA%94%E8%AF%A5%E9%A2%9D%E5%A4%96%E5%B8%A6%E8%B5%B0%E4%BB%80%E4%B9%88">6. 作为 Java 工程师，应该额外带走什么</a></li><li><a href="#7-%E9%80%9A%E8%BF%87%E6%9C%AC%E7%AB%A0%E5%A4%8D%E4%B9%A0%E7%9A%84%E6%A0%87%E5%87%86">7. 通过本章复习的标准</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>

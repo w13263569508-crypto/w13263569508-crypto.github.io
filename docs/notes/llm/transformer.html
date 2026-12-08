@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用「我喜欢你」和具体维度串起 QKV、矩阵计算、掩码、FFN、残差与归一化。">
+<title>Transformer 从输入到输出 · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details open><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="transformer.html" aria-current="page">Transformer 从输入到输出</a></li><li><a href="rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details open><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="transformer.html" aria-current="page">Transformer 从输入到输出</a></li><li><a href="rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../llm.html">NLP 与大模型</a></div><h1>Transformer 从输入到输出</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#q-k-v-%E5%88%B0%E5%BA%95%E6%98%AF%E8%B0%81%E7%9A%84">Q、K、V 到底是谁的</a></li><li><a href="#%E4%B9%98%E5%AE%8C%E7%9F%A9%E9%98%B5%E4%B9%8B%E5%90%8E%E5%9C%A8%E7%AE%97%E4%BB%80%E4%B9%88">乘完矩阵之后在算什么</a></li><li><a href="#%E4%B8%89%E7%A7%8D%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%94%A8%E5%9C%A8%E5%93%AA%E9%87%8C">三种注意力用在哪里</a></li><li><a href="#ffn-%E6%AE%8B%E5%B7%AE%E5%92%8C-layernorm">FFN、残差和 LayerNorm</a></li><li><a href="#%E8%AF%8D%E8%A1%A8%E5%A4%A7%E5%B0%8F%E6%80%8E%E4%B9%88%E5%BD%B1%E5%93%8D%E5%8F%82%E6%95%B0%E9%87%8F">词表大小怎么影响参数量</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li class=indent><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul></details><article class="prose"><p>这一章整理了学习 Happy-LLM 时讨论的几个问题。例子假设「我」「喜欢」「你」分别是三个 token，真实分词结果取决于 tokenizer。</p>
+<h2 id="q-k-v-到底是谁的">Q、K、V 到底是谁的</h2>
+<p>每个 token 在当前层有一个隐藏向量。把三个向量按行装进矩阵 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>。想象 Java 里一批三条记录各有 512 个特征，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> 的形状就是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>3</mn><mo separator="true">,</mo><mn>512</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[3,512]</annotation></semantics></math></span>。将 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> 分别乘以 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub></mrow><annotation encoding="application/x-tex">W_Q</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">W_K</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">W_V</annotation></semantics></math></span>，三排记录依然一一对应。Q 用来发起匹配，K 用来参与匹配，V 是匹配后按权重提取的内容。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>示例形状</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>3 × 512</td>
+<td>3 个位置，每个位置有 512 个特征</td>
+</tr>
+<tr>
+<td>WQ / WK / WV</td>
+<td>各 512 × 512</td>
+<td>这一例中是三个独立的可学习投影</td>
+</tr>
+<tr>
+<td>投影后的 Q / K / V</td>
+<td>各 3 × 512</td>
+<td>每个位置都有自己的三条记录</td>
+</tr>
+<tr>
+<td>拆成 8 头</td>
+<td>各 8 × 3 × 64</td>
+<td>每个头看一组 64 维特征</td>
+</tr>
+<tr>
+<td>某头的 QKᵀ</td>
+<td>3 × 3</td>
+<td>每行一个查询位置，每列一个键位置</td>
+</tr>
+<tr>
+<td>合并后的输出</td>
+<td>3 × 512</td>
+<td>每个位置拼回 8 个头，再乘输出投影</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="乘完矩阵之后在算什么">乘完矩阵之后在算什么</h2>
+<p>取「喜欢」所在的那一行 Q。假设它和「我」「喜欢」「你」点积并缩放后的分数为 2、1、3。对第二行应用因果掩码时，第三列是未来位置，应在 softmax 前设为负无穷。权重近似为 0.73、0.27、0。</p>
+<p>如果 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext>我</mtext></msub><mo>=</mo><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">V_{\text{我}}=[2,0]</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext>喜欢</mtext></msub><mo>=</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">V_{\text{喜欢}}=[0,4]</annotation></semantics></math></span>，这一头的输出约为：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.73</mn><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">]</mo><mo>+</mo><mn>0.27</mn><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo><mo>=</mo><mo stretchy="false">[</mo><mn>1.46</mn><mo separator="true">,</mo><mn>1.08</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">0.73[2,0]+0.27[0,4]=[1.46,1.08]</annotation></semantics></math></span></div>
+<p>矩阵乘法把每个查询位置的计算并在一起。把每个 Q 与每个 K 都算一次，得到分数矩阵。对分数的每一行各做一次 softmax，之后乘 V。</p>
+<p><img alt="重绘图：我、喜欢、你三行三列的因果注意力矩阵。" decoding="async" loading="lazy" src="../../media/attention-causal-redrawn.png"/></p>
+<h2 id="三种注意力用在哪里">三种注意力用在哪里</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>Q / K / V 从哪里来</th>
+<th>可以看哪些位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder self-attention</td>
+<td>都取自 Encoder 当前层的输入</td>
+<td>一般可看整段输入，有 padding 时需屏蔽 padding</td>
+</tr>
+<tr>
+<td>Decoder masked self-attention</td>
+<td>都取自 Decoder 当前层的输入</td>
+<td>只能看当前位置及之前</td>
+</tr>
+<tr>
+<td>Encoder–Decoder cross-attention</td>
+<td>Q 取自 Decoder，K/V 取自 Encoder 输出</td>
+<td>Decoder 用自己的状态查询源序列</td>
+</tr>
+</tbody>
+</table></div>
+<p>原版 Transformer 包含 Encoder 和 Decoder。以 GPT 为代表的 decoder-only 大模型一般用因果 self-attention 叠层，预测下一个 token。读结构图时要先认清是哪个架构。</p>
+<h2 id="ffn-残差和-layernorm">FFN、残差和 LayerNorm</h2>
+<ul>
+<li><strong>FFN</strong>：对每个位置单独应用同一套变换。示例是 512 → 2048 → 512，中间有非线性。2048 表示中间层每个位置的特征数。</li>
+<li><strong>残差</strong>：把子层输出加回子层输入，要求形状一致。原版 Encoder 每层有注意力和 FFN 两个子层，每个各有一个残差。堆 6 层时共有 12 次这种相加。原版 Decoder 每层增加 cross-attention，结构随模型变化。</li>
+<li><strong>LayerNorm</strong>：在典型 Transformer 中，每个位置对自己的隐藏维做归一化。例如某个位置归一化自己的 512 个数。它不靠 batch 内其他样本统计；该位置进入 LayerNorm 前的向量仍可携带前面注意力引入的上下文。BatchNorm 的训练统计通常跨批次样本，有些输入形状还会跨空间位置。</li>
+<li><strong>Pre-Norm 与 Post-Norm</strong>：Pre-Norm 在子层前归一化，常见形式是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>F</mi><mo stretchy="false">(</mo><mi mathvariant="normal">LN</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x+F(\operatorname{LN}(x))</annotation></semantics></math></span>。Post-Norm 在残差相加后归一化，形式是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">LN</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{LN}(x+F(x))</annotation></semantics></math></span>。</li>
+</ul>
+<h2 id="词表大小怎么影响参数量">词表大小怎么影响参数量</h2>
+<p>词表大小 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> 是 tokenizer 可以输出的 token ID 数目。Embedding 表通常有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>×</mo><msub><mi>d</mi><mtext>model</mtext></msub></mrow><annotation encoding="application/x-tex">V \times d_{\text{model}}</annotation></semantics></math></span> 个参数。语言模型输出投影把每个位置的隐藏向量转换为词表上 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> 个分数，若与输入 Embedding 权重绑定，两者共享这一份矩阵。</p>
+<h2 id="面试自测">面试自测</h2>
+<ol>
+<li>说出示例中 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">QK^\top</annotation></semantics></math></span> 的两条轴各对应什么，为什么不是 512 × 512。</li>
+<li>面试官给一句「我喜欢你」，用「喜欢」的位置解释掩码、softmax 和 V 加权。</li>
+<li>同样的词出现在两个位置时，解释位置、上下文和隐藏状态分别何时产生区别。</li>
+<li>给定 6 个 EncoderLayer，数出注意力子层、FFN 子层与残差次数。</li>
+</ol>
+<h3 id="参考">参考</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></li>
+<li><a href="https://datawhalechina.github.io/happy-llm/">Happy-LLM</a></li>
+</ul>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html"><small>上一篇</small>第10章 循环神经网络（RNN）</a><a href="rope-kv-cache.html"><small>下一篇</small>RoPE、GQA 与 KV Cache</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#q-k-v-%E5%88%B0%E5%BA%95%E6%98%AF%E8%B0%81%E7%9A%84">Q、K、V 到底是谁的</a></li><li><a href="#%E4%B9%98%E5%AE%8C%E7%9F%A9%E9%98%B5%E4%B9%8B%E5%90%8E%E5%9C%A8%E7%AE%97%E4%BB%80%E4%B9%88">乘完矩阵之后在算什么</a></li><li><a href="#%E4%B8%89%E7%A7%8D%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%94%A8%E5%9C%A8%E5%93%AA%E9%87%8C">三种注意力用在哪里</a></li><li><a href="#ffn-%E6%AE%8B%E5%B7%AE%E5%92%8C-layernorm">FFN、残差和 LayerNorm</a></li><li><a href="#%E8%AF%8D%E8%A1%A8%E5%A4%A7%E5%B0%8F%E6%80%8E%E4%B9%88%E5%BD%B1%E5%93%8D%E5%8F%82%E6%95%B0%E9%87%8F">词表大小怎么影响参数量</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li class=indent><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>

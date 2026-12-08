@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="目标 ：让你看到任何 numpy 代码（包括 Claude Code 生成的）都能秒懂含义。 范围 ：覆盖 100 题里出现过的全部核心知识点，按&quot;读代码时最先卡住的地方&quot;排列。 不需要 ：记 API 名字、记参数顺序——这些直接问 Cla">
+<title>Numpy 读码速查（基于 100 题提炼） · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details open><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html" aria-current="page">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details open><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html" aria-current="page">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../python.html">Python 与数据处理</a></div><h1>Numpy 读码速查（基于 100 题提炼）</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86-%E5%BF%83%E6%99%BA%E6%A8%A1%E5%9E%8B-90-%E7%9A%84%E4%BB%A3%E7%A0%81%E9%83%BD%E9%9D%A0%E8%BF%99%E5%B1%82%E7%90%86%E8%A7%A3">第一部分：心智模型（90% 的代码都靠这层理解）</a></li><li class=indent><a href="#1-ndarray-%E4%B8%89%E4%BB%B6%E5%A5%97-shape-dtype-ndim">1. ndarray 三件套： shape / dtype / ndim</a></li><li class=indent><a href="#2-%E8%BD%B4-axis-shape-%E9%87%8C%E7%9A%84%E4%BD%8D%E7%BD%AE">2. 「轴」(axis) = shape 里的位置</a></li><li class=indent><a href="#3-%E8%A7%86%E5%9B%BE-vs-%E6%8B%B7%E8%B4%9D-%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91">3. 视图 vs 拷贝（最常见的坑）</a></li><li class=indent><a href="#4-%E5%B9%BF%E6%92%AD-broadcasting-%E5%BD%A2%E7%8A%B6%E4%B8%8D%E4%B8%80%E6%A0%B7%E4%B9%9F%E8%83%BD%E7%AE%97">4. 广播（broadcasting）—— 形状不一样也能算</a></li><li class=indent><a href="#5-%E5%8E%9F%E5%9C%B0-vs-%E6%96%B0%E5%BB%BA-%E7%9C%8B%E5%88%B0-out-%E5%B0%B1%E6%98%AF%E5%8E%9F%E5%9C%B0">5. 原地 vs 新建（看到 out= 就是原地）</a></li><li><a href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-%E5%88%9B%E5%BB%BA%E6%95%B0%E7%BB%84-%E7%9C%8B%E5%88%B0%E8%BF%99%E4%BA%9B%E5%86%99%E6%B3%95%E8%A6%81%E7%A7%92%E6%87%82">第二部分：创建数组（看到这些写法要秒懂）</a></li><li><a href="#%E7%AC%AC%E4%B8%89%E9%83%A8%E5%88%86-%E7%B4%A2%E5%BC%95%E5%92%8C%E5%88%87%E7%89%87-%E5%BF%85%E6%87%82%E5%9B%9B%E7%A7%8D">第三部分：索引和切片（必懂四种）</a></li><li class=indent><a href="#1-%E5%9F%BA%E6%9C%AC%E7%B4%A2%E5%BC%95">1. 基本索引</a></li><li class=indent><a href="#2-%E8%8A%B1%E5%BC%8F%E7%B4%A2%E5%BC%95-%E7%94%A8%E5%88%97%E8%A1%A8-%E6%95%B0%E7%BB%84%E5%BD%93%E4%B8%8B%E6%A0%87">2. 花式索引（用列表/数组当下标）</a></li><li class=indent><a href="#3-%E5%B8%83%E5%B0%94%E7%B4%A2%E5%BC%95">3. 布尔索引</a></li><li class=indent><a href="#4-%E4%B8%80%E7%BB%B4%E4%B8%8B%E6%A0%87-%E5%A4%9A%E7%BB%B4%E4%B8%8B%E6%A0%87">4. 一维下标 ↔ 多维下标</a></li><li class=indent><a href="#5-%E5%B9%B3%E9%93%BA%E8%AE%BF%E9%97%AE">5. 平铺访问</a></li><li><a href="#%E7%AC%AC%E5%9B%9B%E9%83%A8%E5%88%86-%E5%BD%A2%E7%8A%B6%E5%92%8C%E6%8E%92%E5%88%97%E5%8F%98%E6%8D%A2">第四部分：形状和排列变换</a></li><li><a href="#%E7%AC%AC%E4%BA%94%E9%83%A8%E5%88%86-%E8%81%9A%E5%90%88-%E6%95%B0%E5%AD%A6">第五部分：聚合 / 数学</a></li><li class=indent><a href="#%E8%81%9A%E5%90%88-%E5%B8%A6-axis-%E5%8F%82%E6%95%B0">聚合（带 axis 参数）</a></li><li class=indent><a href="#%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0-%E5%8F%96%E6%95%B4%E9%AB%98%E9%A2%91">数学函数（取整高频）</a></li><li class=indent><a href="#%E7%9F%A9%E9%98%B5%E8%BF%90%E7%AE%97">矩阵运算</a></li><li><a href="#%E7%AC%AC%E5%85%AD%E9%83%A8%E5%88%86-%E7%89%B9%E6%AE%8A%E5%80%BC-nan-inf">第六部分：特殊值 nan / inf</a></li><li><a href="#%E7%AC%AC%E4%B8%83%E9%83%A8%E5%88%86-%E8%AD%A6%E5%91%8A-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86">第七部分：警告 / 错误处理</a></li><li><a href="#%E7%AC%AC%E5%85%AB%E9%83%A8%E5%88%86-dtype-%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2">第八部分：dtype / 类型转换</a></li><li class=indent><a href="#%E5%9F%BA%E6%9C%AC%E7%B1%BB%E5%9E%8B">基本类型</a></li><li class=indent><a href="#%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2">类型转换</a></li><li class=indent><a href="#%E7%B1%BB%E5%9E%8B%E8%8C%83%E5%9B%B4%E4%BF%A1%E6%81%AF">类型范围信息</a></li><li class=indent><a href="#%E7%BB%93%E6%9E%84%E5%8C%96-dtype-%E6%AF%8F%E6%A0%BC%E6%98%AF%E4%B8%AA%E5%B0%8F%E6%9F%9C%E5%AD%90">结构化 dtype（每格是个小柜子）</a></li><li><a href="#%E7%AC%AC%E4%B9%9D%E9%83%A8%E5%88%86-%E6%97%A5%E6%9C%9F%E6%97%B6%E9%97%B4">第九部分：日期时间</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E9%83%A8%E5%88%86-%E9%9B%86%E5%90%88-%E6%9F%A5%E6%89%BE%E7%B1%BB">第十部分：集合 / 查找类</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%B8%80%E9%83%A8%E5%88%86-%E9%AB%98%E9%A2%91%E4%B8%AD%E7%BA%A7%E6%93%8D%E4%BD%9C">第十一部分：高频中级操作</a></li><li class=indent><a href="#bincount-%E6%8C%89%E6%95%B4%E6%95%B0%E4%B8%8B%E6%A0%87%E8%AE%A1%E6%95%B0-%E7%B4%AF%E5%8A%A0-%E9%A2%9864-65-68-74-83">bincount —— 按整数下标计数/累加（题64、65、68、74、83）</a></li><li class=indent><a href="#add-at-%E7%B4%AF%E5%8A%A0%E5%99%A8">add.at / 累加器</a></li><li class=indent><a href="#%E6%B2%BF%E8%BD%B4%E6%8E%92%E5%BA%8F">沿轴排序</a></li><li class=indent><a href="#%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3">滑动窗口</a></li><li class=indent><a href="#%E5%85%B6%E5%AE%83%E5%B8%B8%E7%94%A8">其它常用</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%83%A8%E5%88%86-einsum-%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6%E6%B1%82%E5%92%8C-%E7%9C%8B%E5%88%B0%E4%B8%8D%E8%A6%81%E6%85%8C">第十二部分：einsum（爱因斯坦求和，看到不要慌）</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%B8%89%E9%83%A8%E5%88%86-%E6%80%A7%E8%83%BD-%E9%AB%98%E7%BA%A7-stride-%E6%8A%80%E5%B7%A7">第十三部分：性能 / 高级 stride 技巧</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%83%A8%E5%88%86-%E9%99%B7%E9%98%B1%E5%90%88%E9%9B%86-%E7%9C%8B%E4%BB%A3%E7%A0%81%E5%BF%85%E7%9C%8B">第十四部分：陷阱合集（看代码必看）</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%BA%94%E9%83%A8%E5%88%86-%E8%AF%BB%E4%BB%A3%E7%A0%81%E6%97%B6%E7%9A%84-%E7%BF%BB%E8%AF%91%E6%A8%A1%E6%9D%BF">第十五部分：读代码时的「翻译模板」</a></li><li><a href="#%E9%99%84-100-%E9%A2%98%E9%87%8C%E5%87%BA%E7%8E%B0%E8%BF%87%E7%9A%84%E6%89%80%E6%9C%89-%E5%B7%A5%E5%85%B7-%E6%8C%89%E4%B8%BB%E9%A2%98%E5%88%86%E7%B1%BB">附：100 题里出现过的所有&quot;工具&quot;按主题分类</a></li></ul></details><article class="prose"><blockquote>
+<p><strong>目标</strong>：让你看到任何 numpy 代码（包括 Claude Code 生成的）都能秒懂含义。
+<strong>范围</strong>：覆盖 100 题里出现过的全部核心知识点，按"读代码时最先卡住的地方"排列。
+<strong>不需要</strong>：记 API 名字、记参数顺序——这些直接问 Claude Code。</p>
+</blockquote>
+<hr/>
+<h2 id="第一部分-心智模型-90-的代码都靠这层理解">第一部分：心智模型（90% 的代码都靠这层理解）</h2>
+<h3 id="1-ndarray-三件套-shape-dtype-ndim">1. ndarray 三件套：<code>shape</code> / <code>dtype</code> / <code>ndim</code></h3>
+<p>每次看到一个数组，先在脑子里念这三个东西，比看代码快 10 倍：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shape</code></td>
+<td>形状（每一维多大）</td>
+<td><code>(5, 3)</code> = 5 行 3 列；<code>(6,7,8)</code> = 三维</td>
+</tr>
+<tr>
+<td><code>dtype</code></td>
+<td>每格存什么类型</td>
+<td><code>int64</code> / <code>float64</code> / <code>bool</code> / <code>ubyte</code> / 自定义</td>
+</tr>
+<tr>
+<td><code>ndim</code></td>
+<td>几维</td>
+<td>= <code>len(shape)</code></td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>总元素数</td>
+<td>= shape 各维相乘</td>
+</tr>
+<tr>
+<td><code>itemsize</code></td>
+<td>每格几字节</td>
+<td>float64 = 8</td>
+</tr>
+<tr>
+<td><code>nbytes</code></td>
+<td>总字节数</td>
+<td>= size × itemsize</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-轴-axis-shape-里的位置">2. 「轴」(axis) = shape 里的位置</h3>
+<p><code>shape=(5,3)</code> → axis=0 是行方向(5)，axis=1 是列方向(3)。
+<strong><code>axis=k</code> 的含义：沿着这一维操作、把这一维"压扁"。</strong></p>
+<pre tabindex="0"><code class="language-python">arr.sum(axis=0)   # 把行压扁 → 每列各自求和 → 结果 shape=(3,)
+arr.sum(axis=1)   # 把列压扁 → 每行各自求和 → 结果 shape=(5,)
+arr.sum(axis=(-2,-1))  # 一次压两维（题67）
+</code></pre>
+<p>负数轴：<code>axis=-1</code> = 最后一维、<code>axis=-2</code> = 倒数第二维。</p>
+<h3 id="3-视图-vs-拷贝-最常见的坑">3. 视图 vs 拷贝（最常见的坑）</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>是视图还是拷贝</th>
+<th>改动会不会影响原数组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a[1:4]</code> 切片</td>
+<td><strong>视图</strong></td>
+<td>会</td>
+</tr>
+<tr>
+<td><code>a[a &gt; 5]</code> 布尔索引</td>
+<td><strong>拷贝</strong></td>
+<td>不会</td>
+</tr>
+<tr>
+<td><code>a[[1,3,5]]</code> 花式索引</td>
+<td><strong>拷贝</strong></td>
+<td>不会</td>
+</tr>
+<tr>
+<td><code>a.reshape(...)</code></td>
+<td>通常视图</td>
+<td>会</td>
+</tr>
+<tr>
+<td><code>a.T</code> 转置</td>
+<td>视图</td>
+<td>会</td>
+</tr>
+<tr>
+<td><code>a.copy()</code></td>
+<td>拷贝</td>
+<td>不会</td>
+</tr>
+<tr>
+<td><code>a.view(...)</code></td>
+<td>视图</td>
+<td>会</td>
+</tr>
+<tr>
+<td><code>a.flatten()</code></td>
+<td>拷贝</td>
+<td>不会</td>
+</tr>
+<tr>
+<td><code>a.ravel()</code></td>
+<td>尽量视图</td>
+<td>通常会</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>题15 <code>num[1:-1, 1:-1] = 0</code> 能改原数组 = 切片是视图。
+题43 <code>Z.flags.writeable = False</code> 把数组锁成只读。</p>
+</blockquote>
+<h3 id="4-广播-broadcasting-形状不一样也能算">4. 广播（broadcasting）—— 形状不一样也能算</h3>
+<p><strong>口诀</strong>：从右边对齐 shape，对应位 <strong>要么相等、要么有一个是 1</strong>，否则报错。是 1 的那一维会被"拉伸"，但<strong>不真复制内存</strong>。</p>
+<pre tabindex="0"><code class="language-python">np.zeros((5,5)) + np.arange(5)
+# (5,5) + (5,)  →  把 (5,) 当 (1,5)，每行都加这一行
+</code></pre>
+<h3 id="5-原地-vs-新建-看到-out-就是原地">5. 原地 vs 新建（看到 <code>out=</code> 就是原地）</h3>
+<pre tabindex="0"><code class="language-python">a + b              # 新建一个数组
+a += b             # 原地，写回 a
+np.add(a, b, out=a)  # 原地，写回 a（题35、77 大量出现）
+</code></pre>
+<p>看到 <code>out=</code> 参数 = <strong>结果直接写到那个数组里、不开新内存</strong>。</p>
+<hr/>
+<h2 id="第二部分-创建数组-看到这些写法要秒懂">第二部分：创建数组（看到这些写法要秒懂）</h2>
+<pre tabindex="0"><code class="language-python"># 全 0 / 全 1
+np.zeros(10)              # 长度 10 的零向量
+np.zeros((10,10))         # 10×10 全 0
+np.ones((5,5))            # 全 1
+
+# 单位矩阵 / 对角矩阵
+np.eye(3)                 # 3×3 单位矩阵
+np.diag([1,2,3,4], k=-1)  # k=-1 表示主对角线下移一行（题18）
+
+# 等差/等距数列
+np.arange(10, 50)         # 像 range，左闭右开
+np.arange(0, 9).reshape(3,3)
+np.linspace(0, 1, 12)     # 0~1 均匀取 12 个，默认两端都包含
+np.linspace(0, 1, 11, endpoint=False)  # 不含终点
+
+# 随机
+np.random.random((10,10))      # [0,1) 均匀
+np.random.uniform(-10, 10, 10) # [-10,10) 均匀
+np.random.randint(0, 10, 10)   # 0~9 整数
+np.random.rand(5, 10)          # = random，但参数不是元组
+np.random.randn(100)           # 标准正态分布（题100）
+
+# 平铺/填充
+np.tile(a, (4, 4))                                    # 把 a 当瓷砖贴 4×4 块
+np.pad(a, 1, mode='constant', constant_values=0)      # 四周加 1 圈 0
+np.broadcast_to(np.arange(5), (5,5))                  # 不复制，只是逻辑上拉成 5×5
+
+# 从生成器吸数据
+np.fromiter(gen, dtype=int, count=-1)   # count=-1 表示取到 generator 结束（题38）
+
+# 从字符串读
+np.genfromtxt(s, delimiter=",", dtype=int, filling_values=0)  # 题54
+</code></pre>
+<hr/>
+<h2 id="第三部分-索引和切片-必懂四种">第三部分：索引和切片（必懂四种）</h2>
+<h3 id="1-基本索引">1. 基本索引</h3>
+<pre tabindex="0"><code class="language-python">a[2, 3]          # 第 2 行第 3 列
+a[1:-1, 1:-1]    # 去掉最外圈
+a[::2]           # 每隔一个
+a[::-1]          # 反转
+a[1::2, ::2]     # 行从1起隔一行 × 列从0起隔一列（题19 棋盘）
+</code></pre>
+<h3 id="2-花式索引-用列表-数组当下标">2. 花式索引（用列表/数组当下标）</h3>
+<pre tabindex="0"><code class="language-python">a[[0, 2, 4]]                  # 挑第 0、2、4 行
+a[[0,-1], :] = 0              # 第 0 行和最后一行全置 0（题16）
+A[[0, 1]] = A[[1, 0]]         # 交换两行（题72，注意右侧是拷贝所以可行）
+</code></pre>
+<h3 id="3-布尔索引">3. 布尔索引</h3>
+<pre tabindex="0"><code class="language-python">a[a &gt; 5]                       # 选出所有大于 5 的元素
+a[(a &gt; 3) &amp; (a &lt; 8)] *= -1     # 范围内的取负（题25）
+Z[~E]                          # ~ 是按位取反，~E 表示 E 中 False 的位置
+</code></pre>
+<blockquote>
+<p>⚠️ 必须用 <code>&amp;</code> <code>|</code> <code>~</code>，不能用 <code>and / or / not</code>；每个条件要加括号。</p>
+</blockquote>
+<h3 id="4-一维下标-多维下标">4. 一维下标 ↔ 多维下标</h3>
+<pre tabindex="0"><code class="language-python">np.unravel_index(99, (6,7,8))   # 一维位置 99 → (1, 5, 3)（题20）
+np.ravel_multi_index(...)        # 反过来
+</code></pre>
+<h3 id="5-平铺访问">5. 平铺访问</h3>
+<pre tabindex="0"><code class="language-python">Z.flat[i]    # 当作一维数组的第 i 个（题61）
+</code></pre>
+<hr/>
+<h2 id="第四部分-形状和排列变换">第四部分：形状和排列变换</h2>
+<pre tabindex="0"><code class="language-python">a.reshape(3, 3)         # 改形状（元素总数不变）
+a.reshape(3, -1)        # -1 = 让 numpy 自己算
+a.T                     # 转置
+a.flatten()             # 拉成 1 维（拷贝）
+a.ravel()               # 拉成 1 维（尽量视图）
+a[..., np.newaxis]      # 加一维 = a[..., None]（题71、93）
+a[None, :]              # 在前面加一维
+np.atleast_2d(a, b)     # 至少 2 维（题52）
+np.meshgrid(x, y)       # 把 x、y 配成网格（题46、56）
+</code></pre>
+<p><strong><code>...</code>（Ellipsis）和 <code>None</code>（== np.newaxis）</strong>：</p>
+<pre tabindex="0"><code class="language-python">a[..., None]      # 在最后加一维
+a[None, ...]      # 在最前加一维
+arr[:, :, None]   # 同上，在最后加一维（题71）
+</code></pre>
+<hr/>
+<h2 id="第五部分-聚合-数学">第五部分：聚合 / 数学</h2>
+<h3 id="聚合-带-axis-参数">聚合（带 axis 参数）</h3>
+<pre tabindex="0"><code class="language-python">a.sum() / a.mean() / a.std() / a.min() / a.max()
+a.sum(axis=0)
+a.argmin() / a.argmax()             # 最小/最大值的位置（题45、50）
+a.argsort()                          # 排序后对应的索引
+np.argpartition(-a, n)[:n]           # 找最大 n 个的快速版（题89）
+</code></pre>
+<h3 id="数学函数-取整高频">数学函数（取整高频）</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+<th>1.7 →</th>
+<th>-1.7 →</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>np.floor</code></td>
+<td>向下取整</td>
+<td>1</td>
+<td>-2</td>
+</tr>
+<tr>
+<td><code>np.ceil</code></td>
+<td>向上取整</td>
+<td>2</td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>np.round</code></td>
+<td>四舍五入</td>
+<td>2</td>
+<td>-2</td>
+</tr>
+<tr>
+<td><code>np.trunc</code></td>
+<td>朝 0 截断</td>
+<td>1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>np.sign</code></td>
+<td>符号 ±1/0</td>
+<td>1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>np.abs</code></td>
+<td>绝对值</td>
+<td>1.7</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td><code>np.copysign(x,y)</code></td>
+<td>把 y 的符号贴到 x</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="矩阵运算">矩阵运算</h3>
+<pre tabindex="0"><code class="language-python">np.matmul(A, B)    # 矩阵乘
+A @ B              # 等价（推荐）
+A.dot(B)           # 等价
+
+np.linalg.svd(Z)         # 奇异值分解（题82）
+np.linalg.matrix_rank(Z) # 矩阵的秩
+np.linalg.det(C)         # 行列式（题47）
+np.linalg.norm(v, axis=1)  # 向量范数（题78）
+</code></pre>
+<hr/>
+<h2 id="第六部分-特殊值-nan-inf">第六部分：特殊值 nan / inf</h2>
+<p><strong>核心认知</strong>：<code>nan</code> 谁都不等于（包括它自己）！</p>
+<pre tabindex="0"><code class="language-python">np.nan == np.nan     # False ❗
+0 * np.nan           # nan（碰 nan 都 nan）
+np.nan - np.nan      # nan
+np.inf &gt; np.nan      # False（任何比较都是 False）
+np.nan in [np.nan]   # True（in 走 is，特殊）
+0.3 == 3 * 0.1       # False（浮点精度，不关 numpy 事）
+
+np.isnan(x)          # 判断 nan 必须用这个
+np.isnan(Z).all(axis=0)  # 是否整列都是 nan（题60）
+</code></pre>
+<hr/>
+<h2 id="第七部分-警告-错误处理">第七部分：警告 / 错误处理</h2>
+<pre tabindex="0"><code class="language-python">defaults = np.seterr(all="ignore")   # 关警告，返回值是「之前的设置」
+... 干事 ...
+np.seterr(**defaults)                # 还原现场（** 是字典解包）
+
+with np.errstate(all="ignore"):      # 推荐：只在 with 块里关
+    ...
+</code></pre>
+<hr/>
+<h2 id="第八部分-dtype-类型转换">第八部分：dtype / 类型转换</h2>
+<h3 id="基本类型">基本类型</h3>
+<p><code>int8 / int16 / int32 / int64 / uint8(=ubyte) / float32 / float64 / bool</code></p>
+<h3 id="类型转换">类型转换</h3>
+<pre tabindex="0"><code class="language-python">a.astype(int)
+a.astype(np.float32)
+a.view(np.int32)     # 不复制内存，只是换个类型解读（题53）
+</code></pre>
+<h3 id="类型范围信息">类型范围信息</h3>
+<pre tabindex="0"><code class="language-python">np.iinfo(np.int32).min / .max     # 整型范围（题48）
+np.finfo(np.float64).min / .max / .eps   # 浮点范围 + 最小精度
+</code></pre>
+<h3 id="结构化-dtype-每格是个小柜子">结构化 dtype（每格是个小柜子）</h3>
+<pre tabindex="0"><code class="language-python">color = np.dtype([("r", np.ubyte),
+                  ("g", np.ubyte),
+                  ("b", np.ubyte),
+                  ("a", np.ubyte)])
+arr = np.zeros(10, dtype=color)
+arr[0]['r'] = 255       # 按字段名访问
+
+# 嵌套结构化（题51）
+np.zeros(10, [('position', [('x', float), ('y', float)]),
+              ('color',    [('r', float), ('g', float), ('b', float)])])
+</code></pre>
+<hr/>
+<h2 id="第九部分-日期时间">第九部分：日期时间</h2>
+<pre tabindex="0"><code class="language-python">np.datetime64('today')                 # 今天
+np.datetime64('today') - np.timedelta64(1)   # 昨天
+np.arange('2016-07', '2016-08', dtype='datetime64[D]')  # 7 月每一天
+</code></pre>
+<p>单位代号：<code>Y / M / D / h / m / s / ms / us / ns</code></p>
+<hr/>
+<h2 id="第十部分-集合-查找类">第十部分：集合 / 查找类</h2>
+<pre tabindex="0"><code class="language-python">np.nonzero([1,2,0,0,4,0])     # 非零位置 → (array([0,1,4]),)
+np.where(cond, x, y)          # 三目：cond 真取 x、假取 y
+np.where(cond)                # 仅一参 = np.nonzero
+np.intersect1d(A, B)          # 交集（自动去重排序）
+np.union1d(A, B)              # 并集
+np.setdiff1d(A, B)            # 差集
+np.unique(A)                  # 去重
+np.unique(A, axis=0)          # 按行去重（题66、96）
+np.array_equal(A, B)          # 形状+值都相等
+np.allclose(A, B)             # 数值近似相等（带容差）
+</code></pre>
+<hr/>
+<h2 id="第十一部分-高频中级操作">第十一部分：高频中级操作</h2>
+<h3 id="bincount-按整数下标计数-累加-题64-65-68-74-83">bincount —— 按整数下标计数/累加（题64、65、68、74、83）</h3>
+<pre tabindex="0"><code class="language-python">np.bincount(I)                    # 数 I 里每个整数出现几次
+np.bincount(I, weights=X)         # 按下标累加 X 的对应值
+np.bincount(I).argmax()           # 出现最多的值
+np.repeat(np.arange(len(C)), C)   # bincount 的反操作
+</code></pre>
+<h3 id="add-at-累加器">add.at / 累加器</h3>
+<pre tabindex="0"><code class="language-python">np.add.at(Z, I, 1)        # 按 I 中的下标给 Z 加 1，重复下标会重复加（题64）
+np.add.reduce(Z)          # 等价 np.sum(Z)，但更快（题41）
+np.add.reduceat(Z, idx)   # 分段求和（题87 块和）
+np.subtract.outer(X, Y)   # 外积版减法 → 形成 (len(X), len(Y)) 矩阵（题47）
+</code></pre>
+<h3 id="沿轴排序">沿轴排序</h3>
+<pre tabindex="0"><code class="language-python">Z[Z[:,1].argsort()]    # 按第 1 列排序整个数组（题59）
+</code></pre>
+<h3 id="滑动窗口">滑动窗口</h3>
+<pre tabindex="0"><code class="language-python">from numpy.lib.stride_tricks import sliding_window_view
+sliding_window_view(Z, window_shape=3)        # 1D 滑窗（题75、76、81）
+sliding_window_view(Z, window_shape=(3, 3))   # 2D 滑窗（题84、87）
+</code></pre>
+<h3 id="其它常用">其它常用</h3>
+<pre tabindex="0"><code class="language-python">np.diff(x)               # 相邻差分（题98）
+np.cumsum(a)             # 累积和
+np.interp(xnew, x, y)    # 一维线性插值（题98）
+np.percentile(arr, [2.5, 97.5])   # 百分位（题100）
+np.roll(a, shift, axis)           # 循环位移（题73）
+np.put(Z, idx, value)             # 按一维位置批量赋值（题57）
+np.random.choice(range(N), k, replace=False)  # 从 0~N-1 抽 k 个不重复
+np.unpackbits(a, axis=1)          # 把整数展成二进制位（题95）
+</code></pre>
+<hr/>
+<h2 id="第十二部分-einsum-爱因斯坦求和-看到不要慌">第十二部分：einsum（爱因斯坦求和，看到不要慌）</h2>
+<p><strong>口诀</strong>：字符串 <code>'ij,jk-&gt;ik'</code> 描述形状变化——重复的字母是要"求和合并"的轴。</p>
+<pre tabindex="0"><code class="language-python">np.einsum('i-&gt;', A)         # = np.sum(A)
+np.einsum('i,i-&gt;i', A, B)   # = A * B（逐元素）
+np.einsum('i,i', A, B)      # = np.inner(A, B) 内积
+np.einsum('i,j-&gt;ij', A, B)  # = np.outer(A, B) 外积
+np.einsum('ij,ji-&gt;i', A, B) # 取 A@B 的对角线（题69）
+np.einsum('ij,ij-&gt;i', r, v) # 逐行点积（题78）
+</code></pre>
+<p>类似的还有 <code>np.tensordot</code>（题86）。</p>
+<hr/>
+<h2 id="第十三部分-性能-高级-stride-技巧">第十三部分：性能 / 高级 stride 技巧</h2>
+<pre tabindex="0"><code class="language-python">np.lib.stride_tricks.as_strided(Z, shape, strides)
+# 直接操控内存步长，能"零拷贝"做出滑窗、错位矩阵（题76、81、84）
+# 危险但快——sliding_window_view 是它的安全封装
+
+np.set_printoptions(threshold=float("inf"))  # 打印不省略（题49）
+</code></pre>
+<hr/>
+<h2 id="第十四部分-陷阱合集-看代码必看">第十四部分：陷阱合集（看代码必看）</h2>
+<pre tabindex="0"><code class="language-python"># ① from numpy import * 会覆盖内置 sum（题26）
+sum(range(5), -1)                # 9（-1 是 start）
+from numpy import *
+sum(range(5), -1)                # 调的是 np.sum，-1 是 axis → 10
+
+# ② 链式比较坏掉
+Z &lt; Z &gt; Z                        # Python 解释为 (Z&lt;Z) and (Z&gt;Z) → 数组报错
+
+# ③ list × N 和 array × N 不一样
+[1,2,3] * 2                      # [1,2,3,1,2,3]
+np.array([1,2,3]) * 2            # [2,4,6]
+
+# ④ nan 转 int 行为未定义
+np.array([np.nan]).astype(int)   # 警告，结果不可信
+
+# ⑤ 整数除整数 = nan / inf 也合法
+np.array(0) / np.array(0)        # nan
+np.array(0) // np.array(0)       # 0（带警告）
+
+# ⑥ Z&lt;-Z 不是「Z 小于负 Z」语法歧义
+# Python 把它解析成 Z &lt; -Z，是合法的（题27）
+</code></pre>
+<hr/>
+<h2 id="第十五部分-读代码时的-翻译模板">第十五部分：读代码时的「翻译模板」</h2>
+<p>看到一段陌生 numpy 代码，<strong>按这个顺序</strong>在心里念，几乎不会卡：</p>
+<ol>
+<li><strong>shape 是什么？</strong> —— 几维、各维多大？</li>
+<li><strong>dtype 是什么？</strong> —— 整型、浮点、还是结构化？</li>
+<li><strong>这一行在改形状还是改值？</strong> —— reshape / 索引赋值 / 算术</li>
+<li><strong>有没有广播？</strong> —— 两侧 shape 不同必有</li>
+<li><strong>是视图还是拷贝？</strong> —— 切片是视图；花式索引、布尔索引是拷贝</li>
+<li><strong><code>axis=</code> 是哪一维？</strong> —— 沿这一维压扁</li>
+<li><strong>有 <code>out=</code>、<code>+=</code>、<code>view()</code> 吗？</strong> —— 那是原地操作，会改原数据</li>
+<li><strong>看到 <code>einsum</code> / <code>as_strided</code> / <code>bincount</code></strong>？ —— 翻这份文档第 11–13 节</li>
+</ol>
+<hr/>
+<h2 id="附-100-题里出现过的所有-工具-按主题分类">附：100 题里出现过的所有"工具"按主题分类</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>用到的 API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建</td>
+<td>zeros, ones, eye, diag, arange, linspace, random.{random,uniform,randint,rand,randn,choice,shuffle}, tile, pad, broadcast_to, fromiter, genfromtxt, meshgrid, indices</td>
+</tr>
+<tr>
+<td>形状</td>
+<td>reshape, T, flatten, ravel, newaxis/None, atleast_2d, expand_dims</td>
+</tr>
+<tr>
+<td>索引</td>
+<td>nonzero, where, unravel_index, flat, take, put</td>
+</tr>
+<tr>
+<td>聚合</td>
+<td>sum, mean, std, min, max, argmin, argmax, argsort, argpartition, all, any, cumsum, diff, percentile</td>
+</tr>
+<tr>
+<td>数学</td>
+<td>floor, ceil, round, trunc, sign, abs, copysign, sqrt, exp, sin, cos, arctan2, power, negative, logical_not</td>
+</tr>
+<tr>
+<td>矩阵</td>
+<td>matmul, @, dot, linalg.{svd,matrix_rank,det,norm}, tensordot</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>astype, view, dtype, iinfo, finfo</td>
+</tr>
+<tr>
+<td>集合</td>
+<td>intersect1d, union1d, setdiff1d, unique, array_equal, allclose, isnan</td>
+</tr>
+<tr>
+<td>ufunc</td>
+<td>add.at, add.reduce, add.reduceat, subtract.outer, multiply, divide</td>
+</tr>
+<tr>
+<td>高级</td>
+<td>bincount, repeat, roll, einsum, sliding_window_view, stride_tricks.as_strided, ndenumerate, ndindex, nditer</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>datetime64, timedelta64</td>
+</tr>
+<tr>
+<td>错误</td>
+<td>seterr, errstate</td>
+</tr>
+<tr>
+<td>打印</td>
+<td>set_printoptions, info</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<blockquote>
+<p><strong>结语</strong>：写 numpy 交给 Claude Code，你的工作转向<strong>审稿</strong>——
+扫一眼 shape/dtype 是否符合预期、有没有视图陷阱、广播方向对不对、<code>axis</code> 是哪一维。
+这份文档<strong>只为读懂代码服务</strong>，不需要背任何 API。看到陌生 API 就回来翻一下，对应主题查到就够。</p>
+</blockquote>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html"><small>上一篇</small>numpy-100 第 1-23 题 · 复盘笔记</a><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html"><small>下一篇</small>Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86-%E5%BF%83%E6%99%BA%E6%A8%A1%E5%9E%8B-90-%E7%9A%84%E4%BB%A3%E7%A0%81%E9%83%BD%E9%9D%A0%E8%BF%99%E5%B1%82%E7%90%86%E8%A7%A3">第一部分：心智模型（90% 的代码都靠这层理解）</a></li><li class=indent><a href="#1-ndarray-%E4%B8%89%E4%BB%B6%E5%A5%97-shape-dtype-ndim">1. ndarray 三件套： shape / dtype / ndim</a></li><li class=indent><a href="#2-%E8%BD%B4-axis-shape-%E9%87%8C%E7%9A%84%E4%BD%8D%E7%BD%AE">2. 「轴」(axis) = shape 里的位置</a></li><li class=indent><a href="#3-%E8%A7%86%E5%9B%BE-vs-%E6%8B%B7%E8%B4%9D-%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E5%9D%91">3. 视图 vs 拷贝（最常见的坑）</a></li><li class=indent><a href="#4-%E5%B9%BF%E6%92%AD-broadcasting-%E5%BD%A2%E7%8A%B6%E4%B8%8D%E4%B8%80%E6%A0%B7%E4%B9%9F%E8%83%BD%E7%AE%97">4. 广播（broadcasting）—— 形状不一样也能算</a></li><li class=indent><a href="#5-%E5%8E%9F%E5%9C%B0-vs-%E6%96%B0%E5%BB%BA-%E7%9C%8B%E5%88%B0-out-%E5%B0%B1%E6%98%AF%E5%8E%9F%E5%9C%B0">5. 原地 vs 新建（看到 out= 就是原地）</a></li><li><a href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-%E5%88%9B%E5%BB%BA%E6%95%B0%E7%BB%84-%E7%9C%8B%E5%88%B0%E8%BF%99%E4%BA%9B%E5%86%99%E6%B3%95%E8%A6%81%E7%A7%92%E6%87%82">第二部分：创建数组（看到这些写法要秒懂）</a></li><li><a href="#%E7%AC%AC%E4%B8%89%E9%83%A8%E5%88%86-%E7%B4%A2%E5%BC%95%E5%92%8C%E5%88%87%E7%89%87-%E5%BF%85%E6%87%82%E5%9B%9B%E7%A7%8D">第三部分：索引和切片（必懂四种）</a></li><li class=indent><a href="#1-%E5%9F%BA%E6%9C%AC%E7%B4%A2%E5%BC%95">1. 基本索引</a></li><li class=indent><a href="#2-%E8%8A%B1%E5%BC%8F%E7%B4%A2%E5%BC%95-%E7%94%A8%E5%88%97%E8%A1%A8-%E6%95%B0%E7%BB%84%E5%BD%93%E4%B8%8B%E6%A0%87">2. 花式索引（用列表/数组当下标）</a></li><li class=indent><a href="#3-%E5%B8%83%E5%B0%94%E7%B4%A2%E5%BC%95">3. 布尔索引</a></li><li class=indent><a href="#4-%E4%B8%80%E7%BB%B4%E4%B8%8B%E6%A0%87-%E5%A4%9A%E7%BB%B4%E4%B8%8B%E6%A0%87">4. 一维下标 ↔ 多维下标</a></li><li class=indent><a href="#5-%E5%B9%B3%E9%93%BA%E8%AE%BF%E9%97%AE">5. 平铺访问</a></li><li><a href="#%E7%AC%AC%E5%9B%9B%E9%83%A8%E5%88%86-%E5%BD%A2%E7%8A%B6%E5%92%8C%E6%8E%92%E5%88%97%E5%8F%98%E6%8D%A2">第四部分：形状和排列变换</a></li><li><a href="#%E7%AC%AC%E4%BA%94%E9%83%A8%E5%88%86-%E8%81%9A%E5%90%88-%E6%95%B0%E5%AD%A6">第五部分：聚合 / 数学</a></li><li class=indent><a href="#%E8%81%9A%E5%90%88-%E5%B8%A6-axis-%E5%8F%82%E6%95%B0">聚合（带 axis 参数）</a></li><li class=indent><a href="#%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0-%E5%8F%96%E6%95%B4%E9%AB%98%E9%A2%91">数学函数（取整高频）</a></li><li class=indent><a href="#%E7%9F%A9%E9%98%B5%E8%BF%90%E7%AE%97">矩阵运算</a></li><li><a href="#%E7%AC%AC%E5%85%AD%E9%83%A8%E5%88%86-%E7%89%B9%E6%AE%8A%E5%80%BC-nan-inf">第六部分：特殊值 nan / inf</a></li><li><a href="#%E7%AC%AC%E4%B8%83%E9%83%A8%E5%88%86-%E8%AD%A6%E5%91%8A-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86">第七部分：警告 / 错误处理</a></li><li><a href="#%E7%AC%AC%E5%85%AB%E9%83%A8%E5%88%86-dtype-%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2">第八部分：dtype / 类型转换</a></li><li class=indent><a href="#%E5%9F%BA%E6%9C%AC%E7%B1%BB%E5%9E%8B">基本类型</a></li><li class=indent><a href="#%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2">类型转换</a></li><li class=indent><a href="#%E7%B1%BB%E5%9E%8B%E8%8C%83%E5%9B%B4%E4%BF%A1%E6%81%AF">类型范围信息</a></li><li class=indent><a href="#%E7%BB%93%E6%9E%84%E5%8C%96-dtype-%E6%AF%8F%E6%A0%BC%E6%98%AF%E4%B8%AA%E5%B0%8F%E6%9F%9C%E5%AD%90">结构化 dtype（每格是个小柜子）</a></li><li><a href="#%E7%AC%AC%E4%B9%9D%E9%83%A8%E5%88%86-%E6%97%A5%E6%9C%9F%E6%97%B6%E9%97%B4">第九部分：日期时间</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E9%83%A8%E5%88%86-%E9%9B%86%E5%90%88-%E6%9F%A5%E6%89%BE%E7%B1%BB">第十部分：集合 / 查找类</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%B8%80%E9%83%A8%E5%88%86-%E9%AB%98%E9%A2%91%E4%B8%AD%E7%BA%A7%E6%93%8D%E4%BD%9C">第十一部分：高频中级操作</a></li><li class=indent><a href="#bincount-%E6%8C%89%E6%95%B4%E6%95%B0%E4%B8%8B%E6%A0%87%E8%AE%A1%E6%95%B0-%E7%B4%AF%E5%8A%A0-%E9%A2%9864-65-68-74-83">bincount —— 按整数下标计数/累加（题64、65、68、74、83）</a></li><li class=indent><a href="#add-at-%E7%B4%AF%E5%8A%A0%E5%99%A8">add.at / 累加器</a></li><li class=indent><a href="#%E6%B2%BF%E8%BD%B4%E6%8E%92%E5%BA%8F">沿轴排序</a></li><li class=indent><a href="#%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3">滑动窗口</a></li><li class=indent><a href="#%E5%85%B6%E5%AE%83%E5%B8%B8%E7%94%A8">其它常用</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%83%A8%E5%88%86-einsum-%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6%E6%B1%82%E5%92%8C-%E7%9C%8B%E5%88%B0%E4%B8%8D%E8%A6%81%E6%85%8C">第十二部分：einsum（爱因斯坦求和，看到不要慌）</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%B8%89%E9%83%A8%E5%88%86-%E6%80%A7%E8%83%BD-%E9%AB%98%E7%BA%A7-stride-%E6%8A%80%E5%B7%A7">第十三部分：性能 / 高级 stride 技巧</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%83%A8%E5%88%86-%E9%99%B7%E9%98%B1%E5%90%88%E9%9B%86-%E7%9C%8B%E4%BB%A3%E7%A0%81%E5%BF%85%E7%9C%8B">第十四部分：陷阱合集（看代码必看）</a></li><li><a href="#%E7%AC%AC%E5%8D%81%E4%BA%94%E9%83%A8%E5%88%86-%E8%AF%BB%E4%BB%A3%E7%A0%81%E6%97%B6%E7%9A%84-%E7%BF%BB%E8%AF%91%E6%A8%A1%E6%9D%BF">第十五部分：读代码时的「翻译模板」</a></li><li><a href="#%E9%99%84-100-%E9%A2%98%E9%87%8C%E5%87%BA%E7%8E%B0%E8%BF%87%E7%9A%84%E6%89%80%E6%9C%89-%E5%B7%A5%E5%85%B7-%E6%8C%89%E4%B8%BB%E9%A2%98%E5%88%86%E7%B1%BB">附：100 题里出现过的所有&quot;工具&quot;按主题分类</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>

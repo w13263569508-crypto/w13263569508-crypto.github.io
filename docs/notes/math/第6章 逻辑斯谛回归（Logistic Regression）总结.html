@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="1. 解决什么问题？ 线性回归解决的是： 根据输入特征预测一个连续值。 例如： 房屋面积 → 房价 输出： 100万 但是很多机器学习任务需要预测类别： 例如： 邮件内容 → 是否垃圾邮件
+
+用户行为 → 是否购买
+
+图片 → 猫/狗 输出">
+<title>第6章 逻辑斯谛回归（Logistic Regression） · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details open><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html" aria-current="page">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details open><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html" aria-current="page">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../math.html">数学与机器学习</a></div><h1>第6章 逻辑斯谛回归（Logistic Regression）</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#1-%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">1. 解决什么问题？</a></li><li><a href="#2-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E4%BD%BF%E7%94%A8%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92">2. 为什么不能直接使用线性回归？</a></li><li><a href="#3-sigmoid%E5%87%BD%E6%95%B0">3. Sigmoid函数</a></li><li><a href="#%E4%BD%9C%E7%94%A8">作用</a></li><li><a href="#%E7%9B%B4%E8%A7%82%E7%90%86%E8%A7%A3">直观理解</a></li><li><a href="#4-%E5%88%86%E7%B1%BB%E9%98%88%E5%80%BC">4. 分类阈值</a></li><li><a href="#5-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1">5. 最大似然估计</a></li><li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6">为什么需要最大似然？</a></li><li><a href="#6-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81log">6. 为什么需要log？</a></li><li><a href="#7-%E4%BA%A4%E5%8F%89%E7%86%B5-cross-entropy">7. 交叉熵（Cross Entropy）</a></li><li><a href="#%E4%BD%9C%E7%94%A8-2">作用</a></li><li><a href="#%E7%9B%B4%E8%A7%82%E7%90%86%E8%A7%A3-2">直观理解</a></li><li><a href="#8-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E5%92%8C%E4%BA%A4%E5%8F%89%E7%86%B5%E5%85%B3%E7%B3%BB">8. 最大似然和交叉熵关系</a></li><li><a href="#9-%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D">9. 梯度下降</a></li><li><a href="#10-%E6%AD%A3%E5%88%99%E5%8C%96-regularization">10. 正则化（Regularization）</a></li><li><a href="#11-softmax">11. Softmax</a></li><li><a href="#12-%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5">12. 混淆矩阵</a></li><li><a href="#13-accuracy%E5%87%86%E7%A1%AE%E7%8E%87">13. Accuracy准确率</a></li><li><a href="#14-precision%E7%B2%BE%E7%A1%AE%E7%8E%87">14. Precision精确率</a></li><li><a href="#15-recall%E5%8F%AC%E5%9B%9E%E7%8E%87">15. Recall召回率</a></li><li><a href="#16-f1-score">16. F1 Score</a></li><li><a href="#17-roc-auc">17. ROC-AUC</a></li><li><a href="#roc">ROC</a></li><li><a href="#auc">AUC</a></li><li><a href="#18-kl%E6%95%A3%E5%BA%A6">18. KL散度</a></li><li><a href="#%E6%9C%AC%E7%AB%A0%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E9%93%BE">本章核心知识链</a></li><li><a href="#%E5%BF%85%E9%A1%BB%E6%8E%8C%E6%8F%A1">必须掌握</a></li><li><a href="#%E5%8F%AF%E4%BB%A5%E6%9A%82%E6%97%B6%E8%B7%B3%E8%BF%87">可以暂时跳过</a></li></ul></details><article class="prose"><h2 id="1-解决什么问题">1. 解决什么问题？</h2>
+<p>线性回归解决的是：</p>
+<blockquote>
+<p>根据输入特征预测一个连续值。</p>
+</blockquote>
+<p>例如：</p>
+<pre tabindex="0"><code>房屋面积 → 房价
+</code></pre>
+<p>输出：</p>
+<pre tabindex="0"><code>100万
+</code></pre>
+<p>但是很多机器学习任务需要预测类别：</p>
+<p>例如：</p>
+<pre tabindex="0"><code>邮件内容 → 是否垃圾邮件
+
+用户行为 → 是否购买
+
+图片 → 猫/狗
+</code></pre>
+<p>输出：</p>
+<pre tabindex="0"><code>0 / 1
+</code></pre>
+<p>这类问题叫：</p>
+<blockquote>
+<p>分类问题。</p>
+</blockquote>
+<hr/>
+<h2 id="2-为什么不能直接使用线性回归">2. 为什么不能直接使用线性回归？</h2>
+<p>线性模型：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>θ</mi><mi>T</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">z=\theta^Tx</annotation></semantics></math></span></div>
+<p>输出范围：</p>
+<pre tabindex="0"><code>-∞ ~ +∞
+</code></pre>
+<p>但是分类需要概率：</p>
+<pre tabindex="0"><code>0 ~ 1
+</code></pre>
+<p>例如：</p>
+<pre tabindex="0"><code>垃圾邮件概率 = 0.95
+</code></pre>
+<p>所以需要一个函数把任意值转换成概率。</p>
+<hr/>
+<h2 id="3-sigmoid函数">3. Sigmoid函数</h2>
+<h2 id="作用">作用</h2>
+<p>Sigmoid：</p>
+<blockquote>
+<p>将线性模型输出转换成0~1之间的概率。</p>
+</blockquote>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(x)=\frac{1}{1+e^{-x}}</annotation></semantics></math></span></div>
+<p>效果：</p>
+<pre tabindex="0"><code>输入很小
+
+↓
+
+接近0
+
+
+输入很大
+
+↓
+
+接近1
+</code></pre>
+<p>逻辑回归：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msup><mi>θ</mi><mi>T</mi></msup><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_\theta(x)=\sigma(\theta^Tx)</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="直观理解">直观理解</h2>
+<p>模型首先计算：</p>
+<pre tabindex="0"><code>这个样本像不像正类别
+</code></pre>
+<p>得到一个分数：</p>
+<pre tabindex="0"><code>θTx = 3
+</code></pre>
+<p>经过Sigmoid：</p>
+<pre tabindex="0"><code>概率=0.95
+</code></pre>
+<p>表示：</p>
+<pre tabindex="0"><code>属于正类别的概率95%
+</code></pre>
+<hr/>
+<h2 id="4-分类阈值">4. 分类阈值</h2>
+<p>Sigmoid输出的是概率。</p>
+<p>通常：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p&gt;0.5</annotation></semantics></math></span></div>
+<p>认为：</p>
+<pre tabindex="0"><code>类别1
+</code></pre>
+<p>否则：</p>
+<pre tabindex="0"><code>类别0
+</code></pre>
+<p>实际业务可以调整阈值。</p>
+<p>例如：</p>
+<p>疾病检测：</p>
+<p>更关注不能漏诊。</p>
+<p>可能：</p>
+<pre tabindex="0"><code>概率&gt;0.01
+
+就认为可能患病
+</code></pre>
+<hr/>
+<h2 id="5-最大似然估计">5. 最大似然估计</h2>
+<h2 id="为什么需要最大似然">为什么需要最大似然？</h2>
+<p>模型参数：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span></div>
+<p>未知。</p>
+<p>训练目标：</p>
+<blockquote>
+<p>找到一组参数，让模型预测正确答案的概率最大。</p>
+</blockquote>
+<p>例如：</p>
+<p>真实：</p>
+<pre tabindex="0"><code>猫
+</code></pre>
+<p>模型A：</p>
+<pre tabindex="0"><code>猫概率=0.9
+</code></pre>
+<p>模型B：</p>
+<pre tabindex="0"><code>猫概率=0.3
+</code></pre>
+<p>模型A更好。</p>
+<p>所以：</p>
+<p>目标：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>max</mi><mo>⁡</mo><mi>L</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max L(\theta)</annotation></semantics></math></span></div>
+<p>这个函数叫：</p>
+<blockquote>
+<p>似然函数。</p>
+</blockquote>
+<hr/>
+<h2 id="6-为什么需要log">6. 为什么需要log？</h2>
+<p>似然函数：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>2</mn></msub><msub><mi>p</mi><mn>3</mn></msub><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">L(\theta)=p_1p_2p_3...</annotation></semantics></math></span></div>
+<p>多个概率相乘：</p>
+<p>问题：</p>
+<ul>
+<li>数值太小</li>
+<li>计算困难</li>
+</ul>
+<p>所以取log：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>l</mi><mi>o</mi><mi>g</mi><mi>L</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">logL(\theta)</annotation></semantics></math></span></div>
+<p>因为：</p>
+<p>log不会改变大小关系。</p>
+<p>同时：</p>
+<p>乘法变加法：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>l</mi><mi>o</mi><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo>∗</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>l</mi><mi>o</mi><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>l</mi><mi>o</mi><mi>g</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">log(a*b)=log(a)+log(b)</annotation></semantics></math></span></div>
+<p>更容易优化。</p>
+<hr/>
+<h2 id="7-交叉熵-cross-entropy">7. 交叉熵（Cross Entropy）</h2>
+<h2 id="作用-2">作用</h2>
+<p>交叉熵：</p>
+<blockquote>
+<p>衡量模型预测概率和真实答案之间的差距。</p>
+</blockquote>
+<p>目标：</p>
+<p>让交叉熵越小越好。</p>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>o</mi><mi>s</mi><mi>s</mi><mo>=</mo><mo>−</mo><mi>y</mi><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Loss=-y\log(p)-(1-y)\log(1-p)</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>：真实标签</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>：模型预测正类别概率</li>
+</ul>
+<hr/>
+<h2 id="直观理解-2">直观理解</h2>
+<p>真实：</p>
+<pre tabindex="0"><code>y=1
+</code></pre>
+<p>模型预测：</p>
+<pre tabindex="0"><code>p=0.9
+</code></pre>
+<p>说明：</p>
+<p>模型很有信心，并且预测正确。</p>
+<p>损失：</p>
+<pre tabindex="0"><code>小
+</code></pre>
+<p>如果：</p>
+<pre tabindex="0"><code>p=0.01
+</code></pre>
+<p>说明：</p>
+<p>模型非常自信但是错了。</p>
+<p>损失：</p>
+<pre tabindex="0"><code>巨大
+</code></pre>
+<hr/>
+<h2 id="8-最大似然和交叉熵关系">8. 最大似然和交叉熵关系</h2>
+<p>逻辑回归训练过程：</p>
+<pre tabindex="0"><code>最大似然
+
+↓
+
+最大化log likelihood
+
+↓
+
+取负
+
+↓
+
+最小化交叉熵
+</code></pre>
+<p>所以：</p>
+<blockquote>
+<p>逻辑回归本质就是通过最小化交叉熵训练模型。</p>
+</blockquote>
+<hr/>
+<h2 id="9-梯度下降">9. 梯度下降</h2>
+<p>目的：</p>
+<p>寻找最优参数θ。</p>
+<p>过程：</p>
+<pre tabindex="0"><code>初始化参数θ
+
+↓
+
+预测
+
+↓
+
+计算损失
+
+↓
+
+计算梯度
+
+↓
+
+更新参数
+
+↓
+
+重复
+</code></pre>
+<p>更新公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mi mathvariant="normal">∇</mi><mi>J</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\theta=\theta-\eta\nabla J(\theta)</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>：模型参数</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span>：学习率</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>J</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\nabla J(\theta)</annotation></semantics></math></span>：损失函数梯度</li>
+</ul>
+<p>直观理解：</p>
+<pre tabindex="0"><code>梯度告诉模型：
+
+应该往哪个方向调整
+
+
+学习率告诉模型：
+
+每次调整多少
+</code></pre>
+<hr/>
+<h2 id="10-正则化-regularization">10. 正则化（Regularization）</h2>
+<p>问题：</p>
+<p>模型太复杂：</p>
+<pre tabindex="0"><code>训练数据表现很好
+
+测试数据表现差
+</code></pre>
+<p>称为：</p>
+<blockquote>
+<p>过拟合。</p>
+</blockquote>
+<p>解决：</p>
+<p>给模型增加限制。</p>
+<p>L2正则：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>L</mi><mi>o</mi><mi>s</mi><mi>s</mi><mo>+</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∣</mi><mi>θ</mi><mi mathvariant="normal">∣</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J(\theta)=Loss+\frac{\lambda}{2}||\theta||^2</annotation></semantics></math></span></div>
+<p>作用：</p>
+<blockquote>
+<p>限制参数不要过大，让模型更加简单。</p>
+</blockquote>
+<hr/>
+<h2 id="11-softmax">11. Softmax</h2>
+<p>Sigmoid：</p>
+<p>只能解决：</p>
+<pre tabindex="0"><code>二分类
+</code></pre>
+<p>例如：</p>
+<pre tabindex="0"><code>猫 / 狗
+</code></pre>
+<p>如果：</p>
+<pre tabindex="0"><code>猫
+狗
+鸟
+</code></pre>
+<p>需要：</p>
+<p>Softmax。</p>
+<p>作用：</p>
+<blockquote>
+<p>将多个类别分数转换成概率。</p>
+</blockquote>
+<p>例如：</p>
+<p>模型输出：</p>
+<pre tabindex="0"><code>猫 5
+狗 2
+鸟 1
+</code></pre>
+<p>Softmax后：</p>
+<pre tabindex="0"><code>猫 0.84
+
+狗 0.11
+
+鸟 0.05
+</code></pre>
+<p>概率和：</p>
+<pre tabindex="0"><code>=1
+</code></pre>
+<hr/>
+<h2 id="12-混淆矩阵">12. 混淆矩阵</h2>
+<p>评价分类模型。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>真实</th>
+<th>预测</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正</td>
+<td>正</td>
+<td>TP</td>
+</tr>
+<tr>
+<td>正</td>
+<td>负</td>
+<td>FN</td>
+</tr>
+<tr>
+<td>负</td>
+<td>正</td>
+<td>FP</td>
+</tr>
+<tr>
+<td>负</td>
+<td>负</td>
+<td>TN</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="13-accuracy准确率">13. Accuracy准确率</h2>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Accuracy=\frac{TP+TN}{TP+FP+FN+TN}</annotation></semantics></math></span></div>
+<p>含义：</p>
+<p>预测正确比例。</p>
+<p>缺点：</p>
+<p>类别不均衡时容易失效。</p>
+<hr/>
+<h2 id="14-precision精确率">14. Precision精确率</h2>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Precision=\frac{TP}{TP+FP}</annotation></semantics></math></span></div>
+<p>含义：</p>
+<p>预测为正的样本里面，有多少是真的。</p>
+<p>关注：</p>
+<blockquote>
+<p>少误报。</p>
+</blockquote>
+<hr/>
+<h2 id="15-recall召回率">15. Recall召回率</h2>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Recall=\frac{TP}{TP+FN}</annotation></semantics></math></span></div>
+<p>含义：</p>
+<p>真正正样本里面找出来多少。</p>
+<p>关注：</p>
+<blockquote>
+<p>少漏掉。</p>
+</blockquote>
+<hr/>
+<h2 id="16-f1-score">16. F1 Score</h2>
+<p>综合Precision和Recall。</p>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>×</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>+</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F1=\frac{2Precision \times Recall}{Precision+Recall}</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="17-roc-auc">17. ROC-AUC</h2>
+<h2 id="roc">ROC</h2>
+<p>改变分类阈值：</p>
+<p>例如：</p>
+<pre tabindex="0"><code>0.9
+
+0.5
+
+0.1
+</code></pre>
+<p>观察：</p>
+<ul>
+<li>真正率TPR</li>
+<li>假正率FPR</li>
+</ul>
+<p>形成曲线。</p>
+<hr/>
+<h2 id="auc">AUC</h2>
+<p>ROC曲线下面积。</p>
+<p>直观理解：</p>
+<blockquote>
+<p>衡量模型排序能力。</p>
+</blockquote>
+<p>类似推荐系统：</p>
+<pre tabindex="0"><code>相关商品
+
+是否排在
+
+不相关商品前面
+</code></pre>
+<p>AUC越大：</p>
+<p>排序能力越强。</p>
+<hr/>
+<h2 id="18-kl散度">18. KL散度</h2>
+<p>作用：</p>
+<p>衡量两个概率分布差异。</p>
+<p>例如：</p>
+<p>真实：</p>
+<pre tabindex="0"><code>猫70%
+狗30%
+</code></pre>
+<p>模型：</p>
+<pre tabindex="0"><code>猫60%
+狗40%
+</code></pre>
+<p>差距小。</p>
+<p>KL散度：</p>
+<p>小。</p>
+<hr/>
+<h2 id="本章核心知识链">本章核心知识链</h2>
+<pre tabindex="0"><code>分类问题
+
+↓
+
+线性模型 θTx
+
+↓
+
+Sigmoid
+
+↓
+
+概率输出
+
+↓
+
+最大似然
+
+↓
+
+log likelihood
+
+↓
+
+交叉熵
+
+↓
+
+梯度下降
+
+↓
+
+训练模型
+</code></pre>
+<hr/>
+<h2 id="必须掌握">必须掌握</h2>
+<p>✅ Sigmoid作用</p>
+<p>✅ 为什么需要概率</p>
+<p>✅ 最大似然直觉</p>
+<p>✅ 交叉熵是什么</p>
+<p>✅ 梯度下降如何优化</p>
+<p>✅ 正则化解决过拟合</p>
+<p>✅ Precision / Recall区别</p>
+<p>✅ AUC表示排序能力</p>
+<hr/>
+<h2 id="可以暂时跳过">可以暂时跳过</h2>
+<p>⏸ KL散度推导</p>
+<p>⏸ 最大熵</p>
+<p>⏸ 各种公式证明</p>
+<p>⏸ 矩阵形式推导</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html"><small>上一篇</small>参数化模型总结：从线性模型到深度学习</a><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html"><small>下一篇</small>双线性模型（Bilinear Model）</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#1-%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">1. 解决什么问题？</a></li><li><a href="#2-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E4%BD%BF%E7%94%A8%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92">2. 为什么不能直接使用线性回归？</a></li><li><a href="#3-sigmoid%E5%87%BD%E6%95%B0">3. Sigmoid函数</a></li><li><a href="#%E4%BD%9C%E7%94%A8">作用</a></li><li><a href="#%E7%9B%B4%E8%A7%82%E7%90%86%E8%A7%A3">直观理解</a></li><li><a href="#4-%E5%88%86%E7%B1%BB%E9%98%88%E5%80%BC">4. 分类阈值</a></li><li><a href="#5-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1">5. 最大似然估计</a></li><li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6">为什么需要最大似然？</a></li><li><a href="#6-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81log">6. 为什么需要log？</a></li><li><a href="#7-%E4%BA%A4%E5%8F%89%E7%86%B5-cross-entropy">7. 交叉熵（Cross Entropy）</a></li><li><a href="#%E4%BD%9C%E7%94%A8-2">作用</a></li><li><a href="#%E7%9B%B4%E8%A7%82%E7%90%86%E8%A7%A3-2">直观理解</a></li><li><a href="#8-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E5%92%8C%E4%BA%A4%E5%8F%89%E7%86%B5%E5%85%B3%E7%B3%BB">8. 最大似然和交叉熵关系</a></li><li><a href="#9-%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D">9. 梯度下降</a></li><li><a href="#10-%E6%AD%A3%E5%88%99%E5%8C%96-regularization">10. 正则化（Regularization）</a></li><li><a href="#11-softmax">11. Softmax</a></li><li><a href="#12-%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5">12. 混淆矩阵</a></li><li><a href="#13-accuracy%E5%87%86%E7%A1%AE%E7%8E%87">13. Accuracy准确率</a></li><li><a href="#14-precision%E7%B2%BE%E7%A1%AE%E7%8E%87">14. Precision精确率</a></li><li><a href="#15-recall%E5%8F%AC%E5%9B%9E%E7%8E%87">15. Recall召回率</a></li><li><a href="#16-f1-score">16. F1 Score</a></li><li><a href="#17-roc-auc">17. ROC-AUC</a></li><li><a href="#roc">ROC</a></li><li><a href="#auc">AUC</a></li><li><a href="#18-kl%E6%95%A3%E5%BA%A6">18. KL散度</a></li><li><a href="#%E6%9C%AC%E7%AB%A0%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E9%93%BE">本章核心知识链</a></li><li><a href="#%E5%BF%85%E9%A1%BB%E6%8E%8C%E6%8F%A1">必须掌握</a></li><li><a href="#%E5%8F%AF%E4%BB%A5%E6%9A%82%E6%97%B6%E8%B7%B3%E8%BF%87">可以暂时跳过</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>

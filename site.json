@@ -1,0 +1,69 @@
+{
+  "title": "从 Java 到 AI",
+  "sections": [
+    [
+      "start",
+      "转型路线",
+      "我从 Java 后端出发，按 Python、数学、机器学习、深度学习、大模型、RAG 和 Agent 拆解这条路线。",
+      "读完整路线，确定每个阶段要做的练习。"
+    ],
+    [
+      "python",
+      "Python 与数据处理",
+      "用 NumPy 和 Pandas 把 Java 里熟悉的数据处理换一种写法。",
+      "能解释数组形状、广播和 DataFrame 的筛选与聚合。"
+    ],
+    [
+      "math",
+      "数学与机器学习",
+      "把线性代数、概率和求导放回模型里理解，从损失函数、逻辑回归一路学到 SVM。",
+      "能解释损失函数怎样影响参数更新，自己完成一次分类实验。"
+    ],
+    [
+      "deep-learning",
+      "深度学习",
+      "从 MLP、CNN 到 RNN，跟踪输入、隐藏层和输出的形状。",
+      "用 PyTorch 跑通小模型训练，记录每层张量形状和验证结果。"
+    ],
+    [
+      "llm",
+      "NLP 与大模型",
+      "从词向量和序列建模过渡到 Transformer，再理解 RoPE、GQA、KV Cache 和微调。",
+      "画出一次前向传播，跑一次小规模微调并对比输出。",
+      [
+        [
+          "Happy-LLM",
+          "https://datawhalechina.github.io/happy-llm/"
+        ]
+      ]
+    ],
+    [
+      "rag",
+      "Embedding 与 RAG",
+      "把文本切块、向量召回、重排和引用串到一个应用里。",
+      "用 Java 和 Elasticsearch 跑通一个可追溯来源的问答，记录漏召回样例。"
+    ],
+    [
+      "agent",
+      "Agent 与工程化",
+      "从工具调用和工作流做起，继续理解上下文管理、执行状态和质量评估。",
+      "用 Java 做一个可运行的 Agent 流程，给失败重试和回归评估留出入口。",
+      [
+        [
+          "AI Agent Handbook",
+          "https://aliyun.github.io/ai-agent-handbook/"
+        ],
+        [
+          "Hello-Agents",
+          "https://github.com/datawhalechina/hello-agents"
+        ]
+      ]
+    ],
+    [
+      "practice",
+      "工程实践",
+      "记录贯穿学习和项目的开发方法。",
+      "把方案、实现和验证串成一次可复现的实践。"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "java-to-ai-blog",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "katex": "0.16.47"
+  }
+}

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="1. 什么是参数化模型？ 参数化模型（Parametric Model）的核心思想： 假设数据背后存在一个函数关系，通过学习函数中的参数，让模型完成预测。 我们希望找到： 但是现实中： 我们不知道真实函数是什么。 所以先假设： 其中： ：输">
+<title>参数化模型总结：从线性模型到深度学习 · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details open><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html" aria-current="page">参数化模型总结：从线性模型到深度学习</a></li><li><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details open><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html" aria-current="page">参数化模型总结：从线性模型到深度学习</a></li><li><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../math.html">数学与机器学习</a></div><h1>参数化模型总结：从线性模型到深度学习</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#1-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B">1. 什么是参数化模型？</a></li><li><a href="#2-%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E4%BE%8B%E5%AD%90-%E9%A2%84%E6%B5%8B%E7%94%A8%E6%88%B7%E6%98%AF%E5%90%A6%E5%96%9C%E6%AC%A2%E7%94%B5%E5%BD%B1">2. 一个完整例子：预测用户是否喜欢电影</a></li><li><a href="#3-%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B">3. 第一阶段：线性模型</a></li><li><a href="#4-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%97%AE%E9%A2%98">4. 线性模型的问题</a></li><li><a href="#5-%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3-mf">5. 第二阶段：矩阵分解（MF）</a></li><li><a href="#6-mf-%E8%A7%A3%E5%86%B3%E4%BA%86%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">6. MF 解决了什么问题？</a></li><li><a href="#7-mf-%E7%9A%84%E5%B1%80%E9%99%90">7. MF 的局限</a></li><li><a href="#8-%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5-fm-factorization-machine">8. 第三阶段：FM（Factorization Machine）</a></li><li><a href="#9-fm-%E5%92%8C-mf-%E7%9A%84%E5%8C%BA%E5%88%AB">9. FM 和 MF 的区别</a></li><li><a href="#mf">MF</a></li><li><a href="#fm">FM</a></li><li><a href="#10-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%87%BA%E7%8E%B0%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">10. 为什么出现神经网络？</a></li><li><a href="#11-mlp-%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA">11. MLP（多层感知机）</a></li><li><a href="#12-mlp-%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">12. MLP 解决什么问题？</a></li><li><a href="#13-cnn-%E8%A7%A3%E5%86%B3%E7%A9%BA%E9%97%B4%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98">13. CNN：解决空间数据问题</a></li><li><a href="#%E5%B1%80%E9%83%A8%E8%BF%9E%E6%8E%A5">局部连接</a></li><li><a href="#%E5%8F%82%E6%95%B0%E5%85%B1%E4%BA%AB">参数共享</a></li><li><a href="#14-rnn-%E8%A7%A3%E5%86%B3%E5%BA%8F%E5%88%97%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98">14. RNN：解决序列数据问题</a></li><li><a href="#15-gru-%E8%A7%A3%E5%86%B3-rnn-%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E9%97%AE%E9%A2%98">15. GRU：解决 RNN 长期记忆问题</a></li><li><a href="#reset-gate">Reset Gate</a></li><li><a href="#update-gate">Update Gate</a></li><li><a href="#16-%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E8%B7%AF%E7%BA%BF">16. 参数化模型发展路线</a></li><li><a href="#17-%E6%89%80%E6%9C%89%E6%A8%A1%E5%9E%8B%E6%9C%AC%E8%B4%A8%E6%98%AF%E4%BB%80%E4%B9%88">17. 所有模型本质是什么？</a></li><li><a href="#18-%E6%9C%80%E7%BB%88%E7%90%86%E8%A7%A3">18. 最终理解</a></li><li><a href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5">第一阶段</a></li><li><a href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5">第二阶段</a></li><li><a href="#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5">第三阶段</a></li><li><a href="#%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5">第四阶段</a></li><li><a href="#%E7%AC%AC%E4%BA%94%E9%98%B6%E6%AE%B5">第五阶段</a></li><li><a href="#19-%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%80%BB%E7%BB%93">19. 一句话总结</a></li></ul></details><article class="prose"><h2 id="1-什么是参数化模型">1. 什么是参数化模型？</h2>
+<p>参数化模型（Parametric Model）的核心思想：</p>
+<blockquote>
+<p>假设数据背后存在一个函数关系，通过学习函数中的参数，让模型完成预测。</p>
+</blockquote>
+<p>我们希望找到：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math></span></div>
+<p>但是现实中：</p>
+<p>我们不知道真实函数是什么。</p>
+<p>所以先假设：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}=f(x;\theta)</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：输入数据</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：模型预测结果</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>：真实结果</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>：模型参数</li>
+</ul>
+<p>训练过程：</p>
+<p>就是不断调整：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span></div>
+<p>让：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>≈</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{y}\approx y</annotation></semantics></math></span></div>
+<p>也就是：</p>
+<blockquote>
+<p>参数化模型的本质，就是通过数据自动学习参数，而不是人工写死规则。</p>
+</blockquote>
+<hr/>
+<h2 id="2-一个完整例子-预测用户是否喜欢电影">2. 一个完整例子：预测用户是否喜欢电影</h2>
+<p>假设现在要做一个电影推荐系统。</p>
+<p>输入：</p>
+<p>用户信息：</p>
+<ul>
+<li>年龄</li>
+<li>性别</li>
+<li>兴趣</li>
+<li>历史观看记录</li>
+</ul>
+<p>电影信息：</p>
+<ul>
+<li>类型</li>
+<li>导演</li>
+<li>演员</li>
+<li>标签</li>
+</ul>
+<p>目标：</p>
+<p>预测：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span></div>
+<p>其中：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></span></div>
+<p>表示：</p>
+<p>用户喜欢。</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math></span></div>
+<p>表示：</p>
+<p>用户不喜欢。</p>
+<p>接下来看看不同模型如何解决这个问题。</p>
+<hr/>
+<h2 id="3-第一阶段-线性模型">3. 第一阶段：线性模型</h2>
+<p>最简单的想法：</p>
+<p>认为每个因素都会影响最终结果。</p>
+<p>例如：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mo>+</mo><msub><mi>w</mi><mi>n</mi></msub><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\hat y=w_1x_1+w_2x_2+...+w_nx_n+b</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：特征</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>：特征权重</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：偏置</li>
+</ul>
+<p>例如：</p>
+<p>观看次数：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">w=0.8</annotation></semantics></math></span></div>
+<p>说明：</p>
+<p>观看次数对喜欢程度影响较大。</p>
+<p>年龄：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">w=0.2</annotation></semantics></math></span></div>
+<p>说明：</p>
+<p>影响较小。</p>
+<hr/>
+<h2 id="4-线性模型的问题">4. 线性模型的问题</h2>
+<p>现实世界中的关系通常不是简单相加。</p>
+<p>例如：</p>
+<p>用户喜欢电影：</p>
+<p>可能不是因为：</p>
+<p>年龄 + 类型</p>
+<p>而是：</p>
+<p>年龄</p>
+<ul>
+<li></li>
+</ul>
+<p>喜欢科幻</p>
+<ul>
+<li></li>
+</ul>
+<p>喜欢某导演</p>
+<ul>
+<li></li>
+</ul>
+<p>以前看过类似电影</p>
+<p>共同作用。</p>
+<p>例如：</p>
+<p>年轻用户：</p>
+<p>不一定喜欢所有科幻电影。</p>
+<p>但是：</p>
+<p>年轻用户</p>
+<ul>
+<li></li>
+</ul>
+<p>喜欢漫威</p>
+<ul>
+<li></li>
+</ul>
+<p>喜欢动作片</p>
+<p>可能更容易喜欢某部电影。</p>
+<p>线性模型无法很好表示：</p>
+<blockquote>
+<p>特征之间复杂组合关系。</p>
+</blockquote>
+<hr/>
+<h2 id="5-第二阶段-矩阵分解-mf">5. 第二阶段：矩阵分解（MF）</h2>
+<p>推荐系统发现：</p>
+<p>用户和商品之间存在隐藏关系。</p>
+<p>例如：</p>
+<p>用户喜欢：</p>
+<ul>
+<li>科幻</li>
+<li>动作</li>
+<li>超级英雄</li>
+</ul>
+<p>电影：</p>
+<ul>
+<li>漫威</li>
+<li>科幻</li>
+<li>动作</li>
+</ul>
+<p>虽然没有明确标签：</p>
+<p>但是二者存在匹配。</p>
+<p>于是：</p>
+<p>将用户和电影转换成向量。</p>
+<p>用户：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false">[</mo><mn>0.2</mn><mo separator="true">,</mo><mn>0.8</mn><mo separator="true">,</mo><mn>0.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">u=[0.2,0.8,0.5]</annotation></semantics></math></span></div>
+<p>电影：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false">[</mo><mn>0.3</mn><mo separator="true">,</mo><mn>0.7</mn><mo separator="true">,</mo><mn>0.6</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">v=[0.3,0.7,0.6]</annotation></semantics></math></span></div>
+<p>预测：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msup><mi>u</mi><mi>T</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">\hat y=u^Tv</annotation></semantics></math></span></div>
+<p>展开：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><msub><mi>u</mi><mn>3</mn></msub><msub><mi>v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\hat y=u_1v_1+u_2v_2+u_3v_3</annotation></semantics></math></span></div>
+<p>向量越接近：</p>
+<p>说明用户越可能喜欢电影。</p>
+<hr/>
+<h2 id="6-mf-解决了什么问题">6. MF 解决了什么问题？</h2>
+<p>之前：</p>
+<p>用户-电影关系：</p>
+<p>需要直接记录：</p>
+<p>用户是否喜欢电影。</p>
+<p>但是现实：</p>
+<p>用户不可能评价所有电影。</p>
+<p>因此产生：</p>
+<blockquote>
+<p>稀疏矩阵问题。</p>
+</blockquote>
+<p>例如：</p>
+<p>用户 × 电影：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1000000</mn><mo>×</mo><mn>1000000</mn></mrow><annotation encoding="application/x-tex">1000000\times1000000</annotation></semantics></math></span></div>
+<p>理论上：</p>
+<p>有：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">10^{12}</annotation></semantics></math></span></div>
+<p>个评分位置。</p>
+<p>但是实际：</p>
+<p>只有很少部分被填写。</p>
+<p>MF 的解决方式：</p>
+<p>不直接预测整个矩阵。</p>
+<p>而是：</p>
+<p>学习隐藏向量。</p>
+<p>即：</p>
+<p>用户：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span></div>
+<p>电影：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span></div>
+<p>通过：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">u^Tv</annotation></semantics></math></span></div>
+<p>预测。</p>
+<hr/>
+<h2 id="7-mf-的局限">7. MF 的局限</h2>
+<p>MF 主要关注：</p>
+<p>用户和商品之间的关系。</p>
+<p>但是现实推荐还有很多特征。</p>
+<p>例如：</p>
+<p>用户：</p>
+<ul>
+<li>年龄</li>
+<li>地区</li>
+<li>职业</li>
+</ul>
+<p>电影：</p>
+<ul>
+<li>类型</li>
+<li>导演</li>
+<li>演员</li>
+</ul>
+<p>上下文：</p>
+<ul>
+<li>时间</li>
+<li>设备</li>
+</ul>
+<p>问题：</p>
+<p>这些额外特征如何组合？</p>
+<p>MF 不擅长。</p>
+<hr/>
+<h2 id="8-第三阶段-fm-factorization-machine">8. 第三阶段：FM（Factorization Machine）</h2>
+<p>FM 的目标：</p>
+<blockquote>
+<p>学习任意特征之间的关系。</p>
+</blockquote>
+<p>例如：</p>
+<p>用户：</p>
+<p>30岁</p>
+<p>电影：</p>
+<p>科幻</p>
+<p>时间：</p>
+<p>晚上</p>
+<p>FM 可以学习：</p>
+<p>30岁</p>
+<ul>
+<li></li>
+</ul>
+<p>晚上</p>
+<ul>
+<li></li>
+</ul>
+<p>科幻电影</p>
+<p>这种组合是否更容易产生点击。</p>
+<hr/>
+<p>FM 核心公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false">(</mo><msubsup><mi>v</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false">)</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">y=
+w_0+
+\sum_iw_ix_i+
+\sum_i\sum_j(v_i^Tv_j)x_ix_j</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span>：第 i 个特征</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i</annotation></semantics></math></span>：单个特征影响</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i</annotation></semantics></math></span>：特征向量</li>
+</ul>
+<p>重点：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>v</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>v</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v_i^Tv_j</annotation></semantics></math></span></div>
+<p>表示：</p>
+<p>两个特征之间的关系。</p>
+<hr/>
+<h2 id="9-fm-和-mf-的区别">9. FM 和 MF 的区别</h2>
+<h2 id="mf">MF</h2>
+<p>输入：</p>
+<p>用户</p>
+<ul>
+<li></li>
+</ul>
+<p>商品</p>
+<p>学习：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>用户向量</mtext><mo>×</mo><mtext>商品向量</mtext></mrow><annotation encoding="application/x-tex">用户向量 \times 商品向量</annotation></semantics></math></span></div>
+<p>目标：</p>
+<p>预测评分。</p>
+<hr/>
+<h2 id="fm">FM</h2>
+<p>输入：</p>
+<p>大量特征。</p>
+<p>例如：</p>
+<p>用户：</p>
+<ul>
+<li>年龄</li>
+<li>性别</li>
+<li>兴趣</li>
+</ul>
+<p>商品：</p>
+<ul>
+<li>类型</li>
+<li>品牌</li>
+<li>价格</li>
+</ul>
+<p>上下文：</p>
+<ul>
+<li>时间</li>
+<li>设备</li>
+</ul>
+<p>学习：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>特征之间的交互关系</mtext></mrow><annotation encoding="application/x-tex">特征之间的交互关系</annotation></semantics></math></span></div>
+<p>输出：</p>
+<p>可以是：</p>
+<ul>
+<li>点击率</li>
+<li>转化率</li>
+<li>评分</li>
+</ul>
+<hr/>
+<h2 id="10-为什么出现神经网络">10. 为什么出现神经网络？</h2>
+<p>FM 已经可以学习很多特征组合。</p>
+<p>但是问题：</p>
+<p>它仍然需要人工决定：</p>
+<p>哪些特征可能重要。</p>
+<p>例如：</p>
+<p>人工认为：</p>
+<p>年龄 × 类型</p>
+<p>可能有关系。</p>
+<p>但是：</p>
+<p>真实世界中存在大量隐藏关系。</p>
+<p>于是希望：</p>
+<p>模型自己发现复杂关系。</p>
+<p>这就是：</p>
+<p>神经网络。</p>
+<hr/>
+<h2 id="11-mlp-多层感知机">11. MLP（多层感知机）</h2>
+<p>MLP 是最基础神经网络。</p>
+<p>核心：</p>
+<p>通过多层结构学习复杂函数。</p>
+<p>每一层：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=Wx+b</annotation></semantics></math></span></div>
+<p>然后：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h=\phi(z)</annotation></semantics></math></span></div>
+<p>其中：</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span>：</p>
+<p>激活函数。</p>
+<hr/>
+<p>为什么需要激活函数？</p>
+<p>如果没有：</p>
+<p>第一层：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">h=W_1x+b_1</annotation></semantics></math></span></div>
+<p>第二层：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><mi>h</mi><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">y=W_2h+b_2</annotation></semantics></math></span></div>
+<p>展开：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">y=W_2W_1x+W_2b_1+b_2</annotation></semantics></math></span></div>
+<p>最终：</p>
+<p>仍然可以写成：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=Wx+b</annotation></semantics></math></span></div>
+<p>所以：</p>
+<p>多层线性模型：</p>
+<p>本质还是线性。</p>
+<p>激活函数引入：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>非线性</mtext></mrow><annotation encoding="application/x-tex">非线性</annotation></semantics></math></span></div>
+<p>让模型可以学习复杂关系。</p>
+<hr/>
+<h2 id="12-mlp-解决什么问题">12. MLP 解决什么问题？</h2>
+<p>线性模型：</p>
+<p>只能学习：</p>
+<p>简单关系。</p>
+<p>FM：</p>
+<p>需要人工设计特征交互。</p>
+<p>MLP：</p>
+<p>让模型自动学习：</p>
+<p>复杂非线性关系。</p>
+<p>例如：</p>
+<p>用户喜欢电影：</p>
+<p>可能是：</p>
+<p>年龄</p>
+<ul>
+<li></li>
+</ul>
+<p>兴趣</p>
+<ul>
+<li></li>
+</ul>
+<p>历史行为</p>
+<ul>
+<li></li>
+</ul>
+<p>电影类型</p>
+<ul>
+<li></li>
+</ul>
+<p>复杂组合</p>
+<p>模型自己学习：</p>
+<p>哪些组合重要。</p>
+<hr/>
+<h2 id="13-cnn-解决空间数据问题">13. CNN：解决空间数据问题</h2>
+<p>如果输入不是普通特征：</p>
+<p>而是一张图片。</p>
+<p>例如：</p>
+<p>判断电影海报类型。</p>
+<p>图片：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>224</mn><mo>×</mo><mn>224</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">224\times224\times3</annotation></semantics></math></span></div>
+<p>直接使用 MLP：</p>
+<p>参数巨大。</p>
+<p>而且图片有空间关系。</p>
+<p>例如：</p>
+<p>眼睛附近：</p>
+<p>应该一起分析。</p>
+<p>CNN 使用：</p>
+<p>卷积。</p>
+<p>核心：</p>
+<blockquote>
+<p>利用局部区域提取特征。</p>
+</blockquote>
+<p>过程：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>像素</mtext><mo>→</mo><mtext>边缘</mtext><mo>→</mo><mtext>纹理</mtext><mo>→</mo><mtext>形状</mtext><mo>→</mo><mtext>物体</mtext></mrow><annotation encoding="application/x-tex">像素
+\rightarrow
+边缘
+\rightarrow
+纹理
+\rightarrow
+形状
+\rightarrow
+物体</annotation></semantics></math></span></div>
+<hr/>
+<p>CNN 的核心思想：</p>
+<h2 id="局部连接">局部连接</h2>
+<p>每次只看：</p>
+<p>小区域。</p>
+<p>例如：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="参数共享">参数共享</h2>
+<p>同一个卷积核：</p>
+<p>扫描整张图片。</p>
+<p>因此：</p>
+<p>参数更少。</p>
+<hr/>
+<p>CNN 解决：</p>
+<blockquote>
+<p>空间结构问题。</p>
+</blockquote>
+<p>例如：</p>
+<ul>
+<li>图片</li>
+<li>视频</li>
+<li>图像识别</li>
+</ul>
+<hr/>
+<h2 id="14-rnn-解决序列数据问题">14. RNN：解决序列数据问题</h2>
+<p>如果数据有时间顺序：</p>
+<p>例如：</p>
+<p>用户观看历史：</p>
+<p>电影A</p>
+<p>↓</p>
+<p>电影B</p>
+<p>↓</p>
+<p>电影C</p>
+<p>顺序很重要。</p>
+<p>RNN 引入：</p>
+<p>隐藏状态：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span></div>
+<p>公式：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mi>x</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(W_xx_t+W_hh_{t-1}+b)</annotation></semantics></math></span></div>
+<p>含义：</p>
+<p>当前状态：</p>
+<p>=</p>
+<p>当前输入</p>
+<ul>
+<li></li>
+</ul>
+<p>过去记忆。</p>
+<hr/>
+<p>RNN 解决：</p>
+<blockquote>
+<p>序列依赖问题。</p>
+</blockquote>
+<p>例如：</p>
+<ul>
+<li>文本</li>
+<li>语音</li>
+<li>时间序列</li>
+</ul>
+<hr/>
+<h2 id="15-gru-解决-rnn-长期记忆问题">15. GRU：解决 RNN 长期记忆问题</h2>
+<p>RNN 的问题：</p>
+<p>长序列中：</p>
+<p>早期信息容易丢失。</p>
+<p>例如：</p>
+<p>用户几年前喜欢科幻电影。</p>
+<p>经过：</p>
+<p>大量行为。</p>
+<p>这个信息可能消失。</p>
+<hr/>
+<p>GRU 增加：</p>
+<p>门机制。</p>
+<h2 id="reset-gate">Reset Gate</h2>
+<p>决定：</p>
+<p>哪些历史信息参与当前计算。</p>
+<hr/>
+<h2 id="update-gate">Update Gate</h2>
+<p>决定：</p>
+<p>旧记忆和新信息保留比例。</p>
+<p>最终：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><msub><mi>z</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>⊙</mo><msub><mover accent="true"><mi>h</mi><mo>^</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t
+=
+z_t\odot h_{t-1}
++
+(1-z_t)\odot\hat h_t</annotation></semantics></math></span></div>
+<p>让模型：</p>
+<p>主动选择：</p>
+<p>记住什么。</p>
+<p>忘记什么。</p>
+<hr/>
+<h2 id="16-参数化模型发展路线">16. 参数化模型发展路线</h2>
+<p>完整演进：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>线性模型</mtext></mrow><annotation encoding="application/x-tex">线性模型</annotation></semantics></math></span></div>
+<p>↓</p>
+<p>解决：</p>
+<p>简单关系。</p>
+<hr/>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">MF</annotation></semantics></math></span></div>
+<p>↓</p>
+<p>解决：</p>
+<p>用户-商品隐藏关系。</p>
+<hr/>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">FM</annotation></semantics></math></span></div>
+<p>↓</p>
+<p>解决：</p>
+<p>大量特征交互。</p>
+<hr/>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>L</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">MLP</annotation></semantics></math></span></div>
+<p>↓</p>
+<p>解决：</p>
+<p>复杂非线性关系。</p>
+<hr/>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>N</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">CNN</annotation></semantics></math></span></div>
+<p>↓</p>
+<p>解决：</p>
+<p>空间结构。</p>
+<hr/>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>N</mi><mi>N</mi><mi mathvariant="normal">/</mi><mi>G</mi><mi>R</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">RNN/GRU</annotation></semantics></math></span></div>
+<p>↓</p>
+<p>解决：</p>
+<p>序列和长期依赖。</p>
+<hr/>
+<h2 id="17-所有模型本质是什么">17. 所有模型本质是什么？</h2>
+<p>虽然模型越来越复杂：</p>
+<p>但是本质没有变化。</p>
+<p>都是：</p>
+<p>输入：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></div>
+<p>经过：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x;\theta)</annotation></semantics></math></span></div>
+<p>得到：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat y</annotation></semantics></math></span></div>
+<p>计算：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>o</mi><mi>s</mi><mi>s</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Loss(\hat y,y)</annotation></semantics></math></span></div>
+<p>然后：</p>
+<p>更新：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="18-最终理解">18. 最终理解</h2>
+<p>参数化模型的发展，本质是：</p>
+<h2 id="第一阶段">第一阶段</h2>
+<p>人工设计关系：</p>
+<p>线性模型。</p>
+<h2 id="第二阶段">第二阶段</h2>
+<p>学习隐藏表示：</p>
+<p>MF。</p>
+<h2 id="第三阶段">第三阶段</h2>
+<p>学习特征交互：</p>
+<p>FM。</p>
+<h2 id="第四阶段">第四阶段</h2>
+<p>自动学习复杂关系：</p>
+<p>神经网络。</p>
+<h2 id="第五阶段">第五阶段</h2>
+<p>针对不同数据结构优化：</p>
+<p>CNN：</p>
+<p>空间。</p>
+<p>RNN：</p>
+<p>时间。</p>
+<p>GRU：</p>
+<p>长期记忆。</p>
+<hr/>
+<h2 id="19-一句话总结">19. 一句话总结</h2>
+<p>参数化模型的发展：</p>
+<blockquote>
+<p>从人工告诉模型“哪些关系重要”，逐渐发展到让模型自己学习数据中的表示和关系。</p>
+</blockquote>
+<p>最终目标都是：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>输入数据</mtext><mo>→</mo><mtext>学习参数</mtext><mo>→</mo><mtext>预测结果</mtext></mrow><annotation encoding="application/x-tex">输入数据
+\rightarrow
+学习参数
+\rightarrow
+预测结果</annotation></semantics></math></span></div>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html"><small>上一篇</small>第 1-5 章：机器学习基础复习</a><a href="%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html"><small>下一篇</small>第6章 逻辑斯谛回归（Logistic Regression）</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#1-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B">1. 什么是参数化模型？</a></li><li><a href="#2-%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E4%BE%8B%E5%AD%90-%E9%A2%84%E6%B5%8B%E7%94%A8%E6%88%B7%E6%98%AF%E5%90%A6%E5%96%9C%E6%AC%A2%E7%94%B5%E5%BD%B1">2. 一个完整例子：预测用户是否喜欢电影</a></li><li><a href="#3-%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B">3. 第一阶段：线性模型</a></li><li><a href="#4-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%97%AE%E9%A2%98">4. 线性模型的问题</a></li><li><a href="#5-%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3-mf">5. 第二阶段：矩阵分解（MF）</a></li><li><a href="#6-mf-%E8%A7%A3%E5%86%B3%E4%BA%86%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">6. MF 解决了什么问题？</a></li><li><a href="#7-mf-%E7%9A%84%E5%B1%80%E9%99%90">7. MF 的局限</a></li><li><a href="#8-%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5-fm-factorization-machine">8. 第三阶段：FM（Factorization Machine）</a></li><li><a href="#9-fm-%E5%92%8C-mf-%E7%9A%84%E5%8C%BA%E5%88%AB">9. FM 和 MF 的区别</a></li><li><a href="#mf">MF</a></li><li><a href="#fm">FM</a></li><li><a href="#10-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%87%BA%E7%8E%B0%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">10. 为什么出现神经网络？</a></li><li><a href="#11-mlp-%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA">11. MLP（多层感知机）</a></li><li><a href="#12-mlp-%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">12. MLP 解决什么问题？</a></li><li><a href="#13-cnn-%E8%A7%A3%E5%86%B3%E7%A9%BA%E9%97%B4%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98">13. CNN：解决空间数据问题</a></li><li><a href="#%E5%B1%80%E9%83%A8%E8%BF%9E%E6%8E%A5">局部连接</a></li><li><a href="#%E5%8F%82%E6%95%B0%E5%85%B1%E4%BA%AB">参数共享</a></li><li><a href="#14-rnn-%E8%A7%A3%E5%86%B3%E5%BA%8F%E5%88%97%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98">14. RNN：解决序列数据问题</a></li><li><a href="#15-gru-%E8%A7%A3%E5%86%B3-rnn-%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E9%97%AE%E9%A2%98">15. GRU：解决 RNN 长期记忆问题</a></li><li><a href="#reset-gate">Reset Gate</a></li><li><a href="#update-gate">Update Gate</a></li><li><a href="#16-%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E8%B7%AF%E7%BA%BF">16. 参数化模型发展路线</a></li><li><a href="#17-%E6%89%80%E6%9C%89%E6%A8%A1%E5%9E%8B%E6%9C%AC%E8%B4%A8%E6%98%AF%E4%BB%80%E4%B9%88">17. 所有模型本质是什么？</a></li><li><a href="#18-%E6%9C%80%E7%BB%88%E7%90%86%E8%A7%A3">18. 最终理解</a></li><li><a href="#%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5">第一阶段</a></li><li><a href="#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5">第二阶段</a></li><li><a href="#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5">第三阶段</a></li><li><a href="#%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5">第四阶段</a></li><li><a href="#%E7%AC%AC%E4%BA%94%E9%98%B6%E6%AE%B5">第五阶段</a></li><li><a href="#19-%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%80%BB%E7%BB%93">19. 一句话总结</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>

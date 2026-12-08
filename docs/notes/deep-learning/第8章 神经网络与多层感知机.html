@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="1. 神经网络解决什么问题？ 神经网络本质上是在学习一个函数： 例如： 输入： 用户年龄 收入 浏览记录 经过模型： 输出： 是否购买商品 其中： ：输入数据 ：模型参数（权重和偏置） ：模型预测结果 ：真实结果 训练神经网络的目标： 不断">
+<title>神经网络基础与 MLP · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details open><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html" aria-current="page">神经网络基础与 MLP</a></li><li><a href="%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details open><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html" aria-current="page">神经网络基础与 MLP</a></li><li><a href="%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../deep-learning.html">深度学习</a></div><h1>神经网络基础与 MLP</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#1-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">1. 神经网络解决什么问题？</a></li><li><a href="#2-%E4%BB%8E%E6%84%9F%E7%9F%A5%E6%9C%BA%E7%90%86%E8%A7%A3%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">2. 从感知机理解神经网络</a></li><li><a href="#2-1-%E4%BB%80%E4%B9%88%E6%98%AF%E6%84%9F%E7%9F%A5%E6%9C%BA">2.1 什么是感知机？</a></li><li><a href="#2-2-%E6%84%9F%E7%9F%A5%E6%9C%BA%E5%A6%82%E4%BD%95%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C">2.2 感知机如何输出结果？</a></li><li><a href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%84%9F%E7%9F%A5%E6%9C%BA%E6%97%A0%E6%B3%95%E8%A7%A3%E5%86%B3%E6%89%80%E6%9C%89%E9%97%AE%E9%A2%98">3. 为什么感知机无法解决所有问题？</a></li><li><a href="#4-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">4. 为什么需要神经网络？</a></li><li><a href="#5-mlp-%E6%98%AF%E4%BB%80%E4%B9%88">5. MLP 是什么？</a></li><li><a href="#6-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%AD%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AE%A1%E7%AE%97">6. 神经网络中的基本计算</a></li><li><a href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E7%BA%BF%E6%80%A7%E8%AE%A1%E7%AE%97">第一步：线性计算</a></li><li><a href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0">第二步：激活函数</a></li><li><a href="#7-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0">7. 为什么需要激活函数？</a></li><li><a href="#8-%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E7%9A%84%E4%BD%9C%E7%94%A8">8. 激活函数的作用</a></li><li><a href="#9-%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">9. 如何理解神经网络？</a></li><li><a href="#10-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AF%E4%BB%A5%E6%9B%BF%E4%BB%A3%E4%BA%BA%E5%B7%A5%E8%AE%BE%E8%AE%A1%E8%A7%84%E5%88%99">10. 神经网络为什么可以替代人工设计规则？</a></li><li><a href="#11-%E6%9C%AC%E7%AB%A0%E6%A0%B8%E5%BF%83%E6%80%BB%E7%BB%93">11. 本章核心总结</a></li><li><a href="#%E6%84%9F%E7%9F%A5%E6%9C%BA">感知机</a></li><li><a href="#mlp">MLP</a></li><li><a href="#%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0">激活函数</a></li><li><a href="#%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">神经网络</a></li><li><a href="#12-%E5%BD%93%E5%89%8D%E9%98%B6%E6%AE%B5%E9%9C%80%E8%A6%81%E6%8E%8C%E6%8F%A1">12. 当前阶段需要掌握</a></li></ul></details><article class="prose"><h2 id="1-神经网络解决什么问题">1. 神经网络解决什么问题？</h2>
+<p>神经网络本质上是在学习一个函数：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>→</mo><mi>M</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x \rightarrow Model \rightarrow y</annotation></semantics></math></span></div>
+<p>例如：</p>
+<p>输入：</p>
+<ul>
+<li>用户年龄</li>
+<li>收入</li>
+<li>浏览记录</li>
+</ul>
+<p>经过模型：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}=f(x;\theta)</annotation></semantics></math></span></div>
+<p>输出：</p>
+<ul>
+<li>是否购买商品</li>
+</ul>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：输入数据</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>：模型参数（权重和偏置）</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span>：模型预测结果</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>：真实结果</li>
+</ul>
+<p>训练神经网络的目标：</p>
+<p>不断调整参数：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span></div>
+<p>使：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>≈</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{y}\approx y</annotation></semantics></math></span></div>
+<p>也就是说：</p>
+<blockquote>
+<p>神经网络训练的本质，就是寻找一组参数，让模型能够根据输入预测正确结果。</p>
+</blockquote>
+<hr/>
+<h2 id="2-从感知机理解神经网络">2. 从感知机理解神经网络</h2>
+<h2 id="2-1-什么是感知机">2.1 什么是感知机？</h2>
+<p>感知机（Perceptron）是最简单的神经网络模型。</p>
+<p>它可以理解成：</p>
+<blockquote>
+<p>根据多个输入条件进行判断的模型。</p>
+</blockquote>
+<p>例如判断用户是否购买商品：</p>
+<pre tabindex="0"><code>年龄 --------\
+收入 --------- &gt; 加权计算 → 输出
+浏览次数 -----/
+</code></pre>
+<p>感知机首先进行线性计算：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mo>+</mo><msub><mi>w</mi><mi>n</mi></msub><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=w_1x_1+w_2x_2+...+w_nx_n+b</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：输入特征</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>：权重</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：偏置</li>
+</ul>
+<p>权重表示：</p>
+<blockquote>
+<p>每个输入因素的重要程度。</p>
+</blockquote>
+<p>例如：</p>
+<p>收入：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">w=0.8</annotation></semantics></math></span></div>
+<p>说明收入这个因素影响较大。</p>
+<hr/>
+<h2 id="2-2-感知机如何输出结果">2.2 感知机如何输出结果？</h2>
+<p>感知机通常用于二分类。</p>
+<p>例如：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>z</mi><mo>≤</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">y=
+\begin{cases}
+1,&amp;z&gt;0\\
+0,&amp;z\leq0
+\end{cases}</annotation></semantics></math></span></div>
+<p>表示：</p>
+<ul>
+<li>1：属于某个类别</li>
+<li>0：不属于某个类别</li>
+</ul>
+<p>所以感知机的作用：</p>
+<blockquote>
+<p>学习一个分类边界，把不同的数据分开。</p>
+</blockquote>
+<hr/>
+<h2 id="3-为什么感知机无法解决所有问题">3. 为什么感知机无法解决所有问题？</h2>
+<p>感知机本质：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>w</mi><mi>X</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=wX+b</annotation></semantics></math></span></div>
+<p>它只能表示：</p>
+<ul>
+<li>直线</li>
+<li>平面</li>
+<li>超平面</li>
+</ul>
+<p>例如二维分类：</p>
+<pre tabindex="0"><code>○ ○ ○ | × × ×
+○ ○ ○ | × × ×
+○ ○ ○ | × × ×
+</code></pre>
+<p>左边和右边可以通过一条直线分开。</p>
+<p>这种问题叫：</p>
+<blockquote>
+<p>线性可分问题。</p>
+</blockquote>
+<hr/>
+<p>但是有一些情况：</p>
+<pre tabindex="0"><code>○ ○ ○ ○
+○ × × ○
+○ × × ○
+○ ○ ○ ○
+</code></pre>
+<p>无论怎么画线，都无法把两类数据分开。</p>
+<p>这种问题叫：</p>
+<blockquote>
+<p>线性不可分问题。</p>
+</blockquote>
+<hr/>
+<h2 id="4-为什么需要神经网络">4. 为什么需要神经网络？</h2>
+<p>单个感知机能力有限。</p>
+<p>解决方法：</p>
+<p>增加更多神经元。</p>
+<p>从：</p>
+<p>一个感知机</p>
+<p>变成：</p>
+<p>多个感知机</p>
+<p>再组合成：</p>
+<p>输入层</p>
+<p>↓</p>
+<p>隐藏层</p>
+<p>↓</p>
+<p>隐藏层</p>
+<p>↓</p>
+<p>输出层</p>
+<p>这就是：</p>
+<blockquote>
+<p>多层神经网络。</p>
+</blockquote>
+<hr/>
+<h2 id="5-mlp-是什么">5. MLP 是什么？</h2>
+<p>MLP：</p>
+<p>Multi-Layer Perceptron</p>
+<p>中文：</p>
+<p>多层感知机。</p>
+<p>MLP 是最基础的人工神经网络。</p>
+<p>关系：</p>
+<p>人工神经网络 ANN</p>
+<ul>
+<li>MLP</li>
+<li>CNN</li>
+<li>RNN</li>
+<li>Transformer</li>
+</ul>
+<p>MLP 的特点：</p>
+<blockquote>
+<p>每一层神经元和下一层神经元全部连接。</p>
+</blockquote>
+<p>因此也叫：</p>
+<blockquote>
+<p>全连接神经网络。</p>
+</blockquote>
+<hr/>
+<h2 id="6-神经网络中的基本计算">6. 神经网络中的基本计算</h2>
+<p>一个神经元主要完成两步。</p>
+<h2 id="第一步-线性计算">第一步：线性计算</h2>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=Wx+b</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>：权重矩阵</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>：输入</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>：偏置</li>
+</ul>
+<hr/>
+<h2 id="第二步-激活函数">第二步：激活函数</h2>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h=\phi(z)</annotation></semantics></math></span></div>
+<p>其中：</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span>：激活函数</li>
+</ul>
+<p>所以神经网络最基础的结构：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>线性变换</mtext><mo>+</mo><mtext>非线性激活</mtext></mrow><annotation encoding="application/x-tex">线性变换+非线性激活</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="7-为什么需要激活函数">7. 为什么需要激活函数？</h2>
+<p>假设没有激活函数。</p>
+<p>第一层：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">h=W_1x+b_1</annotation></semantics></math></span></div>
+<p>第二层：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><mi>h</mi><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">y=W_2h+b_2</annotation></semantics></math></span></div>
+<p>代入：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><mo stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">y=W_2(W_1x+b_1)+b_2</annotation></semantics></math></span></div>
+<p>展开：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">y=W_2W_1x+W_2b_1+b_2</annotation></semantics></math></span></div>
+<p>令：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>W</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W&#x27;=W_2W_1</annotation></semantics></math></span></div>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>b</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">b&#x27;=W_2b_1+b_2</annotation></semantics></math></span></div>
+<p>得到：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>W</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>x</mi><mo>+</mo><msup><mi>b</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">y=W&#x27;x+b&#x27;</annotation></semantics></math></span></div>
+<p>也就是说：</p>
+<p>多层线性变换：</p>
+<p>最终仍然等价于：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=Wx+b</annotation></semantics></math></span></div>
+<p>所以：</p>
+<blockquote>
+<p>如果没有激活函数，多层神经网络依然只能学习线性关系。</p>
+</blockquote>
+<hr/>
+<h2 id="8-激活函数的作用">8. 激活函数的作用</h2>
+<p>激活函数引入：</p>
+<blockquote>
+<p>非线性能力。</p>
+</blockquote>
+<p>例如 ReLU：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>e</mi><mi>L</mi><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ReLU(x)=max(0,x)</annotation></semantics></math></span></div>
+<p>展开：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>e</mi><mi>L</mi><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>x</mi><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">ReLU(x)=
+\begin{cases}
+0,&amp;x&lt;0\\
+x,&amp;x\geq0
+\end{cases}</annotation></semantics></math></span></div>
+<p>加入激活函数后：</p>
+<p>线性变换</p>
+<p>↓</p>
+<p>非线性变换</p>
+<p>↓</p>
+<p>线性变换</p>
+<p>↓</p>
+<p>非线性变换</p>
+<p>网络才能学习复杂的数据规律。</p>
+<hr/>
+<h2 id="9-如何理解神经网络">9. 如何理解神经网络？</h2>
+<p>可以粗略理解：</p>
+<blockquote>
+<p>神经网络通过组合大量简单函数，形成复杂函数。</p>
+</blockquote>
+<p>例如：</p>
+<p>简单函数：</p>
+<pre tabindex="0"><code>--------
+</code></pre>
+<p>多个简单函数组合：</p>
+<pre tabindex="0"><code>___/\___/\____
+</code></pre>
+<p>神经网络不断进行：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>线性变换</mtext><mo>+</mo><mtext>非线性变换</mtext></mrow><annotation encoding="application/x-tex">线性变换+非线性变换</annotation></semantics></math></span></div>
+<p>最终形成复杂预测能力。</p>
+<p>注意：</p>
+<p>这只是帮助理解。</p>
+<p>严格来说：</p>
+<p>神经网络是在高维空间中不断进行：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>线性变换</mtext><mo>+</mo><mtext>非线性变换</mtext></mrow><annotation encoding="application/x-tex">\text{线性变换}+\text{非线性变换}</annotation></semantics></math></span></div>
+<hr/>
+<h2 id="10-神经网络为什么可以替代人工设计规则">10. 神经网络为什么可以替代人工设计规则？</h2>
+<p>传统机器学习：</p>
+<p>需要人工设计：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math></span></div>
+<p>例如：</p>
+<p>识别猫：</p>
+<p>人工需要设计：</p>
+<ul>
+<li>耳朵特征</li>
+<li>眼睛特征</li>
+<li>毛发特征</li>
+<li>形状特征</li>
+</ul>
+<p>现实中非常困难。</p>
+<p>神经网络：</p>
+<p>人工设计：</p>
+<ul>
+<li>网络结构</li>
+<li>训练方式</li>
+</ul>
+<p>模型自动学习：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo separator="true">,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">W,b</annotation></semantics></math></span></div>
+<p>最终找到适合数据的函数。</p>
+<hr/>
+<h2 id="11-本章核心总结">11. 本章核心总结</h2>
+<h2 id="感知机">感知机</h2>
+<p>最简单分类模型：</p>
+<div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>w</mi><mi>X</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=wX+b</annotation></semantics></math></span></div>
+<p>只能解决线性问题。</p>
+<hr/>
+<h2 id="mlp">MLP</h2>
+<p>多层感知机：</p>
+<blockquote>
+<p>多个神经元、多层组合，提高模型表达能力。</p>
+</blockquote>
+<hr/>
+<h2 id="激活函数">激活函数</h2>
+<p>作用：</p>
+<blockquote>
+<p>引入非线性，让多层网络真正有效。</p>
+</blockquote>
+<hr/>
+<h2 id="神经网络">神经网络</h2>
+<p>本质：</p>
+<blockquote>
+<p>通过训练自动学习复杂函数，而不是人工设计复杂规则。</p>
+</blockquote>
+<hr/>
+<h2 id="12-当前阶段需要掌握">12. 当前阶段需要掌握</h2>
+<p>必须理解：</p>
+<ul>
+<li>神经网络为什么出现</li>
+<li>感知机为什么不足</li>
+<li>MLP 是什么</li>
+<li>为什么需要激活函数</li>
+<li>神经网络如何组合简单函数形成复杂能力</li>
+</ul>
+<p>知道即可：</p>
+<ul>
+<li>神经网络万能逼近定理</li>
+<li>复杂矩阵推导</li>
+<li>参数初始化理论</li>
+</ul>
+<p>暂时跳过：</p>
+<ul>
+<li>神经元生物学细节</li>
+<li>复杂数学证明</li>
+</ul>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html"><small>上一篇</small>第 11 章 支持向量机 SVM</a><a href="%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html"><small>下一篇</small>第9章 卷积神经网络（CNN）</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#1-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">1. 神经网络解决什么问题？</a></li><li><a href="#2-%E4%BB%8E%E6%84%9F%E7%9F%A5%E6%9C%BA%E7%90%86%E8%A7%A3%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">2. 从感知机理解神经网络</a></li><li><a href="#2-1-%E4%BB%80%E4%B9%88%E6%98%AF%E6%84%9F%E7%9F%A5%E6%9C%BA">2.1 什么是感知机？</a></li><li><a href="#2-2-%E6%84%9F%E7%9F%A5%E6%9C%BA%E5%A6%82%E4%BD%95%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C">2.2 感知机如何输出结果？</a></li><li><a href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%84%9F%E7%9F%A5%E6%9C%BA%E6%97%A0%E6%B3%95%E8%A7%A3%E5%86%B3%E6%89%80%E6%9C%89%E9%97%AE%E9%A2%98">3. 为什么感知机无法解决所有问题？</a></li><li><a href="#4-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">4. 为什么需要神经网络？</a></li><li><a href="#5-mlp-%E6%98%AF%E4%BB%80%E4%B9%88">5. MLP 是什么？</a></li><li><a href="#6-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%AD%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AE%A1%E7%AE%97">6. 神经网络中的基本计算</a></li><li><a href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E7%BA%BF%E6%80%A7%E8%AE%A1%E7%AE%97">第一步：线性计算</a></li><li><a href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0">第二步：激活函数</a></li><li><a href="#7-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0">7. 为什么需要激活函数？</a></li><li><a href="#8-%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E7%9A%84%E4%BD%9C%E7%94%A8">8. 激活函数的作用</a></li><li><a href="#9-%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">9. 如何理解神经网络？</a></li><li><a href="#10-%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AF%E4%BB%A5%E6%9B%BF%E4%BB%A3%E4%BA%BA%E5%B7%A5%E8%AE%BE%E8%AE%A1%E8%A7%84%E5%88%99">10. 神经网络为什么可以替代人工设计规则？</a></li><li><a href="#11-%E6%9C%AC%E7%AB%A0%E6%A0%B8%E5%BF%83%E6%80%BB%E7%BB%93">11. 本章核心总结</a></li><li><a href="#%E6%84%9F%E7%9F%A5%E6%9C%BA">感知机</a></li><li><a href="#mlp">MLP</a></li><li><a href="#%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0">激活函数</a></li><li><a href="#%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">神经网络</a></li><li><a href="#12-%E5%BD%93%E5%89%8D%E9%98%B6%E6%AE%B5%E9%9C%80%E8%A6%81%E6%8E%8C%E6%8F%A1">12. 当前阶段需要掌握</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
