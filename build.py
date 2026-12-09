@@ -17,13 +17,41 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 TITLE = CONFIG["title"]
-SECTIONS = CONFIG["sections"]
-STAGE = {section[0]: section for section in SECTIONS}
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
 FORMULA = re.compile(r'<span data-math="(\d+)"></span>')
 FILENAME_SORT = re.compile(r"(\d+)")
 MATH = []
 WARNINGS = []
+
+SECTION_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+RESERVED_SECTIONS = {"index", "projects", "about"}
+
+
+def discover_sections(configured, content):
+    """Keep configured overrides; append new content directories by slug."""
+    sections = []
+    seen = set()
+    for section in configured:
+        stage = section[0]
+        if not SECTION_SLUG.fullmatch(stage) or stage in RESERVED_SECTIONS or stage in seen:
+            raise ValueError(f"Invalid, reserved, or duplicate section slug: {stage}")
+        seen.add(stage)
+        sections.append(section)
+    for directory in sorted(content.iterdir(), key=lambda item: (item.name.casefold(), item.name)):
+        if directory.name.startswith(".") or directory.is_symlink() or not directory.is_dir():
+            continue
+        stage = directory.name
+        if stage in seen:
+            continue
+        if not SECTION_SLUG.fullmatch(stage) or stage in RESERVED_SECTIONS:
+            raise ValueError(f"Invalid or reserved section directory: content/{stage}; use a lowercase slug")
+        title = stage
+        sections.append((stage, title, f"收录「{title}」相关的笔记。", "按需阅读本栏目笔记。"))
+    return sections
+
+
+SECTIONS = discover_sections(CONFIG["sections"], ROOT / "content")
+STAGE = {section[0]: section for section in SECTIONS}
 
 
 @dataclass
@@ -49,7 +77,9 @@ def read_notes():
     notes = []
     for stage, *_ in SECTIONS:
         directory = ROOT / "content" / stage
-        for path in directory.rglob("*.md"):
+        for path in directory.rglob("*"):
+            if path.suffix.lower() != ".md" or path.is_symlink() or not path.is_file():
+                continue
             source = path.read_text(encoding="utf-8-sig").strip()
             metadata = {}
             if source.startswith("---\n"):
