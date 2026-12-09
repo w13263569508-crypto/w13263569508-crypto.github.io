@@ -228,7 +228,10 @@ def shell(route, title, main, active="", description="", sidebar="", toc=""):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{html.escape(description or '一名 Java 后端开发者的 AI 学习笔记。', quote=True)}">
-<title>{safe_title}</title><link rel="stylesheet" href="{link(route, 'site.css')}">
+<title>{safe_title}</title>
+<link rel="icon" sizes="any" href="{link(route, 'favicon.ico')}">
+<link rel="icon" type="image/svg+xml" href="{link(route, 'favicon.svg')}">
+<link rel="stylesheet" href="{link(route, 'site.css')}">
 <script defer src="{link(route, 'site.js')}" data-index="{link(route, 'search-index.js')}" data-root="{link(route, 'index.html')}"></script>
 </head>
 <body><a class="skip" href="#main">跳到正文</a>
@@ -367,7 +370,7 @@ def render_site():
             files[route] = FORMULA.sub(substitute, data)
 
     files["search-index.js"] = "window.BLOG_INDEX = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    for name in ("site.css", "site.js"):
+    for name in ("site.css", "site.js", "favicon.ico", "favicon.svg"):
         files[name] = (ROOT / "assets" / name).read_bytes()
     return {name: data.encode("utf-8") if isinstance(data, str) else data for name, data in files.items()}
 
