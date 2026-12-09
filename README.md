@@ -13,7 +13,7 @@
 1. 要改内容，编辑 `content/阶段目录/*.md`。已有 Markdown 文件可继续直接编辑。新笔记放到对应阶段。公开前检查工作资料和聊天截图中可识别的内部内容。
 2. 可在 Markdown 文首写 YAML，以 `---` 开始和结束。字段是 `title`、`summary`、`order`（越小越靠前）和 `slug`（可选的小写英文短横线 URL）。已发布的 `slug` 尽量保持稳定。没有 `slug` 时，网址从文件名生成。
 3. 配图放在 `media/`，在 Markdown 里写 `![图注](文件名.png)`。支持 Obsidian 的 `![[文件名.png]]` 和原笔记的 `<img>`。图片和公式在构建时本地化。目录、阅读顺序和搜索自动更新。
-4. 更新进度时，改 `content/start/progress.md`。面试题集中在 `content/start/interview.md`，章节里也可有自己的自测题。需要增删阶段时编辑 `site.json` 和对应目录。
+4. 更新进度时，改 `content/start/progress.md`。面试题集中在 `content/start/interview.md`，章节里也可有自己的自测题。新建 `content/小写英文栏目名/` 并放入 Markdown，构建会自动发现。新栏目默认按目录名显示并追加在配置栏目后；只有需要定制名称、介绍或顺序时，才编辑 `site.json` 的 `sections`。栏目名允许小写英文、数字和短横线，不能使用 `index`、`about` 或 `projects`。
 5. 重新构建后查看首页、改过的文章、目录、搜索与手机尺寸。`dist/` 会重建，网站样式和交互分别维护在 `assets/site.css` 与 `assets/site.js`。
 
 构建需要 Python 3.11+ 与 Node.js 22+。首次设置时从项目根目录运行：
