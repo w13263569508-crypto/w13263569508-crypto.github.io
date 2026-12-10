@@ -1,12 +1,53 @@
 # Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）
 
-> **目标**：让你看到任何 pandas 代码（包括 Claude Code 生成的）都能秒懂含义。
-> **范围**：覆盖 pandas_exercises 仓库 11 个章节、27 个数据集里出现过的全部核心知识点，按"读代码时最先卡住的地方"排列。
-> **不需要**：记 API 名字、记参数顺序——这些直接问 Claude Code。
 
----
+先用一个完整例子建立读码顺序，再按主题查常见写法。后半部分保留了原有练习章节地图。
 
-## 第一部分：心智模型（90% 的代码都靠这层理解）
+## 先跑一个例子：从逐行订单到按类目汇总
+
+读到一段 Pandas 代码时，先别背 API。顺着问三句：**这一行少了哪些记录？结果还是一张表吗？最后每一行代表什么？**
+
+![订单先按付款状态筛选，再按类目分组，最后为每个类目输出一行汇总](pandas-filter-group-aggregate.webp)
+
+示意图从左到右分别是筛选、分组、聚合，不代表下例的具体行数。把它类比成 Java Stream，就是 `filter → groupingBy → 下游收集器`；写过 SQL 的话，则是 `WHERE → GROUP BY → COUNT / SUM`。这里用整数分表示金额，不需要额外下载数据。
+
+```python
+import pandas as pd
+
+orders = pd.DataFrame({
+    "category": ["book", "food", "book", "food"],
+    "paid": [True, False, True, True],
+    "amount_fen": [3000, 900, 4500, 1200],
+})
+
+paid = orders.loc[orders["paid"], ["category", "amount_fen"]]
+summary = paid.groupby("category", as_index=False).agg(
+    orders=("amount_fen", "size"),
+    revenue_fen=("amount_fen", "sum"),
+)
+
+assert paid.shape == (3, 2)
+assert summary.shape == (2, 3)
+assert summary.to_dict("records") == [
+    {"category": "book", "orders": 2, "revenue_fen": 7500},
+    {"category": "food", "orders": 1, "revenue_fen": 1200},
+]
+```
+
+- `loc[行条件, 列名]` 先过滤，再保留需要的列。被过滤的是未支付的 `food`，不是整个类目。
+- `groupby` 只定义分组；调用 `agg` 才得到每组一行的结果。`as_index=False` 让类目仍是普通列。
+- `orders=("amount_fen", "size")` 的左边是输出列名，右边是输入列和聚合方法。它数的是组里的行数；如果只数非空金额，要改用 `count`。
+
+**动手试试**：把未支付那条的 `paid` 改成 `True`。不看输出，先预测 `food` 会变成几单、多少分，再改断言验证。答案：2 单，2,100 分；汇总仍然是两行三列。
+
+**面试追问**
+
+1. 顾客想在每条订单旁看见该类目总金额，用 `agg` 还是 `transform`？用 `transform("sum")`；它保留每条订单，把同组的总额填回各行。
+2. 为什么同时准备 `size` 和 `count`？空金额不代表订单不存在。`size` 数行，`count` 不计选定列中的缺失值。
+3. 两个 Series 的顺序不同，还能直接相加吗？先看索引。Pandas 按标签配对，不保证按第几行相加；只有明确想按位置配对，才先统一行顺序并重置索引。
+
+
+## 第一部分：心智模型
 
 ### 1. 两个核心对象：`Series` 和 `DataFrame`
 
@@ -17,7 +58,7 @@
 | `Index`      | 行/列的"门牌号"，本身是对象 | 字典的 key，但可重复 |
 | `MultiIndex` | 多层索引（层级化）       | 树状目录         |
 
-**每次拿到一个 df，先在脑子里念这五件套，比看代码快 10 倍：**
+**每次拿到一个 df，用这五项检查有哪些行和列：**
 
 | 属性 / 方法     | 含义                  |
 | ---------- | ------------------- |
@@ -86,7 +127,7 @@ s2 = pd.Series([1,  2,  3 ], index=['b', 'c', 'd'])
 s1 + s2
 # 结果:
 # a    NaN       ← s2 没有 'a'，对不上 → NaN
-# b    21        ← 10(a→b 错位) 不对！是 20 + 1，因为 b 配 b
+# b    21        ← 20 + 1，因为 b 配 b
 # c    32        ← 30 + 2
 # d    NaN       ← s1 没有 'd'
 ```
@@ -101,43 +142,24 @@ s1 + s2
 df['a'] / df['b']     # 同一行的 a 列除以 b 列（按 index 内对齐，所以总对）
 ```
 
-### 4. 视图 vs 拷贝 —— 改一个会不会影响另一个
+### 4. 要改原表，直接对原表赋值
 
-| 操作                       | 行为               | 改它会影响原 df 吗？ |
-| ------------------------ | ---------------- | ----------- |
-| `df['col']`              | 大多数情况返回视图        | 有时会，行为不定    |
-| `df.loc[...]`            | 视图或拷贝（看场景）       | 不一定         |
-| `df[df.x > 0]`           | 拷贝               | 不会          |
-| `df.copy()`              | 显式拷贝             | 不会          |
-| `df.loc[mask, 'c'] = v`  | ✅ 推荐：单步原地改值      | 会（你就是要改它）   |
-| `df[mask]['c'] = v`      | ❌ 链式赋值，常常无效      | 警告 + 改了个寂寞  |
-
-**踩坑例子**（链式赋值）：
+旧版本的切片可能是视图，也可能是副本，不能依赖切片来修改原表。Pandas 3.0 起，Copy-on-Write 是唯一模式：修改取出的结果，不会连带修改原表；链式赋值也不能更新原表。想改原表，直接对 `df.loc[行条件, 列名]` 赋值；想保留独立副本，可以显式调用 `.copy()`。
 
 ```python
-df = pd.DataFrame({'name': ['张三','李四'], 'age': [20, 30]})
-
-# ❌ 想把所有 age > 25 的人改名 'old'
-df[df['age'] > 25]['name'] = 'old'    # 触发 SettingWithCopyWarning
-print(df)
-# 原 df 一点没变！因为 df[df['age']>25] 是一个临时拷贝，改的是拷贝。
-
-# ✅ 正确写法：用 loc 一步到位
-df.loc[df['age'] > 25, 'name'] = 'old'
-print(df)
-#   name  age
-# 0 张三   20
-# 1 old   30
+df = pd.DataFrame({"name": ["张三", "李四"], "age": [20, 30]})
+df.loc[df["age"] > 25, "name"] = "old"
+assert df["name"].tolist() == ["张三", "old"]
 ```
 
-> **看到 `SettingWithCopyWarning` 99% 是链式索引。** 改成 `.loc[行条件, 列]` 单步搞定。
+参见 [Pandas 官方文档：Copy-on-Write](https://pandas.pydata.org/docs/user_guide/copy_on_write.html)。
 
 ### 5. 原地 vs 新建 —— pandas 默认是"洁癖"，不动原表
 
 ```python
 df.sort_values('x')                  # ← 返回一个排好序的新 df，原 df 没动！
-df.sort_values('x', inplace=True)    # 原地改原 df
-df = df.sort_values('x')             # 把新 df 赋回去，等价 inplace=True
+df.sort_values('x', inplace=True)    # 在当前 DataFrame 上改
+df = df.sort_values('x')             # 让变量指向排序结果；其他引用不随之更换
 ```
 
 **初学者最常见的 bug**：
@@ -378,7 +400,7 @@ pd.date_range('2020-01-01', periods=10, freq='D')
 | `s.map(f)`    | Series | 一个个**元素**       | 元素级映射 / 字典查找替换    |
 | `s.apply(f)`  | Series | 一个个**元素**       | 和 map 类似（但能传额外参数）  |
 | `df.apply(f)` | DataFrame | 默认一**列**（一个 Series） | 列汇总 / 跨列计算（axis=1）|
-| `df.applymap(f)` ⚠️ 已弃用 | DataFrame | 每个**单元格** | 改用 `df.map(f)`     |
+| `df.applymap(f)`（旧版本） | DataFrame | 每个**单元格** | 改用 `df.map(f)`     |
 
 **用具体例子看四者区别**，假设有这张表：
 
@@ -413,7 +435,7 @@ df[['姓名']].map(lambda s: s.capitalize())   # 'zhang' → 'Zhang'
 
 ```python
 # 把 Mjob、Fjob 两列的字符串全部首字母大写
-df[['Mjob','Fjob']].applymap(lambda s: s.capitalize())   # 老写法
+df[['Mjob','Fjob']].applymap(lambda s: s.capitalize())   # 老版本写法；3.0 起移除
 df[['Mjob','Fjob']].map(lambda s: s.capitalize())        # pandas ≥ 2.1
 
 # BMI 跨列计算
@@ -988,10 +1010,10 @@ df = df.reindex(columns=['c','a','b'])
 
 ```python
 # 场景：想给所有 age > 25 的人改名字 'old'
-df[df.x > 0]['y'] = 1            # ❌ 触发 SettingWithCopyWarning，原 df 没改
+df[df.x > 0]['y'] = 1            # ❌ 链式赋值，不要用它修改原表
 df.loc[df.x > 0, 'y'] = 1        # ✅ 单步搞定
 ```
-> 原因：左侧的 `df[df.x>0]` 已经是个临时拷贝，改的是临时品。
+> 一次对原表赋值才是明确的写法。启用 Copy-on-Write 时，链式赋值无法修改原表。
 
 ### ② `loc` 是闭区间、`iloc` 是左闭右开
 
@@ -1028,15 +1050,15 @@ df[df.x == np.nan]    # ❌ 结果永远空表
 df[df.x.isnull()]     # ✅
 ```
 
-### ⑥ groupby 后字符串列默认消失
+### ⑥ 聚合前先明确要聚合哪些列
 
 ```python
-df = pd.DataFrame({'g':['A','A','B'], 'name':['x','y','z'], 'val':[1,2,3]})
-df.groupby('g').sum()
-# 默认只剩 val 列！name 列被悄悄丢了
-
-df.groupby('g').sum(numeric_only=False)   # 强行保留（字符串会被拼起来）
+df = pd.DataFrame({"g": ["A", "A", "B"], "name": ["x", "y", "z"], "val": [1, 2, 3]})
+totals = df.groupby("g")["val"].sum()
+assert totals.to_dict() == {"A": 3, "B": 3}
 ```
+
+不要假定非数字列会自动消失：当前版本 `GroupBy.sum()` 的 `numeric_only` 默认是 `False`，字符串可能被拼接，有些类型不能求和。明确选列，或给每个输出指定聚合规则。参见 [Pandas 官方文档：GroupBy.sum](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.sum.html)。
 
 ### ⑦ `inplace=True` 不返回值
 
