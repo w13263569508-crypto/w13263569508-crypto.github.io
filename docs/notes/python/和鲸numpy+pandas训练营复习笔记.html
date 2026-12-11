@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="df取数策略 df函数取数规则 data[&#x27;代码&#x27;].isnull().values 这里的values是将serise转为np数组 dorpna函数规则 数据训练标准流程
-完整流程： 数据清洗 → 特征工程 → 填补缺失值 → 训练主模型">
-<title>和鲸numpy+pandas训练营复习笔记 · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<meta name="description" content="从 DataFrame 取数练到 Titanic 风格的生存预测。这篇先用四行合成数据分清 筛选、缺失值判断、删除 ，再用年龄填补看懂一个常见错误：还没切分训练和测试数据，就用全表算中位数。 先看取数结果，再决定删不删 import pan">
+<title>和鲸 NumPy + Pandas 训练营复习笔记 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
 <script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
 </head>
 <body><a class="skip" href="#main">跳到正文</a>
@@ -11,33 +13,81 @@
 <nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
 <a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
 <button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
-<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details open><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html" aria-current="page">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details open><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html" aria-current="page">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../python.html">Python 与数据处理</a></div><h1>和鲸numpy+pandas训练营复习笔记</h1><article class="prose"><ol>
-<li>
-<p>df取数策略
-<img alt="Pasted image 20260701213032.png" decoding="async" loading="lazy" src="../../media/Pasted%20image%2020260701213032.png"/></p>
-</li>
-<li>
-<p>df函数取数规则
-<img alt="Pasted image 20260701213456.png" decoding="async" loading="lazy" src="../../media/Pasted%20image%2020260701213456.png"/>
-<img alt="Pasted image 20260701213512.png" decoding="async" loading="lazy" src="../../media/Pasted%20image%2020260701213512.png"/></p>
-</li>
-<li>
-<p>data['代码'].isnull().values 这里的values是将serise转为np数组</p>
-</li>
-<li>
-<p>dorpna函数规则
-<img alt="Pasted image 20260701214534.png" decoding="async" loading="lazy" src="../../media/Pasted%20image%2020260701214534.png"/></p>
-</li>
-<li>
-<p>数据训练标准流程
-完整流程：</p>
-</li>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details open><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html" aria-current="page">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details open><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html" aria-current="page">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../python.html">Python 与数据处理</a></div><h1>和鲸 NumPy + Pandas 训练营复习笔记</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E5%85%88%E7%9C%8B%E5%8F%96%E6%95%B0%E7%BB%93%E6%9E%9C-%E5%86%8D%E5%86%B3%E5%AE%9A%E5%88%A0%E4%B8%8D%E5%88%A0">先看取数结果，再决定删不删</a></li><li><a href="#%E5%A1%AB%E5%B9%B4%E9%BE%84-%E5%85%88%E5%88%87%E5%88%86-%E5%86%8D%E5%AD%A6%E4%B9%A0%E5%A1%AB%E5%85%85%E5%80%BC">填年龄：先切分，再学习填充值</a></li><li><a href="#%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97%E5%A1%AB%E5%B9%B4%E9%BE%84-%E5%92%8C%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97%E9%A2%84%E6%B5%8B%E7%94%9F%E5%AD%98-%E4%B8%8D%E6%98%AF%E4%B8%80%E4%BB%B6%E4%BA%8B">随机森林填年龄，和随机森林预测生存，不是一件事</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">面试追问</a></li></ul></details><article class="prose"><p>从 DataFrame 取数练到 Titanic 风格的生存预测。这篇先用四行合成数据分清<strong>筛选、缺失值判断、删除</strong>，再用年龄填补看懂一个常见错误：还没切分训练和测试数据，就用全表算中位数。</p>
+<h2 id="先看取数结果-再决定删不删">先看取数结果，再决定删不删</h2>
+<pre tabindex="0"><code class="language-python">import pandas as pd
+
+people = pd.DataFrame({
+    "age": [18, None, 38, None],
+    "fare": [7.5, 12.0, None, 9.0],
+}, index=["A", "B", "C", "D"])
+
+missing_age = people["age"].isna()
+assert missing_age.tolist() == [False, True, False, True]
+assert people.loc[missing_age, ["fare"]].index.tolist() == ["B", "D"]
+assert people.iloc[:2].index.tolist() == ["A", "B"]
+assert people.dropna(subset=["age"]).index.tolist() == ["A", "C"]
+assert people.dropna().index.tolist() == ["A"]
+assert missing_age.to_numpy().shape == (4,)
+</code></pre>
+<ul>
+<li><code>loc</code> 按索引标签或布尔条件取数，<code>iloc</code> 按位置取数。<code>people["age"]</code> 是一维的 Series，<code>people[["age"]]</code> 仍是二维表。</li>
+<li><code>isna()</code> 只返回缺失标记，不删除行。用 Pandas 继续做筛选时，保留 Series 的索引；真的需要 NumPy 数组时，再调用 <code>.to_numpy()</code>。</li>
+<li><code>dropna(subset=["age"])</code> 只检查年龄，所以保留年龄已知但票价缺失的 C；不传 <code>subset</code> 时，默认任一列缺失就删行。这两个调用都没有修改原表。</li>
+</ul>
+<h2 id="填年龄-先切分-再学习填充值">填年龄：先切分，再学习填充值</h2>
+<p><img alt="训练集算出年龄中位数 31，只把这个数传给留出集填空；留出集不回传数据" decoding="async" loading="lazy" src="../../media/titanic-train-only-imputation.webp"/></p>
+<p>假设训练年龄是 18、24、38、42、缺失、缺失，留出集是 80、缺失。<strong>训练阶段只能看到前一组</strong>，所以中位数是 <code>(24 + 38) / 2 = 31</code>。如果先把两组拼起来再算，80 就会把中位数变成 38。即使没有用到生存标签，也已经让留出数据影响了预处理。</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+from sklearn.impute import SimpleImputer
+
+train_age = np.array([[18], [24], [38], [42], [np.nan], [np.nan]])
+holdout_age = np.array([[80], [np.nan]])
+
+imputer = SimpleImputer(strategy="median")
+train_filled = imputer.fit_transform(train_age)
+holdout_filled = imputer.transform(holdout_age)
+
+assert imputer.statistics_.tolist() == [31.0]
+assert train_filled.ravel().tolist() == [18, 24, 38, 42, 31, 31]
+assert holdout_filled.ravel().tolist() == [80, 31]
+
+# 只为演示错误：别把这个填充值用于正式评估。
+pooled = np.vstack([train_age, holdout_age])
+assert SimpleImputer(strategy="median").fit(pooled).statistics_.tolist() == [38.0]
+</code></pre>
+<p>把 <code>fit</code> 想成 Java 对象的初始化：它读取训练数据，把学到的中位数存进对象；<code>transform</code> 只用已经存好的值处理新输入。将填补器与分类器放进同一个 scikit-learn <code>Pipeline</code>，交叉验证时可以让每折的填充值只从该折训练部分拟合。<a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn：预处理如何避免数据泄漏</a></p>
+<p><strong>动手试试</strong>：把留出集的 80 改成 10。先预测正确和错误做法的填充值，再修改断言。答案：正确仍是 31；错误把 10 混入后变成 24。</p>
+<h2 id="随机森林填年龄-和随机森林预测生存-不是一件事">随机森林填年龄，和随机森林预测生存，不是一件事</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>填年龄</td>
+<td>票价、舱位等预测时可得的特征</td>
+<td>连续值 Age，用回归模型</td>
+</tr>
+<tr>
+<td>预测生存</td>
+<td>填补后的年龄及其他可用特征</td>
+<td>类别 Survived，用分类模型</td>
+</tr>
+</tbody>
+</table></div>
+<p>练习时先做训练集的中位数基线，再在同一套训练侧切分下比较随机森林填补。对每折，只用该折训练部分中年龄已知的行训练年龄回归器，然后给该折训练和验证部分的缺失年龄填值。把两套填补结果交给同一个生存分类器，用相同指标比较；最终测试集留到方案选定后再用。如果单独比较年龄填得准不准，可以在验证数据里人为遮住已知年龄，然后和真值比较。原本就缺失的年龄没有真值。这里给的是验证方法，不是训练营成绩。</p>
+<h2 id="面试追问">面试追问</h2>
+<ol>
+<li><strong>没用 Survived，只在全表算中位数，也算泄漏吗？</strong> 算。留出数据改变了训练阶段学到的填充值，例子里从 31 变成了 38。</li>
+<li><strong>填年龄能不能把 Survived 当输入？</strong> 不能。真正预测时不知道是否生存，用它填年龄等于把答案提前喂给后续分类器。</li>
+<li><strong>年龄回归误差更小，生存分类一定更准吗？</strong> 不一定。两者优化的是不同目标，是否换填补方法要看同一评估方案下的生存分类结果。</li>
 </ol>
-<p>数据清洗 → 特征工程 → 填补缺失值 → 训练主模型(预测Survived) → 评估 → 调优 → 提交
-↑
-你现在在这里
-（用随机森林当"填数工具"）</p>
-</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html"><small>上一篇</small>Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html"><small>下一篇</small>第 1-5 章：机器学习基础复习</a></nav></main><aside class="right-rail"></aside></div>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html"><small>上一篇</small>Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html"><small>下一篇</small>第 1-5 章：机器学习基础复习</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E5%85%88%E7%9C%8B%E5%8F%96%E6%95%B0%E7%BB%93%E6%9E%9C-%E5%86%8D%E5%86%B3%E5%AE%9A%E5%88%A0%E4%B8%8D%E5%88%A0">先看取数结果，再决定删不删</a></li><li><a href="#%E5%A1%AB%E5%B9%B4%E9%BE%84-%E5%85%88%E5%88%87%E5%88%86-%E5%86%8D%E5%AD%A6%E4%B9%A0%E5%A1%AB%E5%85%85%E5%80%BC">填年龄：先切分，再学习填充值</a></li><li><a href="#%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97%E5%A1%AB%E5%B9%B4%E9%BE%84-%E5%92%8C%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97%E9%A2%84%E6%B5%8B%E7%94%9F%E5%AD%98-%E4%B8%8D%E6%98%AF%E4%B8%80%E4%BB%B6%E4%BA%8B">随机森林填年龄，和随机森林预测生存，不是一件事</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">面试追问</a></li></ul></nav></aside></div>
 <footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
 <dialog id="search-dialog" aria-labelledby="search-title">
 <div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
