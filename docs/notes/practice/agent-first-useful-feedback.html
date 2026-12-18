@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用一份虚构的导出任务拆开首条有用反馈、环境就绪和任务受理，找出用户究竟在等哪一步。">
+<title>Agent 慢，先量第一条有用反馈 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html" aria-current="page">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html" aria-current="page">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>Agent 慢，先量第一条有用反馈</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E6%AF%8F%E4%B8%AA%E6%97%B6%E9%97%B4%E7%82%B9%E7%9A%84%E5%90%AB%E4%B9%89">先说清楚每个时间点的含义</a></li><li><a href="#%E5%90%8C%E6%A0%B7%E5%BF%AB%E4%BA%86-1-2-%E7%A7%92-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E6%97%B6%E7%94%A8%E6%88%B7%E6%B2%A1%E6%84%9F%E8%A7%89">同样快了 1.2 秒，为什么有时用户没感觉？</a></li><li><a href="#%E5%9C%A8-java-%E5%90%8E%E7%AB%AF%E6%80%8E%E4%B9%88%E8%90%BD%E5%9C%B0">在 Java 后端怎么落地？</a></li></ul></details><article class="prose"><p>点了「导出借阅记录」，页面马上开始转圈。两秒多后才出现「已校验日期范围，正在创建导出任务」。哪一刻算 Agent 开始响应？如果把转圈出现的时间当成响应速度，前端提前画一个图标，指标就能变漂亮，但用户还是不知道请求走到了哪一步。</p>
+<h2 id="先说清楚每个时间点的含义">先说清楚每个时间点的含义</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>时间点</th>
+<th>从什么地方观察</th>
+<th>它能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求回执</td>
+<td>页面提示「已收到请求」</td>
+<td>系统确认收到，不代表校验通过或任务已建好</td>
+</tr>
+<tr>
+<td>环境就绪</td>
+<td>服务端记录导出环境可用</td>
+<td>准备结束；用户不一定看得见</td>
+</tr>
+<tr>
+<td>第一条有用反馈</td>
+<td>浏览器显示「日期范围已校验」</td>
+<td>用户得到了新的、已确认的信息，不只是看到转圈</td>
+</tr>
+<tr>
+<td>任务受理</td>
+<td>浏览器显示已持久化的导出任务编号</td>
+<td>任务已经建好，不代表文件已经生成</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里把「有用」定义为<strong>用户能据此判断任务进展的信息</strong>。一个随生成逐字显示的「好的」不是；一个明确的校验错误也算有用反馈，即使这次请求不会被受理。如果系统把受理编号当作第一条有用反馈，两个时间点可以相同。</p>
+<h2 id="同样快了-1-2-秒-为什么有时用户没感觉">同样快了 1.2 秒，为什么有时用户没感觉？</h2>
+<p>下面是教学用的虚构时间线，单位为秒；不是生产指标。为方便手算，这个例子假设各阶段串行，并从同一个模拟起点计时。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align:right">回执</th>
+<th style="text-align:right">环境就绪</th>
+<th style="text-align:right">第一条有用反馈</th>
+<th style="text-align:right">任务受理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">2.00</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">3.60</td>
+</tr>
+<tr>
+<td>只提前显示回执</td>
+<td style="text-align:right">0.02</td>
+<td style="text-align:right">2.00</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">3.60</td>
+</tr>
+<tr>
+<td>环境准备缩短</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.80</td>
+<td style="text-align:right">1.70</td>
+<td style="text-align:right">2.40</td>
+</tr>
+<tr>
+<td>环境更快，但模型阶段变慢</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.80</td>
+<td style="text-align:right">2.90</td>
+<td style="text-align:right">3.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三行，准备节省 1.20 秒，用户也早 1.20 秒看到能用的信息。第四行，模型阶段恰好多耗 1.20 秒，把节省抵消了。如果只看准备阶段的监控，会错把第四行当成用户体验优化；如果只看端到端，也容易漏掉准备确实变快、瓶颈已经转移。</p>
+<p>下面用整数毫秒复算。不需要框架：</p>
+<pre tabindex="0"><code class="language-python">def timeline(receipt, ready, model):
+    validate = 200
+    enqueue_and_display = 700
+    useful = ready + model + validate
+    accepted = useful + enqueue_and_display
+    return receipt, ready, useful, accepted
+
+
+cases = [
+    timeline(100, 2000, 700),
+    timeline(20, 2000, 700),
+    timeline(100, 800, 700),
+    timeline(100, 800, 1900),
+]
+assert cases == [
+    (100, 2000, 2900, 3600),
+    (20, 2000, 2900, 3600),
+    (100, 800, 1700, 2400),
+    (100, 800, 2900, 3600),
+]
+for row in cases:
+    print(" / ".join(f"{ms / 1000:.2f}" for ms in row))
+</code></pre>
+<h2 id="在-java-后端怎么落地">在 Java 后端怎么落地？</h2>
+<ol>
+<li><strong>把客户端和服务端的计时分开。</strong> 页面在提交时记起点，在有意义的状态更新实际呈现后记首条反馈和受理。三者用同一个客户端单调时钟计算差值；收到流式事件不等于用户已经看到内容。测过事件确实到达却迟迟未显示，再查前端缓冲或渲染。</li>
+<li><strong>同一请求串起不同阶段。</strong> 服务端用同一个 trace 关联排队、环境准备、模型和工具；异步导出也保留关联。用阶段跨度定位瓶颈，但不要拿浏览器时间减服务器时间，也不要把并行 span 全相加。比如两个并行调用各 800 毫秒，如果同时开始，等两者都结束是 800 毫秒，不是 1600 毫秒。<a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry 对 trace、span 和事件的说明</a>。</li>
+<li><strong>不要只统计成功请求。</strong> 把冷启动和热启动分开，在相同任务类型和并发下比较。报告首条有用反馈和受理各自的 P50、P95 及样本量，同时计数超时、失败和没收到对应事件的请求；缺失不是零。否则，删掉慢到超时的请求也能让 P95 变好。</li>
+</ol>
+<p>一个简单的排查顺序：先看用户实际等的是<strong>进展、受理，还是结果</strong>；再用 trace 找到拖慢对应时间点的阶段。先让等待变短，再决定是否需要让等待过程更清楚。这是两件事，值得分开量。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../agent/java-agent.html"><small>上一篇</small>用 Java 做 Agent 的实践提纲</a><a href="agent-workflow-real-entry-tests.html"><small>下一篇</small>为什么单测全绿，Agent 任务还是跑不通？</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E6%AF%8F%E4%B8%AA%E6%97%B6%E9%97%B4%E7%82%B9%E7%9A%84%E5%90%AB%E4%B9%89">先说清楚每个时间点的含义</a></li><li><a href="#%E5%90%8C%E6%A0%B7%E5%BF%AB%E4%BA%86-1-2-%E7%A7%92-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E6%97%B6%E7%94%A8%E6%88%B7%E6%B2%A1%E6%84%9F%E8%A7%89">同样快了 1.2 秒，为什么有时用户没感觉？</a></li><li><a href="#%E5%9C%A8-java-%E5%90%8E%E7%AB%AF%E6%80%8E%E4%B9%88%E8%90%BD%E5%9C%B0">在 Java 后端怎么落地？</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
