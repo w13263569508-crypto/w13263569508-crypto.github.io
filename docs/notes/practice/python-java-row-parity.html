@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用四条虚构的图书归还提醒记录，演示如何冻结输入、逐条重放，并找到被总准确率掩盖的迁移差异。">
+<title>Python 迁到 Java，准确率一样不代表行为一样 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html" aria-current="page">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html" aria-current="page">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>Python 迁到 Java，准确率一样不代表行为一样</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E5%9B%9B%E6%9D%A1%E8%AE%B0%E5%BD%95-%E5%90%8C%E5%88%86%E4%BD%86%E4%B8%8D%E5%90%8C%E7%BB%93%E6%9E%9C">四条记录，同分但不同结果</a></li><li><a href="#%E6%8A%8A%E8%BF%81%E7%A7%BB%E9%AA%8C%E6%94%B6%E6%8B%86%E6%88%90%E4%B8%A4%E9%81%93%E9%97%A8">把迁移验收拆成两道门</a></li><li><a href="#%E6%9C%AC%E5%9C%B0%E5%A4%8D%E8%B7%91">本地复跑</a></li></ul></details><article class="prose"><p>一条分类规则从 Python 迁到 Java，跑同一批样本，准确率一个小数点都没变。能上线了吗？不一定。Java 可能改对了一条，也改错了一条。总分没变，用户收到的结果却变了。</p>
+<h2 id="四条记录-同分但不同结果">四条记录，同分但不同结果</h2>
+<p>拿一个虚构的图书归还提醒服务做例子。旧版约定：距归还日 <strong>不超过 3 天</strong>就提醒；还没拿到归还日就标记待核对。新版不小心把边界写成「小于 3 天」，又把缺失天数当成 0。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>样本</th>
+<th style="text-align:right">剩余天数</th>
+<th>复核后的预期</th>
+<th>Python 旧版</th>
+<th>Java 初版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">3</td>
+<td>提醒</td>
+<td>提醒</td>
+<td>等待</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">缺失</td>
+<td>提醒</td>
+<td>待核对</td>
+<td>提醒</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">1</td>
+<td>提醒</td>
+<td>提醒</td>
+<td>提醒</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">8</td>
+<td>等待</td>
+<td>等待</td>
+<td>等待</td>
+</tr>
+</tbody>
+</table></div>
+<p>B 的完整记录在事后复核时才补齐；两版运行时都没有这份资料。Java 在 B 上猜对了，不代表把缺失值当 0 是正确的规则。表中把「待核对」算作未给出正确的自动结论，以全量 4 条为分母，因此两版都正确 <strong>3/4</strong>。但两版只在 <strong>2/4</strong> 条记录上输出相同。实际评测还可以把待核对率单独报告，别悄悄从分母里剔除。</p>
+<h2 id="把迁移验收拆成两道门">把迁移验收拆成两道门</h2>
+<ol>
+<li><strong>行为等价。</strong> 用同一批冻结的输入和配置按样本 ID 比对，不按返回顺序比。若流程里有模型，第一轮把模型返回保存为固定测试输入，不重新跑两遍；否则很难判断差异来自语言移植还是上游波动。先比较最终动作，再定位最早不同的阶段，比如缺失值处理、阈值、同分排序或兜底。重复、缺失的样本 ID 直接判失败。</li>
+<li><strong>效果达标。</strong> 用不参与调参的独立样本检验效果，保留正确变错和错误变正的明细。迁移中如果确实想修规则，单独列出预期变化和验收条件，别用总分相同掩盖变化。真实模型与线上输入要另测；冻结回放通过不代表已验证线上表现。</li>
+</ol>
+<p>效果考试问「对不对」，等价考试问「还是不是原来的做法」。旧版也有错，两道门都要过。</p>
+<h2 id="本地复跑">本地复跑</h2>
+<p>使用 Python 3 和 JDK 17 或以上，不需要第三方库。在同一目录保存两个文件。Java 先跑错版，再跑对齐后的版本。</p>
+<pre tabindex="0"><code class="language-java">// Reminder.java
+class Reminder {
+    public static void main(String[] args) {
+        boolean aligned = args[0].equals("aligned");
+        for (int i = 1; i &lt; args.length; i++) {
+            var fields = args[i].split(":", -1);
+            String result;
+            if (aligned &amp;&amp; fields[1].isEmpty()) {
+                result = "REVIEW";
+            } else {
+                int days = fields[1].isEmpty() ? 0 : Integer.parseInt(fields[1]);
+                result = (aligned ? days &lt;= 3 : days &lt; 3) ? "ALERT" : "WAIT";
+            }
+            System.out.println(fields[0] + " " + result);
+        }
+    }
+}
+</code></pre>
+<pre tabindex="0"><code class="language-python"># compare.py
+import subprocess
+
+rows = [("A", 3), ("B", None), ("C", 1), ("D", 8)]
+truth = {"A": "ALERT", "B": "ALERT", "C": "ALERT", "D": "WAIT"}
+
+def old_rule(days):
+    if days is None:
+        return "REVIEW"
+    return "ALERT" if days &lt;= 3 else "WAIT"
+
+old = {key: old_rule(days) for key, days in rows}
+inputs = [f"{key}:{'' if days is None else days}" for key, days in rows]
+
+def java(mode):
+    # 倒序传入，确认比较不依赖返回顺序。
+    output = subprocess.check_output(
+        ["java", "Reminder.java", mode, *reversed(inputs)], text=True
+    )
+    pairs = [line.split() for line in output.splitlines()]
+    result = dict(pairs)
+    assert len(result) == len(pairs) and result.keys() == old.keys()
+    return result
+
+def accuracy_count(predictions):
+    return sum(predictions[key] == label for key, label in truth.items())
+
+broken, aligned = java("broken"), java("aligned")
+diff = [key for key in old if old[key] != broken[key]]
+assert accuracy_count(old) == accuracy_count(broken) == 3
+assert diff == ["A", "B"]
+assert old == aligned
+print("Correct: Python 3/4, Java initial 3/4")
+print("Changed rows:", ", ".join(diff))
+print("Aligned Java: exact match on all 4 rows")
+</code></pre>
+<p>运行 <code>python3 compare.py</code>。把 Java 对齐版的 <code>&lt;=</code> 又改成 <code>&lt;</code>，最后一个断言就会失败，即使其它行完全一致。这个小例子只验证规则移植和比较逻辑，不是实际模型或部署的验收结果。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="agent-memory-restart-test.html"><small>上一篇</small>Agent 说「记住了」，重启后怎么验？</a><a href="agent-workflow-real-entry-tests.html"><small>下一篇</small>为什么单测全绿，Agent 任务还是跑不通？</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E5%9B%9B%E6%9D%A1%E8%AE%B0%E5%BD%95-%E5%90%8C%E5%88%86%E4%BD%86%E4%B8%8D%E5%90%8C%E7%BB%93%E6%9E%9C">四条记录，同分但不同结果</a></li><li><a href="#%E6%8A%8A%E8%BF%81%E7%A7%BB%E9%AA%8C%E6%94%B6%E6%8B%86%E6%88%90%E4%B8%A4%E9%81%93%E9%97%A8">把迁移验收拆成两道门</a></li><li><a href="#%E6%9C%AC%E5%9C%B0%E5%A4%8D%E8%B7%91">本地复跑</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
