@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="区分远程模型 API、远程开发和外接显卡，用独立进程验证接口边界、模型证据和断线行为。">
+<title>把 GPU 做成服务：开发机真的借到了显卡吗？ · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html" aria-current="page">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html" aria-current="page">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>把 GPU 做成服务：开发机真的借到了显卡吗？</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8D%E8%A6%81%E6%B7%B7%E6%B7%86">一、三种做法不要混淆</a></li><li><a href="#%E4%BA%8C-%E5%85%88%E9%80%9A%E8%BF%87%E6%8E%A5%E5%8F%A3%E9%AA%8C%E6%94%B6-%E5%86%8D%E9%80%9A%E8%BF%87%E6%A8%A1%E5%9E%8B%E9%AA%8C%E6%94%B6">二、先通过接口验收，再通过模型验收</a></li><li class=indent><a href="#%E4%B8%80%E4%B8%AA%E4%B8%8D%E9%9C%80%E8%A6%81-gpu-%E7%9A%84%E5%AE%9E%E9%AA%8C">一个不需要 GPU 的实验</a></li><li><a href="#%E4%B8%89-%E6%8A%8A%E5%AE%9E%E9%AA%8C%E6%8D%A2%E6%88%90%E7%9C%9F%E5%AE%9E%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1">三、把实验换成真实模型服务</a></li><li><a href="#%E5%9B%9B-%E7%BD%91%E7%BB%9C%E6%98%AF%E5%90%A6%E4%BC%9A%E6%88%90%E4%B8%BA%E7%93%B6%E9%A2%88">四、网络是否会成为瓶颈？</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">面试追问</a></li></ul></details><article class="prose"><p>写 Java Agent 时有一个很实际的问题：开发机的算力不够，另外一台电脑有 GPU，能不能让两台电脑配合？可以，不过最简单的做法通常不是把 GPU 变成开发机的一块设备，而是让另一台机器提供<strong>推理服务</strong>。</p>
+<h2 id="一-三种做法不要混淆">一、三种做法不要混淆</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>代码实际运行在哪</th>
+<th>数据怎么走</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外接显卡</td>
+<td>开发机</td>
+<td>通过受支持的硬件连接与驱动使用显卡</td>
+</tr>
+<tr>
+<td>远程 SSH 开发</td>
+<td>推理机</td>
+<td>IDE 与终端远程操作，Python 进程在另一台机器</td>
+</tr>
+<tr>
+<td>HTTP 推理服务</td>
+<td>Java 应用在开发机，模型进程在推理机</td>
+<td>请求输入数据，返回模型结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>当 Java 用 HTTP 调用另一台机器时，本地 PyTorch 不会因此多出一块 CUDA 设备，两台机器的内存也没有自动合并。模型权重、计算算子、KV Cache 通常由推理服务所在机器管理，调用方只需要知道网络地址和接口协议。</p>
+<p>用 Java 后端的思路看，它就像一个独立服务：</p>
+<pre tabindex="0"><code class="language-text">开发机：Spring 应用 / Agent
+  │  输入、参数、请求标识
+  ▼
+私有网络 + 访问控制
+  │
+  ▼
+推理机：HTTP 服务 → 模型运行时 → GPU / CPU
+  │
+  └────────────── 结果或流式内容 → 开发机
+</code></pre>
+<p>这样做的收益是业务和算力可以独立部署，不需要把每个 Java 应用都装上 GPU 驱动。代价是多了一个网络边界：推理机休眠、服务重启、请求超时、排队和权限错误都必须被应用处理。</p>
+<h2 id="二-先通过接口验收-再通过模型验收">二、先通过接口验收，再通过模型验收</h2>
+<p>例如对着一个兼容接口发送提示词，得到了一段合理的文本。这其实只证明某个服务返回了结果，不能单凭 HTTP 200 断言真实模型运行过，或 GPU 已经加速。模拟服务、缓存、CPU 回退，甚至另外一个模型都可能返回同样的内容。</p>
+<p>把验收拆开：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>关注点</th>
+<th>需要的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接口连通</td>
+<td>指定地址收到合法请求、返回符合协议的响应</td>
+</tr>
+<tr>
+<td>模型身份</td>
+<td>实际加载的模型版本或权重标识与预期一致</td>
+</tr>
+<tr>
+<td>计算设备</td>
+<td>推理机的运行时设备信息、实际推理期间的资源观测</td>
+</tr>
+<tr>
+<td>结果质量</td>
+<td>可重复的合成任务、基线输出和错误案例</td>
+</tr>
+<tr>
+<td>故障行为</td>
+<td>停掉预期服务后明确失败，不偷偷改用未授权的后端</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="一个不需要-gpu-的实验">一个不需要 GPU 的实验</h3>
+<p>这个练习用 Python 标准库启动独立进程，在本机回环地址分配一个临时端口。服务器只是把文字大写，<strong>没有模型</strong>，不读取文件、不调用外部服务。客户端通过 HTTP 发送数据；运行进程不同，模拟的是调用边界而非跨机器网络或真实推理。</p>
+<pre tabindex="0"><code class="language-python">import json, multiprocessing as mp, os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.request import Request, urlopen
+from urllib.error import URLError
+
+class Stub(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if self.path != "/generate":
+            self.send_error(404)
+            return
+        data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        body = json.dumps({
+            "text": data["text"].upper(),
+            "backend": "stub",
+            "pid": os.getpid(),
+        }).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+def serve(ready):
+    with HTTPServer(("127.0.0.1", 0), Stub) as server:
+        ready.send(server.server_port)
+        ready.close()
+        server.serve_forever()
+
+def generate(port, text):
+    req = Request(f"http://127.0.0.1:{port}/generate",
+                  data=json.dumps({"text": text}).encode(),
+                  headers={"Content-Type": "application/json"})
+    with urlopen(req, timeout=2) as response:
+        return json.load(response)
+
+if __name__ == "__main__":
+    ctx = mp.get_context("spawn")
+    recv, send = ctx.Pipe(duplex=False)
+    worker = ctx.Process(target=serve, args=(send,))
+    worker.start()
+    send.close()
+    try:
+        assert recv.poll(5), "worker did not start"
+        port = recv.recv()
+        out = generate(port, "hello")
+        assert out["text"] == "HELLO"
+        assert out["pid"] == worker.pid != os.getpid()
+        print("HTTP contract: PASS; separate process: PASS")
+        assert out["backend"] == "stub"
+        print("GPU acceptance: NOT VERIFIED")
+    finally:
+        recv.close()
+        if worker.is_alive():
+            worker.terminate()
+        worker.join(5)
+        assert not worker.is_alive()
+    try:
+        generate(port, "hello")
+    except (URLError, TimeoutError):
+        print("worker stopped: explicit failure")
+    else:
+        raise AssertionError("unexpected response after worker stopped")
+</code></pre>
+<p>保存为 <code>service_boundary.py</code> 后运行 <code>python3 service_boundary.py</code>。预期三行结果：</p>
+<pre tabindex="0"><code class="language-text">HTTP contract: PASS; separate process: PASS
+GPU acceptance: NOT VERIFIED
+worker stopped: explicit failure
+</code></pre>
+<p>第一行是接口和进程边界通过；第二行刻意没有通过 GPU 验收。真实服务不能只信任业务响应里的一个 <code>backend</code> 字符串，还需要在推理机独立确认配置、模型及设备运行情况。最后一行是负向用例：停止指定服务后客户端没有悄悄使用本地替代结果。这个实验没有测远程带宽、真实模型准确率或 GPU 性能。</p>
+<h2 id="三-把实验换成真实模型服务">三、把实验换成真实模型服务</h2>
+<p>以 Ollama 的本地 API 为例，先在推理机安装与系统、显卡、驱动匹配的版本，并准备有权使用的本地模型。用 <code>ollama list</code> 选择已安装的模型标识，再在<strong>推理机自己</strong>通过回环接口测试：</p>
+<pre tabindex="0"><code class="language-bash">curl -fsS --max-time 120 http://127.0.0.1:11434/api/generate \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"REPLACE_WITH_LOCAL_MODEL","prompt":"Explain what an HTTP request is.","stream":false}'
+</code></pre>
+<p>替换模型名再执行。<a href="https://docs.ollama.com/api/generate">Ollama 生成接口</a>支持流式和非流式响应；这里先用非流式简化联调。在端点能返回以后，检查运行时的 <code>ollama ps</code>，其 PROCESSOR 列可以辅助判断模型是加载至 GPU、CPU 还是两者都有。实际请求期间结合服务器日志和设备监控核对，避免只看模型已加载的状态。<a href="https://docs.ollama.com/faq">Ollama 本地 FAQ</a></p>
+<p>确认本机服务以后，再把客户端的地址改成经过授权的私有访问入口。不要把本地模型接口直接暴露给公网；例如 <a href="https://tailscale.com/docs/reference/tailscale-cli/serve">Tailscale Serve</a> 可在私有网络中代理本地服务，仍需配置谁能访问它。Ollama 本地接口本身不要求 API 鉴权，不能把 SDK 中随便填写的 API Key 当作登录保护。<a href="https://docs.ollama.com/api/authentication">认证说明</a> 多用户场景建议另加鉴权、配额与请求大小限制，模型服务不可用时保留明确的失败状态。</p>
+<h2 id="四-网络是否会成为瓶颈">四、网络是否会成为瓶颈？</h2>
+<p>不要用显卡理论算力直接推导 API 延迟。模型和后端已经确定后，分别记录：</p>
+<ul>
+<li>客户端的端到端耗时、首个非空文本块时间（开启流式时）、最终输出时间。</li>
+<li>服务器的排队、模型载入、输入处理、生成耗时；如果框架提供计时字段，阅读各自的定义，不把它们随意相加。</li>
+<li>请求与响应的实际大小、同时在处理的任务数、错误率和超时情况。</li>
+</ul>
+<p>文字生成常见的输入输出量与模型权重大小无关；音频、图片、视频的传输成本则可能显著。模型权重固定位于推理机并不意味着每种任务的网络成本都小。冷启动和热模型状态也应分开测。</p>
+<p>对于长任务（例如音频转写）可以进一步设计任务 ID、进度查询和有界队列。只有在请求重试语义明确时自动重试；已经提交成功却未收到响应的任务尤其要注意重复计算或重复写入。</p>
+<h2 id="面试追问">面试追问</h2>
+<ol>
+<li><strong>为什么开发机的模型 SDK 能调用远程 GPU，却不能直接把本机 tensor 放到远程显卡？</strong> SDK 通过 RPC/HTTP 发任务，远端进程拥有设备句柄、内存与运行时；这与本机设备驱动是不同接口。</li>
+<li><strong>为什么模型 API 返回 200 不够？</strong> 它只证实一次协议交互，仍要验模型身份、实际设备、质量及错误行为。</li>
+<li><strong>如何定位“GPU 明明很快，Agent 仍然很慢”？</strong> 拆分客户端计时和推理服务内部阶段，再控制输入、模型、冷/热和并发做对照，避免把排队或传输误当 GPU 计算。</li>
+</ol>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="python-java-row-parity.html"><small>上一篇</small>Python 迁到 Java，准确率一样不代表行为一样</a><a href="agent-workflow-real-entry-tests.html"><small>下一篇</small>为什么单测全绿，Agent 任务还是跑不通？</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8D%E8%A6%81%E6%B7%B7%E6%B7%86">一、三种做法不要混淆</a></li><li><a href="#%E4%BA%8C-%E5%85%88%E9%80%9A%E8%BF%87%E6%8E%A5%E5%8F%A3%E9%AA%8C%E6%94%B6-%E5%86%8D%E9%80%9A%E8%BF%87%E6%A8%A1%E5%9E%8B%E9%AA%8C%E6%94%B6">二、先通过接口验收，再通过模型验收</a></li><li class=indent><a href="#%E4%B8%80%E4%B8%AA%E4%B8%8D%E9%9C%80%E8%A6%81-gpu-%E7%9A%84%E5%AE%9E%E9%AA%8C">一个不需要 GPU 的实验</a></li><li><a href="#%E4%B8%89-%E6%8A%8A%E5%AE%9E%E9%AA%8C%E6%8D%A2%E6%88%90%E7%9C%9F%E5%AE%9E%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1">三、把实验换成真实模型服务</a></li><li><a href="#%E5%9B%9B-%E7%BD%91%E7%BB%9C%E6%98%AF%E5%90%A6%E4%BC%9A%E6%88%90%E4%B8%BA%E7%93%B6%E9%A2%88">四、网络是否会成为瓶颈？</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">面试追问</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
