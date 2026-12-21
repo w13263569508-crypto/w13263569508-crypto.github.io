@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="区分 token 轴和注意力头轴，算清共享了什么、缓存里留下了谁。">
-<title>RoPE、GQA 与 KV Cache · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<title>RoPE、GQA 与 KV Cache · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
 <script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
 </head>
 <body><a class="skip" href="#main">跳到正文</a>
@@ -10,7 +13,7 @@
 <nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
 <a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
 <button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
-<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details open><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="transformer.html">Transformer 从输入到输出</a></li><li><a href="rope-kv-cache.html" aria-current="page">RoPE、GQA 与 KV Cache</a></li><li><a href="happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details open><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="transformer.html">Transformer 从输入到输出</a></li><li><a href="rope-kv-cache.html" aria-current="page">RoPE、GQA 与 KV Cache</a></li><li><a href="happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../llm.html">NLP 与大模型</a></div><h1>RoPE、GQA 与 KV Cache</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E7%94%A8%E4%B8%89%E4%B8%AA-token-%E7%9C%8B%E6%B8%85%E5%85%B1%E4%BA%AB">用三个 token 看清共享</a></li><li><a href="#kv-cache-%E9%87%8C%E6%98%AF%E8%B0%81%E7%9A%84">KV Cache 里是谁的</a></li><li><a href="#rope-%E5%9C%A8%E6%97%8B%E8%BD%AC%E4%BB%80%E4%B9%88">RoPE 在旋转什么</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li class=indent><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul></details><article class="prose"><p>我之前卡在一句话：「每个字都会变成 Q、K、V，共用一个 KV 后还怎么区分『我』『喜欢』『你』？」先把两个维度拆开：<strong>一个维度数 token，另一个维度数头。GQA 和 MQA 只在头这一维共享。</strong></p>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details open><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="transformer.html">Transformer 从输入到输出</a></li><li><a href="rope-kv-cache.html" aria-current="page">RoPE、GQA 与 KV Cache</a></li><li><a href="happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="../practice/agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="../practice/python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="../practice/agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="../practice/classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details open><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="transformer.html">Transformer 从输入到输出</a></li><li><a href="rope-kv-cache.html" aria-current="page">RoPE、GQA 与 KV Cache</a></li><li><a href="happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="../practice/agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="../practice/python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="../practice/agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="../practice/classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../llm.html">NLP 与大模型</a></div><h1>RoPE、GQA 与 KV Cache</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E7%94%A8%E4%B8%89%E4%B8%AA-token-%E7%9C%8B%E6%B8%85%E5%85%B1%E4%BA%AB">用三个 token 看清共享</a></li><li><a href="#kv-cache-%E9%87%8C%E6%98%AF%E8%B0%81%E7%9A%84">KV Cache 里是谁的</a></li><li><a href="#rope-%E5%9C%A8%E6%97%8B%E8%BD%AC%E4%BB%80%E4%B9%88">RoPE 在旋转什么</a></li><li><a href="#%E8%A7%A3%E7%A0%81%E6%97%B6-%E6%96%B0-token-%E4%B9%9F%E8%A6%81%E5%8F%82%E4%B8%8E%E6%9C%AC%E8%BD%AE%E6%B3%A8%E6%84%8F%E5%8A%9B">解码时，新 token 也要参与本轮注意力</a></li><li class=indent><a href="#%E5%81%9A%E4%B8%80%E6%AC%A1%E5%8F%AF%E5%A4%8D%E7%8E%B0%E7%9A%84%E5%AF%B9%E7%85%A7">做一次可复现的对照</a></li><li class=indent><a href="#%E7%BC%93%E5%AD%98%E5%8D%A0%E5%A4%9A%E5%B0%91%E5%86%85%E5%AD%98">缓存占多少内存？</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li class=indent><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul></details><article class="prose"><p>我之前卡在一句话：「每个字都会变成 Q、K、V，共用一个 KV 后还怎么区分『我』『喜欢』『你』？」先把两个维度拆开：<strong>一个维度数 token，另一个维度数头。GQA 和 MQA 只在头这一维共享。</strong></p>
 <h2 id="用三个-token-看清共享">用三个 token 看清共享</h2>
 <p>假设有 4 个 Q 头，GQA 用 2 个 KV 头，每头维度是 64。Q0、Q1 查 KV0，Q2、Q3 查 KV1。用 Java 数据表理解，每组都按位置保存三条记录。</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -73,12 +76,103 @@
 <p>V 的形状和表中 K 的形状相同。实际缓存还要计入 batch 和模型层数。等长 batch 下，同一头维假设的缓存近似为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mi>B</mi><mo>×</mo><mi>L</mi><mo>×</mo><mi>T</mi><mo>×</mo><msub><mi>H</mi><mrow><mi>K</mi><mi>V</mi></mrow></msub><mo>×</mo><mi>D</mi><mo>×</mo><mtext>每元素字节数</mtext></mrow><annotation encoding="application/x-tex">2 \times B \times L \times T \times H_{KV} \times D \times \text{每元素字节数}</annotation></semantics></math></span>。对比上表，在其他条件相同时，GQA 的 KV 存储是 MHA 的一半。</p>
 <p><img alt="重绘图：4 个 Q 头分成两组，各组查询自己的 KV 头。" decoding="async" loading="lazy" src="../../media/gqa-token-head-redrawn.png"/></p>
 <h2 id="kv-cache-里是谁的">KV Cache 里是谁的</h2>
-<p>以常见的 decoder-only 因果模型为例。输入 prompt 时，每一层把这一段 token 可复用的 K、V 存起来。后续把新 token 喂给这一层时，计算新 token 的 Q、K、V，通过新 Q 查已有 K、V，再把新 token 的 K、V 追加进这一层的缓存。</p>
+<p>以常见的 decoder-only 因果模型为例。输入 prompt 时，每一层把这一段 token 可复用的 K、V 存起来。后续把新 token 喂给这一层时，计算新 token 的 Q、K、V，通过新 Q 查询已有及当前 token 的 K、V，并把新 token 的 K、V 追加进这一层的缓存。</p>
 <p>历史 Q 的用途是当时生成其位置的输出，下一步需要的是新 Q 查询历史 K、V。不同层的 K、V 各自生成并各自保存。普通全量因果注意力里，每一步仍需访问它能看到的历史缓存，序列变长依然会增加解码开销。</p>
 <h2 id="rope-在旋转什么">RoPE 在旋转什么</h2>
 <p>以常见实现为例，RoPE 把 Q、K 的特征分成二维小组，根据 token 位置和频率旋转这些二维向量。以一对二维特征 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math></span> 做演示：旋转 90° 后它成了 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math></span>。两点各自旋转后再做点积，分数利用的是角度差。对每个二维组有：</p>
 <div class="math-display"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mi>m</mi></msub><mi>q</mi><msup><mo stretchy="false">)</mo><mi mathvariant="normal">⊤</mi></msup><mo stretchy="false">(</mo><msub><mi>R</mi><mi>n</mi></msub><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>q</mi><mi mathvariant="normal">⊤</mi></msup><msub><mi>R</mi><mrow><mi>n</mi><mo>−</mo><mi>m</mi></mrow></msub><mi>k</mi></mrow><annotation encoding="application/x-tex">(R_m q)^\top(R_n k)=q^\top R_{n-m}k</annotation></semantics></math></span></div>
 <p>不同频率让模型能从不同尺度感知位置间距。RoPE 通常应用于 Q 和 K，V 仍负责携带被聚合的内容。</p>
+<h2 id="解码时-新-token-也要参与本轮注意力">解码时，新 token 也要参与本轮注意力</h2>
+<p>先理解一次完整的时间线。假设 prompt 有两个位置 0、1，prefill 计算并保存这两行 K/V，从最后位置的输出可以预测第一个新 token。把这个新 token 作为位置 2 喂回模型时：</p>
+<ul>
+<li>4 个 Q 头分别产生自己的 Q，各自只读取所属 KV 组里的位置 0、1、2；</li>
+<li>当前 token 的 K/V 虽然刚算出来，也必须参与本轮计算。普通因果掩码允许看自己，不允许看未来；</li>
+<li>后续位置 3 到来时，两组 KV 各有四条位置记录。不是把旧位置压成一条，也不是把 Q 头变少。</li>
+</ul>
+<p><img alt="Prefill 保存两个位置的两组 K/V；解码位置 2 时新加一行，四个 Q 头仍按两组读取。" decoding="async" loading="lazy" src="../../media/gqa-kv-cache-decode.webp"/></p>
+<p>用 Java 的逻辑结构理解，就是 <code>cache[position][kvHead]</code>。追加一条记录改变的是位置轴；多个查询共享同一个组改变的是头轴。实际张量排列可能不同，不能把这个伪结构当作所有框架的内存布局。</p>
+<h3 id="做一次可复现的对照">做一次可复现的对照</h3>
+<p>下面用四个二维向量模拟连续输入，固定一层、四个 Q 头、两个 KV 头。为了便于手算，RoPE 每个位置增加 0.5 弧度，Q/K/V 投影也由简单函数给定。它不是实际模型的词向量或训练结果。</p>
+<p>把「每次重算整个已知前缀的 K/V」作为参考，与「保留旧 K/V，只计算本轮新 K/V」对照。两条路径使用同一个注意力计算函数，因此检验的是缓存构造是否正确，不是独立验证注意力内核。再故意引入两个错误：遗漏当前行、只将当前 Q 和 K 的 RoPE 位置重置为 0（旧缓存保持原位置）。</p>
+<pre tabindex="0"><code class="language-javascript">// Vanilla JavaScript: one layer, one sequence, four Q heads and two KV heads.
+const X = [[1,0],[0,2],[2,1],[1,-1]];
+const group = [0,0,1,1];
+function rot([a,b],p) {
+  const c=Math.cos(p*.5), s=Math.sin(p*.5);
+  return [a*c-b*s,a*s+b*c];
+}
+function q([a,b],h) { return [[a,b],[b,-a],[a+b,b],[a,a-b]][h]; }
+function kv([a,b],p) {
+  return [[rot([a,b],p),[a+b,b]],[rot([b,a+b],p),[a,a-b]]];
+}
+function out(x,p,rows) {
+  return group.map((g,h)=&gt;{
+    const [a,b]=rot(q(x,h),p);
+    const entries=rows.map(row=&gt;row[g]);
+    const scores=entries.map(([[k0,k1]])=&gt;(a*k0+b*k1)/Math.sqrt(2));
+    const w=scores.map(s=&gt;Math.exp(s-Math.max(...scores)));
+    return [0,1].map(d=&gt;entries.reduce((s,[,v],i)=&gt;s+w[i]*v[d],0)/
+                       w.reduce((s,z)=&gt;s+z,0));
+  });
+}
+const close=(a,b)=&gt;a.flat().every((x,i)=&gt;Math.abs(x-b.flat()[i])&lt;1e-12);
+const check=(ok,msg)=&gt;{if(!ok) throw Error(msg);};
+const cache=X.slice(0,2).map(kv);
+const report=[];
+for(const t of [2,3]) {
+  const current=kv(X[t],t);
+  const baseline=out(X[t],t,X.slice(0,t+1).map(kv));
+  const cached=out(X[t],t,[...cache,current]);
+  const omitted=out(X[t],t,cache);
+  const reset=out(X[t],0,[...cache,kv(X[t],0)]);
+  check(close(cached,baseline),'all four Q heads match');
+  check(!close(cached,omitted),'current position must be visible');
+  check(!close(cached,reset),'global position must not reset');
+  check(!close([cached[0]],[cached[1]]),'shared KV does not imply equal output');
+  cache.push(current);
+  check(cache.length===t+1 &amp;&amp; cache.every(r=&gt;r.length===2),'token vs KV head count');
+  report.push({t,positions:cache.length,kvHeads:2,correct:cached[0].map(x=&gt;+x.toFixed(6)),
+    missingCurrent:omitted[0].map(x=&gt;+x.toFixed(6)),resetPosition:reset[0].map(x=&gt;+x.toFixed(6))});
+}
+const bytes=(L,B,T,H,D,elementBytes)=&gt;2*L*B*T*H*D*elementBytes;
+check(bytes(32,1,4096,32,128,2)===2*1024**3,'MHA dense KV');
+check(bytes(32,1,4096,8,128,2)===512*1024**2,'GQA dense KV');
+check(bytes(32,1,8192,8,128,2)===1024**3,'doubling positions doubles KV');
+check(bytes(32,1,4096,1,128,2)===64*1024**2,'MQA dense KV');
+console.table(report);
+</code></pre>
+<p>复制到 <code>decode.js</code>，运行 <code>node decode.js</code>。每一步断言检查全部四个 Q 头，下面只展示 Q0 的两个输出分量，保留六位小数。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>解码位置</th>
+<th>可见位置 / KV 组数</th>
+<th>正确输出（缓存与重算一致）</th>
+<th>遗漏当前行</th>
+<th>当前位置重置为 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>3 / 2</td>
+<td>[2.677176, 1.250205]</td>
+<td>[1.918939, 1.837878]</td>
+<td>[2.768098, 0.918057]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4 / 2</td>
+<td>[1.596425, 0.316785]</td>
+<td>[2.342451, 0.932132]</td>
+<td>[0.468197, -0.546974]</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：本例是固定 GQA 结构的重算与缓存对照，不是在证明 MHA 和 GQA 的输出相同。真实位置编码可能有偏移，物理缓存槽也不一定等于 position ID。</p>
+<h3 id="缓存占多少内存">缓存占多少内存？</h3>
+<p>沿用前面的公式，假设 32 层、batch=1、头维 128、32 个 Q 头、4096 个位置、BF16 每元素 2 字节。MHA 取 32 个 KV 头时，K/V 张量占 2 GiB；GQA 取 8 个时为 512 MiB；MQA 取 1 个时为 64 MiB。如果 GQA 的位置数增加到 8192，仅 K/V 张量就增至 1 GiB。这里计算的是理想等长稠密张量的有效载荷，不含模型权重、临时空间、内存碎片、填充和其他实现开销，也不据此推断实际延迟。</p>
+<p><strong>练习</strong>：先把上面代码里的 <code>[...cache,current]</code> 改为 <code>cache</code>，运行并观察哪个断言失败；恢复后，再只改当前的位置参数为 0。为什么两个错误都不能通过？为什么即使 Q0 和 Q1 共用 KV，也不一定得到相同输出？</p>
 <h2 id="面试自测">面试自测</h2>
 <ol>
 <li>有 32 个 Q 头、8 个 KV 头，每个 KV 头由几个 Q 头共享？</li>
@@ -86,12 +180,21 @@
 <li>用一句话分别解释 RoPE、KV Cache、GQA 的职责，再说一次为什么同组 Q 仍然能得到不同注意力分数。</li>
 <li>给定 batch、序列长度、层数、KV 头数和头维，估算 BF16 缓存大小。</li>
 </ol>
+<p>参考答案：</p>
+<ol>
+<li>4 个 Q 头共享一个 KV 头。</li>
+<li>仍有 100 个位置；共享的是头，不是 token。</li>
+<li>RoPE 让 Q/K 的点积包含相对位置信息；KV Cache 复用历史 K/V；GQA 让若干 Q 头共享 KV 投影。Q 不同就可能产生不同点积和输出。</li>
+<li>先数 K 与 V 两份，再乘 batch、层、位置、KV 头、头维和每元素字节数。BF16 为 2 字节。位置翻倍时，在上述稠密缓存假设下有效载荷也翻倍。</li>
+</ol>
+<p>追问：如果缓存还没落盘（或还没追加到持久结构），本轮是否可以计算？可以，只要参与注意力的输入包含旧 K/V 和当前 K/V；追加时间不是关键，可见范围才是关键。</p>
 <h3 id="参考">参考</h3>
 <ul>
 <li><a href="https://arxiv.org/abs/2104.09864">RoFormer / RoPE</a></li>
 <li><a href="https://arxiv.org/abs/2305.13245">GQA</a></li>
+<li><a href="https://huggingface.co/docs/transformers/en/cache_explanation">Hugging Face：Cache explanation</a></li>
 </ul>
-</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="transformer.html"><small>上一篇</small>Transformer 从输入到输出</a><a href="happy-llm-chapter-five.html"><small>下一篇</small>Happy-LLM 第五章怎么学</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E7%94%A8%E4%B8%89%E4%B8%AA-token-%E7%9C%8B%E6%B8%85%E5%85%B1%E4%BA%AB">用三个 token 看清共享</a></li><li><a href="#kv-cache-%E9%87%8C%E6%98%AF%E8%B0%81%E7%9A%84">KV Cache 里是谁的</a></li><li><a href="#rope-%E5%9C%A8%E6%97%8B%E8%BD%AC%E4%BB%80%E4%B9%88">RoPE 在旋转什么</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li class=indent><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul></nav></aside></div>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="transformer.html"><small>上一篇</small>Transformer 从输入到输出</a><a href="happy-llm-chapter-five.html"><small>下一篇</small>Happy-LLM 第五章怎么学</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E7%94%A8%E4%B8%89%E4%B8%AA-token-%E7%9C%8B%E6%B8%85%E5%85%B1%E4%BA%AB">用三个 token 看清共享</a></li><li><a href="#kv-cache-%E9%87%8C%E6%98%AF%E8%B0%81%E7%9A%84">KV Cache 里是谁的</a></li><li><a href="#rope-%E5%9C%A8%E6%97%8B%E8%BD%AC%E4%BB%80%E4%B9%88">RoPE 在旋转什么</a></li><li><a href="#%E8%A7%A3%E7%A0%81%E6%97%B6-%E6%96%B0-token-%E4%B9%9F%E8%A6%81%E5%8F%82%E4%B8%8E%E6%9C%AC%E8%BD%AE%E6%B3%A8%E6%84%8F%E5%8A%9B">解码时，新 token 也要参与本轮注意力</a></li><li class=indent><a href="#%E5%81%9A%E4%B8%80%E6%AC%A1%E5%8F%AF%E5%A4%8D%E7%8E%B0%E7%9A%84%E5%AF%B9%E7%85%A7">做一次可复现的对照</a></li><li class=indent><a href="#%E7%BC%93%E5%AD%98%E5%8D%A0%E5%A4%9A%E5%B0%91%E5%86%85%E5%AD%98">缓存占多少内存？</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li class=indent><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul></nav></aside></div>
 <footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
 <dialog id="search-dialog" aria-labelledby="search-title">
 <div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
