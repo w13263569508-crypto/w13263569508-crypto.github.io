@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="区分空闲内存、缓存、锁定内存和交换空间，用两个时间点的计数器验证实际换页活动。">
+<title>模型加载后内存快满了，为什么系统还不一定卡？ · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html" aria-current="page">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html" aria-current="page">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>模型加载后内存快满了，为什么系统还不一定卡？</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-%E5%85%88%E7%9C%8B%E5%86%85%E5%AD%98%E7%9A%84%E7%94%A8%E9%80%94-%E8%80%8C%E4%B8%8D%E6%98%AF%E5%8F%AA%E7%9C%8B%E5%89%A9%E4%BD%99">一、先看内存的用途，而不是只看剩余</a></li><li><a href="#%E4%BA%8C-%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%88%86%E5%88%AB%E7%9C%8B%E7%B3%BB%E7%BB%9F%E5%92%8C%E5%BA%94%E7%94%A8">二、本地模型为什么需要分别看系统和应用？</a></li><li><a href="#%E4%B8%89-%E4%B8%BA%E4%BB%80%E4%B9%88-swap-used-%E5%BE%88%E5%A4%A7-%E4%B9%9F%E4%B8%8D%E4%B8%80%E5%AE%9A%E6%AD%A3%E5%9C%A8%E5%8D%A1">三、为什么 Swap Used 很大，也不一定正在卡？</a></li><li><a href="#%E5%9B%9B-%E5%A6%82%E4%BD%95%E7%BB%99%E4%B8%80%E6%AC%A1%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2%E5%81%9A%E5%86%85%E5%AD%98%E9%AA%8C%E6%94%B6">四、如何给一次模型部署做内存验收</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li></ul></details><article class="prose"><p>部署本地模型时，看到系统内存几乎用完，很容易认为必须增加内存。其实内存状态有两个角度：<strong>现在占了多少空间，和正在发生多少内存调度成本。</strong> 两个角度都需要看，尤其是 CPU、GPU 共享系统内存的机器。</p>
+<h2 id="一-先看内存的用途-而不是只看剩余">一、先看内存的用途，而不是只看剩余</h2>
+<p>以 macOS 活动监视器为例：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>怎么理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空闲内存</td>
+<td>当前没被使用的物理页，只是内存情况的一部分。</td>
+</tr>
+<tr>
+<td>文件缓存</td>
+<td>系统缓存文件来减少重复读取；需要时可让出一部分内存。</td>
+</tr>
+<tr>
+<td>锁定内存（Wired）</td>
+<td>需要留在 RAM 的系统内存，不能把它当成普通闲置缓存。</td>
+</tr>
+<tr>
+<td>压缩内存</td>
+<td>系统压缩部分内存内容以腾出空间，压缩与解压也有成本。</td>
+</tr>
+<tr>
+<td>已用交换空间（Swap Used）</td>
+<td>当前使用了多少磁盘交换空间；不是每秒读写了多少。</td>
+</tr>
+<tr>
+<td>内存压力</td>
+<td>系统根据空闲、换页速率、锁定内存和缓存等因素反映内存服务情况。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac">Apple 的活动监视器说明</a>也将内存压力与单纯占用量分开。如果只有很少空闲页、但有可回收缓存，系统可能仍然有良好的交互体验。反过来，持续大量换页或锁定内存长期占很高比例，才更值得关注。</p>
+<p>这不是说缓存一定都能马上回收，或只要压力图暂时绿就永远没有问题。观察需要覆盖实际工作负载。</p>
+<h2 id="二-本地模型为什么需要分别看系统和应用">二、本地模型为什么需要分别看系统和应用？</h2>
+<p>在 Apple GPU 的统一内存架构中，CPU 和 GPU 使用同一份系统内存池。某些资源可以双端共享访问，某些资源仅由 GPU 使用，<a href="https://developer.apple.com/documentation/metal/choosing-a-resource-storage-mode-for-apple-gpus">Metal 资源存储模式文档</a>解释了这个区别。</p>
+<p>模型权重、KV Cache、计算工作区和应用自身都要占资源。一个进程的 RSS（常驻内存大小）不是 GPU 资源和整机压力的完整清单，不能把某个进程的 RSS 与所有 GPU 内存、系统锁定内存简单相加，也不能把整个系统锁定内存变化全部归因于一个进程。</p>
+<p>Java 开发者可以类比：JVM 的堆大小不是整个 Java 进程或整机的内存大小，堆外缓冲区、线程栈与其他进程也需要空间。读到一个局部指标时，应先确认它的统计口径。</p>
+<h2 id="三-为什么-swap-used-很大-也不一定正在卡">三、为什么 Swap Used 很大，也不一定正在卡？</h2>
+<p>想象两个虚构的十秒测量窗口，开始时都报告 Swap Used 为 4 GiB。</p>
+<ul>
+<li>A：这十秒没有新的换入、换出页；</li>
+<li>B：这十秒换入了 1600 页、换出了 3200 页。</li>
+</ul>
+<p>在示例中每页大小是 16 KiB。B 在窗口内发生了换页活动，而 A 没有。仅看起点时的 Swap Used 无法区分它们；B 结束时的交换空间占用也不必等于起点。</p>
+<p>这里用标准库写一个小型计数器解析实验，模拟 macOS <code>vm_stat</code> 单次输出中涉及的字段。实际采样时页面大小要从输出读取，不要写死；两个快照作差再除以间隔。<strong>这只是按页数折算的流量，不等价于真实磁盘 I/O 字节数或耗时</strong>（压缩等机制会影响实际开销）。</p>
+<pre tabindex="0"><code class="language-python">import re
+
+def parse_vm_stat(text):
+    size = int(re.search(r"page size of (\d+) bytes", text).group(1))
+    def counter(name):
+        return int(re.search(rf"^{name}:\s*(\d+)\.", text, re.M).group(1))
+    return size, counter("Swapins"), counter("Swapouts")
+
+def rates(before, after, seconds):
+    a, si0, so0 = parse_vm_stat(before)
+    b, si1, so1 = parse_vm_stat(after)
+    if a != b or si1 &lt; si0 or so1 &lt; so0 or seconds &lt;= 0:
+        return None  # Counter reset or invalid interval; do not report negative I/O.
+    return tuple(round((n * a) / seconds / 2**20, 3)
+                 for n in (si1-si0, so1-so0))
+
+def snapshot(swapins, swapouts):
+    return (f"Mach Virtual Memory Statistics: (page size of 16384 bytes)\n"
+            f"Swapins: {swapins}.\nSwapouts: {swapouts}.\n")
+
+# Synthetic counters; both test windows are assumed to report Swap Used = 4 GiB.
+start = snapshot(10000, 20000)
+idle = rates(start, snapshot(10000, 20000), 10)
+busy = rates(start, snapshot(11600, 23200), 10)
+assert idle == (0.0, 0.0)
+assert busy == (2.5, 5.0)
+assert rates(start, snapshot(2, 3), 10) is None
+print("idle, swap-in/out MiB/s:", idle)
+print("busy, swap-in/out MiB/s:", busy)
+print("counter reset: discarded")
+</code></pre>
+<p>保存为 <code>swap_rate.py</code> 后运行 <code>python3 swap_rate.py</code>。预期结果：</p>
+<pre tabindex="0"><code class="language-text">idle, swap-in/out MiB/s: (0.0, 0.0)
+busy, swap-in/out MiB/s: (2.5, 5.0)
+counter reset: discarded
+</code></pre>
+<p>如果计数器回退，例如系统重启导致累计值清零，不能直接相减得到负速率，应重新开始一个测量窗口。示例只验证算术和异常处理，不是某台电脑或某个模型的真实性能测试。</p>
+<h2 id="四-如何给一次模型部署做内存验收">四、如何给一次模型部署做内存验收</h2>
+<p>在有权操作的自己的设备上，不需要故意运行到内存耗尽。先做三个可比阶段：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未加载模型</td>
+<td>基线压力、缓存、锁定空间、交换空间和常用应用交互。</td>
+</tr>
+<tr>
+<td>已加载并处理同样请求</td>
+<td>同时看模型运行状态、请求耗时、生成速度、压力变化和换页增量。</td>
+</tr>
+<tr>
+<td>正常结束模型进程</td>
+<td>观察锁定或应用内存是否下降，压力是否恢复；文件缓存不一定立即消失。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 macOS 上，可以直接打开活动监视器的内存标签并只读执行 <code>vm_stat</code>。分别保存两个完整的、无间隔参数的单次快照，用真实经过的秒数计算差值。实际输出项随系统版本而变，缺字段就说明当前脚本不适用，不填假值。如果模型运行时支持自身的内存统计，也应结合其口径和系统统计一起查看。</p>
+<p>控制模型版本、输入长度、并发量和其他应用负载，分开记录冷加载与热推理。还要关注持续响应时间和错误，而非只在空闲时截一张图。观察到压力持续走高、请求相比基线退化，再考虑减少上下文、并发、模型尺寸，或者增加内存。不要通过强制清缓存来制造一张漂亮的空闲内存截图。</p>
+<h2 id="面试自测">面试自测</h2>
+<ol>
+<li><strong>为什么缓存不等于内存泄漏？</strong> 缓存为性能服务，有自己的生命周期和回收机制；是否泄漏要检查有无持续不可回收的增长。</li>
+<li><strong>Swap Used 不变是否证明没有换页？</strong> 不证明。换入、换出可能同时发生，净变化小但活动不少。观察增量计数及实际延迟。</li>
+<li><strong>显卡是统一内存，能把系统内存和 GPU 内存相加作为模型容量吗？</strong> 不可以。它们使用同一系统内存资源；实际可用量还受系统、运行时、模型缓存与其他应用限制。</li>
+</ol>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="remote-inference-service-boundary.html"><small>上一篇</small>把 GPU 做成服务：开发机真的借到了显卡吗？</a><a href="agent-workflow-real-entry-tests.html"><small>下一篇</small>为什么单测全绿，Agent 任务还是跑不通？</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-%E5%85%88%E7%9C%8B%E5%86%85%E5%AD%98%E7%9A%84%E7%94%A8%E9%80%94-%E8%80%8C%E4%B8%8D%E6%98%AF%E5%8F%AA%E7%9C%8B%E5%89%A9%E4%BD%99">一、先看内存的用途，而不是只看剩余</a></li><li><a href="#%E4%BA%8C-%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%88%86%E5%88%AB%E7%9C%8B%E7%B3%BB%E7%BB%9F%E5%92%8C%E5%BA%94%E7%94%A8">二、本地模型为什么需要分别看系统和应用？</a></li><li><a href="#%E4%B8%89-%E4%B8%BA%E4%BB%80%E4%B9%88-swap-used-%E5%BE%88%E5%A4%A7-%E4%B9%9F%E4%B8%8D%E4%B8%80%E5%AE%9A%E6%AD%A3%E5%9C%A8%E5%8D%A1">三、为什么 Swap Used 很大，也不一定正在卡？</a></li><li><a href="#%E5%9B%9B-%E5%A6%82%E4%BD%95%E7%BB%99%E4%B8%80%E6%AC%A1%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2%E5%81%9A%E5%86%85%E5%AD%98%E9%AA%8C%E6%94%B6">四、如何给一次模型部署做内存验收</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
