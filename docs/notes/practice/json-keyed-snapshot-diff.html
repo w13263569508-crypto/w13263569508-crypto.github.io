@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="以虚构通知配置为例，使用稳定字段键进行结构化比对，将缺失、精确相等、候选别名与值变化分开，再交给 AI 复核。">
+<title>两份 JSON 不一样，先区分缺失、别名和真正的值变化 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html" aria-current="page">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html" aria-current="page">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>两份 JSON 不一样，先区分缺失、别名和真正的值变化</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E6%8A%8A%E4%B8%A4%E6%AE%B5-json-%E5%8F%91%E7%BB%99%E6%A8%A1%E5%9E%8B">一、为什么不能直接把两段 JSON 发给模型？</a></li><li><a href="#%E4%BA%8C-%E5%85%88%E6%98%8E%E7%A1%AE%E6%AF%94%E8%BE%83%E7%9A%84%E5%AF%B9%E8%B1%A1%E5%92%8C%E7%BA%A6%E5%AE%9A">二、先明确比较的对象和约定</a></li><li><a href="#%E4%B8%89-%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E6%9C%80%E5%B0%8F%E6%AF%94%E5%AF%B9%E7%A8%8B%E5%BA%8F">三、可运行的最小比对程序</a></li><li><a href="#%E5%9B%9B-%E4%B8%8D%E8%A6%81%E7%94%A8%E4%B8%80%E4%B8%AA-%E7%9B%B8%E4%BC%BC%E5%BA%A6-%E5%90%9E%E6%8E%89%E4%B8%8D%E5%90%8C%E7%9A%84%E5%88%86%E6%AF%8D">四、不要用一个“相似度”吞掉不同的分母</a></li><li><a href="#%E4%BA%94-%E6%8E%A5%E5%85%A5-agent-%E6%97%B6-%E6%A8%A1%E5%9E%8B%E5%BA%94%E8%AF%A5%E6%94%BE%E5%9C%A8%E5%93%AA%E9%87%8C">五、接入 Agent 时，模型应该放在哪里？</a></li><li><a href="#%E5%85%AD-%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">六、面试追问</a></li></ul></details><article class="prose"><h2 id="一-为什么不能直接把两段-json-发给模型">一、为什么不能直接把两段 JSON 发给模型？</h2>
+<p>做配置同步、数据迁移、接口校验时，常常需要比较两份对象数组。直接按数组下标比较，会把顺序改变误判为内容改变；直接按展示名称匹配，又可能把不同的标准值当成同一个。</p>
+<p>如果在 Agent 中把整个 JSON 交给 LLM，让模型说“有没有差异”，还会遇到一个问题：模型的文字总结很容易漏掉行，甚至把缺失解释为实际冲突。更稳妥的方式是先用代码算出结构差异，再让模型处理需要语义判断的小部分。</p>
+<p>这里使用一个<strong>完全虚构的通知偏好快照</strong>。它不是任何线上数据或真实接口。</p>
+<h2 id="二-先明确比较的对象和约定">二、先明确比较的对象和约定</h2>
+<p>假设两份完整快照来自同一个配置模式，字段键 <code>key</code> 在这个模式中稳定且唯一，枚举值由 <code>code</code> 表示，<code>label</code> 是展示文字。各值允许字符串或者 null。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段键</th>
+<th>左侧（code / label）</th>
+<th>右侧（code / label）</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>digest</td>
+<td>D1 / daily</td>
+<td>D1 / daily</td>
+<td>精确相等</td>
+</tr>
+<tr>
+<td>channel</td>
+<td>C1 / EMAIL</td>
+<td>C2 / email</td>
+<td>候选别名，待复核</td>
+</tr>
+<tr>
+<td>quiet_hours</td>
+<td>null / null</td>
+<td>未出现</td>
+<td>仅左侧存在</td>
+</tr>
+<tr>
+<td>priority</td>
+<td>P1 / normal</td>
+<td>P2 / urgent</td>
+<td>值变化</td>
+</tr>
+<tr>
+<td>legacy</td>
+<td>L1 / on</td>
+<td>未出现</td>
+<td>仅左侧存在</td>
+</tr>
+<tr>
+<td>timezone</td>
+<td>未出现</td>
+<td>T1 / UTC</td>
+<td>仅右侧存在</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里最值得注意的是三个边界：</p>
+<ul>
+<li><strong>没有字段</strong>与<strong>字段存在但值为 null</strong>不是同一回事。前者是集合差异，后者可能表示显式清空或未设置，具体由接口约定决定。快照不完整时，甚至不能把仅左侧存在直接解释为删除。</li>
+<li><code>C1 / EMAIL</code> 与 <code>C2 / email</code> 只说明文本忽略大小写后相同；不能据此确认两个枚举 ID 等价。应查询权威字典及适用版本。大小写在某些系统中本身也有语义。</li>
+<li>只比较同一命名空间内的稳定键。跨系统或跨模式版本时，要先解决字段映射，不能假设相同 ID 就是同一概念。</li>
+</ul>
+<p>在 Java 里可以理解为先建立两个 <code>Map&lt;String, Setting&gt;</code>，再对 key 的并集逐一判断。构建 Map 时遇到重复键，应该拒绝或按已定义的多值规则处理，不要让后来的值悄悄覆盖前面的值。</p>
+<h2 id="三-可运行的最小比对程序">三、可运行的最小比对程序</h2>
+<p>以下示例用 Python 标准库演示算法，Java 用 Map、Set 和枚举也能实现相同的分层。这里选择将文本相似的非精确匹配标为 review_alias，而不是自动归一化。</p>
+<pre tabindex="0"><code class="language-python">import json
+from collections import Counter
+
+# Fictional notification settings; all keys belong to one schema.
+left = [
+    {"key": "digest", "code": "D1", "label": "daily"},
+    {"key": "channel", "code": "C1", "label": "EMAIL"},
+    {"key": "quiet_hours", "code": None, "label": None},
+    {"key": "priority", "code": "P1", "label": "normal"},
+    {"key": "legacy", "code": "L1", "label": "on"},
+]
+right = [
+    {"key": "priority", "code": "P2", "label": "urgent"},
+    {"key": "channel", "code": "C2", "label": "email"},
+    {"key": "digest", "code": "D1", "label": "daily"},
+    {"key": "timezone", "code": "T1", "label": "UTC"},
+]
+def index(rows):
+    result = {}
+    for row in rows:
+        k = row["key"]
+        if k in result:
+            raise ValueError("duplicate key: " + k)
+        if "code" not in row or "label" not in row:
+            raise ValueError("incomplete row: " + k)
+        if not isinstance(k, str) or any(
+            v is not None and not isinstance(v, str)
+            for v in (row["code"], row["label"])
+        ):
+            raise ValueError("unexpected field type")
+        result[k] = (row["code"], row["label"])
+    return result
+
+def compare(left, right):
+    a, b = index(left), index(right)
+    out = {}
+    for k in sorted(a.keys() | b.keys()):
+        if k not in a:
+            out[k] = "right_only"
+        elif k not in b:
+            out[k] = "left_only"
+        elif a[k] == b[k]:
+            out[k] = "exact"
+        elif (isinstance(a[k][1], str)
+              and isinstance(b[k][1], str)
+              and a[k][1].casefold() == b[k][1].casefold()):
+            out[k] = "review_alias"
+        else:
+            out[k] = "changed"
+    return out
+
+result = compare(left, right)
+assert result == compare(left, list(reversed(right)))
+assert result == {
+    "channel": "review_alias", "digest": "exact",
+    "legacy": "left_only", "priority": "changed",
+    "quiet_hours": "left_only", "timezone": "right_only",
+}
+assert compare([{"key": "q", "code": None, "label": None}],
+               [{"key": "q", "code": None, "label": None}]) == {"q": "exact"}
+assert compare([{"key": "q", "code": None, "label": None}],
+               []) == {"q": "left_only"}
+try:
+    compare(left + [left[0]], right)
+except ValueError:
+    pass
+else:
+    raise AssertionError("duplicate identity accepted")
+print(json.dumps(result, indent=2))
+print(dict(Counter(result.values())))
+</code></pre>
+<p>复跑得到以下分组：</p>
+<pre tabindex="0"><code class="language-text">review_alias: 1
+exact:        1
+left_only:    2
+changed:      1
+right_only:   1
+</code></pre>
+<p>代码还验证了数组逆序不会改变输出、显式空值与缺失可区分、重复字段键会拒绝。在例子规定的字符串/null 模式内，Map 建立后查找每个键平均为常数时间，遍历并集本身平均需要 O(n+m)；为了稳定输出，这里还排序了键，额外 O(k log k)，k 为并集键数。它不是完整的通用 JSON diff，不处理任意嵌套结构、数组多值语义或跨版本字典。</p>
+<h2 id="四-不要用一个-相似度-吞掉不同的分母">四、不要用一个“相似度”吞掉不同的分母</h2>
+<p>两个快照的字段交集是 3 个，左侧有 5 个，右侧有 4 个，并集有 6 个。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察项</th>
+<th>本例结果</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左侧字段在右侧的覆盖</td>
+<td>3/5</td>
+<td>从左侧看漏了什么</td>
+</tr>
+<tr>
+<td>右侧字段在左侧的覆盖</td>
+<td>3/4</td>
+<td>从右侧看新增了什么</td>
+</tr>
+<tr>
+<td>字段集合 Jaccard</td>
+<td>3/6</td>
+<td>对称看字段重叠程度</td>
+</tr>
+<tr>
+<td>公共字段的精确一致率</td>
+<td>1/3</td>
+<td>只比较双方都存在的字段</td>
+</tr>
+<tr>
+<td>公共字段的候选别名 / 值变化</td>
+<td>1 / 1 条</td>
+<td>定位复核和实际变化</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果只看共同字段，可能忽略缺失字段；如果拿共同字段中的相同值除以所有字段，又会把覆盖问题和取值问题混在一起。公共字段为空时，应返回“无共同字段，无法计算一致率”，而不是随便给 0 或 100%。</p>
+<p>这些数字是合成算例的结果，不能当成模型准确率。仅左侧或仅右侧存在也不直接代表业务错误；需要区分全量快照、部分响应和 PATCH。</p>
+<h2 id="五-接入-agent-时-模型应该放在哪里">五、接入 Agent 时，模型应该放在哪里？</h2>
+<p>我会把流程拆成三个职责：</p>
+<ol>
+<li><strong>确定性解析与比较</strong>：校验结构、数据类型及键唯一性，输出每条差异及左右值。</li>
+<li><strong>语义复核</strong>：对候选别名检索标准字典；如果需要 LLM 辅助，它只能提供候选关系和依据，遇到未知或冲突则保留待确认状态。代码或规则对最终枚举 ID 做校验。</li>
+<li><strong>汇总与验收</strong>：由程序统计每种状态，模型基于已统计的结构化结果解释；结果集合必须覆盖全部并集键，且每个键只出现一次。若需同步写入，另行确定哪些变化允许应用，并使用目标版本检查，避免把比较期间的其他更新覆盖掉。</li>
+</ol>
+<p>这样不仅减少模型输入，还能独立测试两类问题：比较程序有没有漏项，语义判断有没有误合并。不能因为文本相似，就省略标准值校验。</p>
+<h2 id="六-面试追问">六、面试追问</h2>
+<p><strong>为什么不能只用 JSON 字符串相等？</strong> 对象字段书写顺序、格式空白、数组顺序的含义都需要区分。对于本例按稳定键定义的集合，数组位置不是身份；但对有顺序含义的数组，排序反而可能丢失真实变化。</p>
+<p><strong>一个 ID 不同但展示名称相同的值，能直接合并吗？</strong> 不能。先查明确的字典和版本约定；相同或相似的文本最多是一条候选证据。无证据时保留冲突或未知。</p>
+<p><strong>如何验证 AI 给出的差异总结？</strong> 将程序产出的差异列表作为事实源，检查总结中每个键是否存在、状态是否一致、是否遗漏重要类别。切勿用模型描述替代确定性的集合统计。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="classifier-candidate-coverage.html"><small>上一篇</small>分类准确率卡住了，先查正确答案有没有进候选</a><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html"><small>下一篇</small>SDD 规范驱动开发：从入门到工程化实践</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E6%8A%8A%E4%B8%A4%E6%AE%B5-json-%E5%8F%91%E7%BB%99%E6%A8%A1%E5%9E%8B">一、为什么不能直接把两段 JSON 发给模型？</a></li><li><a href="#%E4%BA%8C-%E5%85%88%E6%98%8E%E7%A1%AE%E6%AF%94%E8%BE%83%E7%9A%84%E5%AF%B9%E8%B1%A1%E5%92%8C%E7%BA%A6%E5%AE%9A">二、先明确比较的对象和约定</a></li><li><a href="#%E4%B8%89-%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E6%9C%80%E5%B0%8F%E6%AF%94%E5%AF%B9%E7%A8%8B%E5%BA%8F">三、可运行的最小比对程序</a></li><li><a href="#%E5%9B%9B-%E4%B8%8D%E8%A6%81%E7%94%A8%E4%B8%80%E4%B8%AA-%E7%9B%B8%E4%BC%BC%E5%BA%A6-%E5%90%9E%E6%8E%89%E4%B8%8D%E5%90%8C%E7%9A%84%E5%88%86%E6%AF%8D">四、不要用一个“相似度”吞掉不同的分母</a></li><li><a href="#%E4%BA%94-%E6%8E%A5%E5%85%A5-agent-%E6%97%B6-%E6%A8%A1%E5%9E%8B%E5%BA%94%E8%AF%A5%E6%94%BE%E5%9C%A8%E5%93%AA%E9%87%8C">五、接入 Agent 时，模型应该放在哪里？</a></li><li><a href="#%E5%85%AD-%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">六、面试追问</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
