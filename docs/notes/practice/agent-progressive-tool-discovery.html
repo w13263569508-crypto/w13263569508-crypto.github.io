@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="将工具注册、发现、加载与执行权限分开，用 Java 小实验验证未加载调用和撤权后的调用都被拒绝。">
+<title>Agent 工具越多越难选？试试按需加载，但不要把它当权限控制 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="agent-progressive-tool-discovery.html" aria-current="page">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="agent-progressive-tool-discovery.html" aria-current="page">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD%E6%98%AF%E4%BB%80%E4%B9%88">一、按需加载是什么？</a></li><li><a href="#%E4%BA%8C-%E6%8A%8A%E8%81%8C%E8%B4%A3%E6%8B%86%E6%88%90%E5%9B%9B%E5%B1%82">二、把职责拆成四层</a></li><li class=indent><a href="#%E5%8F%91%E7%8E%B0%E4%B8%8D%E6%98%AF%E6%8E%88%E6%9D%83">发现不是授权</a></li><li><a href="#%E4%B8%89-java-%E5%8F%AF%E8%BF%90%E8%A1%8C%E5%B0%8F%E5%AE%9E%E9%AA%8C">三、Java 可运行小实验</a></li><li><a href="#%E5%9B%9B-%E6%80%8E%E4%B9%88%E8%AF%81%E6%98%8E%E8%BF%99%E5%A5%97%E6%96%B9%E6%A1%88%E5%80%BC%E5%BE%97%E5%81%9A">四、怎么证明这套方案值得做？</a></li><li><a href="#%E4%BA%94-%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">五、面试追问</a></li></ul></details><article class="prose"><p>一个 Agent 接入多种工具之后，常见的做法是把所有工具的名称、描述、参数和示例都交给模型。这样实现简单，但工具继续增加时，模型每次决策都可能要面对大量与当前任务无关的选项。</p>
+<p>能否让工具注册表保留全部能力，模型只看到它当前需要的一小部分？可以。但这里有两件事必须分别解决：<strong>怎样找到合适的工具，怎样保证工具调用本身是被授权的。</strong></p>
+<h2 id="一-按需加载是什么">一、按需加载是什么？</h2>
+<p>用一个虚构的图书馆助手为例，工具目录里有四种能力：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>findBook</td>
+<td>搜索图书</td>
+</tr>
+<tr>
+<td>readBook</td>
+<td>查看图书资料</td>
+</tr>
+<tr>
+<td>checkoutBook</td>
+<td>借出图书</td>
+</tr>
+<tr>
+<td>findRoom</td>
+<td>查询阅览室</td>
+</tr>
+</tbody>
+</table></div>
+<p>假设当前会话只获得三种能力的权限：findBook、readBook、findRoom，没有借书权限。用户问书的介绍时，模型真正需要的可能只有 readBook。</p>
+<p>比较两种接入方式：</p>
+<ul>
+<li><strong>一次性加载</strong>：把当前已授权的三个具体工具定义都交给模型。</li>
+<li><strong>渐进式发现</strong>：先提供从工具目录搜索、加载定义的入口，按主题查到 findBook 和 readBook，再按需加载 readBook 的完整定义。</li>
+</ul>
+<p>第二种并不自动更快，因为发现和加载也可能增加模型轮次。对任务明确、能力集合很小的场景，可以直接预加载常用且获授权的工具；对能力很多、任务范围变化大的场景，按需加载值得作为一种可测的候选。</p>
+<p>在 Java 里，可以把工具目录看作注册了一组实现类的 Map，发现是索引查询，加载是把接口契约交给调用方。执行阶段仍要像普通后端 API 一样检查调用者能否操作目标资源，不能由模型决定自己的权限。</p>
+<h2 id="二-把职责拆成四层">二、把职责拆成四层</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注册表 Catalog</td>
+<td>管理工具 ID、版本、描述、参数模式和实现绑定</td>
+</tr>
+<tr>
+<td>发现 Discovery</td>
+<td>在当前请求的许可范围内查找候选，返回简短描述</td>
+</tr>
+<tr>
+<td>加载 Load</td>
+<td>按 ID 和版本加载必要的参数定义，绑定当前会话和任务</td>
+</tr>
+<tr>
+<td>执行 Dispatch</td>
+<td>检查实际请求、当前权限、参数及副作用约束，执行并记录结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果使用成熟的 Agent 框架，先确认它已经提供哪些注册和调用能力；缺少的发现策略用扩展或薄适配层补上。不要因为需要工具搜索，就再实现一套完整模型循环和会话系统。具体集成方式以框架版本实际支持能力为准。</p>
+<h3 id="发现不是授权">发现不是授权</h3>
+<p>这里有个容易被忽略的边界：工具名可以出现在模型的历史消息中，模型也可能自己猜出一个工具名。即使图书借出工具没有加载过、或者上轮曾经加载但本轮已经撤权，都不能仅靠“这次没有把它传给模型”保证安全。</p>
+<p>所以权限判断应该在服务端做。发现阶段过滤目录是为了减少无关或不应暴露的能力；实际执行还要重新检查权限和对象范围。涉及真实状态修改的操作，按产品规约额外校验操作确认和请求版本。</p>
+<h2 id="三-java-可运行小实验">三、Java 可运行小实验</h2>
+<p>下面用一张完全虚构的目录、一份可变权限集合和一组会话内已加载的工具模拟这四层。保存为 ToolDemo.java，使用 JDK 17 或更高版本执行 <code>java ToolDemo.java</code>（Java 单文件源码运行模式）。</p>
+<pre tabindex="0"><code class="language-java">import java.util.*;
+
+public class ToolDemo {
+    static final Map&lt;String, String&gt; CATALOG = Map.of(
+        "findBook", "book",
+        "readBook", "book",
+        "checkoutBook", "book",
+        "findRoom", "room"
+    );
+    // One simulated session; policy can change during this session.
+    final Set&lt;String&gt; allowed = new HashSet&lt;&gt;(
+        List.of("findBook", "readBook", "findRoom"));
+    final Set&lt;String&gt; discovered = new HashSet&lt;&gt;();
+    final Set&lt;String&gt; loaded = new HashSet&lt;&gt;();
+    int executions = 0;
+
+    List&lt;String&gt; search(String topic) {
+        var hits = CATALOG.entrySet().stream()
+            .filter(e -&gt; e.getValue().equals(topic))
+            .map(Map.Entry::getKey)
+            .filter(allowed::contains)
+            .sorted().toList();
+        discovered.addAll(hits);
+        return hits;
+    }
+
+    boolean load(String id) {
+        if (!discovered.contains(id) || !allowed.contains(id))
+            return false;
+        loaded.add(id);
+        return true;
+    }
+
+    String call(String id) {
+        // Dispatch guard, not just what the model happens to see.
+        if (!loaded.contains(id) || !allowed.contains(id))
+            return "DENIED";
+        executions++;
+        return "OK"; // Simulated executor, no external write.
+    }
+
+    static void check(boolean ok) {
+        if (!ok) throw new AssertionError("unexpected behavior");
+    }
+
+    public static void main(String[] args) {
+        var demo = new ToolDemo();
+        var hits = demo.search("book");
+        check(hits.equals(List.of("findBook", "readBook")));
+        check(!demo.load("checkoutBook"));
+        check(demo.call("findRoom").equals("DENIED"));
+        check(demo.load("readBook"));
+        check(demo.call("readBook").equals("OK"));
+
+        // Policy revoked after the model already knows the tool.
+        demo.allowed.remove("readBook");
+        check(demo.call("readBook").equals("DENIED"));
+        check(demo.search("book").equals(List.of("findBook")));
+        check(demo.executions == 1);
+
+        System.out.println("initial search = " + hits);
+        System.out.println("loaded = " + demo.loaded);
+        System.out.println("executions = " + demo.executions);
+    }
+}
+</code></pre>
+<p>运行结果如下：</p>
+<pre tabindex="0"><code class="language-text">initial search = [findBook, readBook]
+loaded = [readBook]
+executions = 1
+</code></pre>
+<p>程序中验证了这些情况：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>搜索 book</td>
+<td>仅返回获授权的 findBook、readBook</td>
+</tr>
+<tr>
+<td>试图加载 checkoutBook</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>直接调用获授权、但未加载的 findRoom</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>加载 readBook 并调用</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>readBook 撤权后，使用旧定义再次调用</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>重新搜索 book</td>
+<td>只剩 findBook</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际模拟执行次数为 1。最后一条很关键：即使旧定义仍在 loaded 集合中，调用也必须拒绝，因为 allowed 已经改变。清理模型上下文中的旧工具定义可以改善体验，却不能替代调用时的授权检查。</p>
+<p>这只是单进程、单会话、串行的教学状态模型，没有真实工具、模型、网络或副作用，也没有验证并发撤权的原子性。实际的执行入口需要绑定可信用户身份、任务、资源和权限版本，考虑权限检查与外部操作之间的时间差，并在真正产生副作用的服务侧执行授权及必要的幂等控制。</p>
+<h2 id="四-怎么证明这套方案值得做">四、怎么证明这套方案值得做？</h2>
+<p>先保留同一套工具调用入口和权限约束，仅将工具暴露策略作为变量，比较以下三组：</p>
+<ol>
+<li>Eager：每轮直接提供全部当前获授权的工具定义。</li>
+<li>Lazy：先查目录，再加载必要定义；限制搜索轮次及每轮返回数量。</li>
+<li>Hybrid：明确任务直接加载常用能力，其余任务按需发现。</li>
+</ol>
+<p>固定一批模拟任务和可用工具版本，至少要记录：</p>
+<ul>
+<li>工具候选覆盖率：需要的工具是否出现在发现结果中。</li>
+<li>正确工具调用率、任务完成率：查到了是否真的用对、任务是否最终完成。</li>
+<li>完整请求输入量：不仅统计具体工具定义，还记上目录搜索、加载结果和多轮上下文；同一模型同一计量口径比较。</li>
+<li>端到端延迟和模型调用轮次：按需加载额外的步骤可能抵消上下文节省。</li>
+<li>权限回归：未授权、未加载、撤权之后、跨会话访问等测试是否被正确拒绝；正常授权调用也必须能跑通。</li>
+</ul>
+<p>如果搜索只返回很少的工具，却频繁漏掉正确能力，就要调整发现策略，必要时给出受控的补充查询，不是要求模型凭空猜工具。如果某类任务具有稳定、明确的工具集，直接加载往往更简单。</p>
+<h2 id="五-面试追问">五、面试追问</h2>
+<p><strong>按需加载是否一定能降低成本？</strong> 不一定。它能减少一开始提供的工具定义范围，却增加搜索与加载步骤；需要以完整任务的输入量、调用轮次、质量和延迟判断。</p>
+<p><strong>为什么不让模型自己判断哪些工具有权限？</strong> 模型输出是请求，不是授权依据。权限需要由可信服务端根据实际调用者及资源校验，不能只信任提示词、工具列表或历史消息。</p>
+<p><strong>为什么不直接重写 Agent 运行时？</strong> 先以最薄的扩展验证发现策略和调用边界，保持已有执行入口不变，再根据实际框架能力决定是否需要重构。少写一套重复运行时不代表删除必要的权限校验、版本控制和审计机制。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html"><small>上一篇</small>SDD 规范驱动开发：从入门到工程化实践</a><span></span></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD%E6%98%AF%E4%BB%80%E4%B9%88">一、按需加载是什么？</a></li><li><a href="#%E4%BA%8C-%E6%8A%8A%E8%81%8C%E8%B4%A3%E6%8B%86%E6%88%90%E5%9B%9B%E5%B1%82">二、把职责拆成四层</a></li><li class=indent><a href="#%E5%8F%91%E7%8E%B0%E4%B8%8D%E6%98%AF%E6%8E%88%E6%9D%83">发现不是授权</a></li><li><a href="#%E4%B8%89-java-%E5%8F%AF%E8%BF%90%E8%A1%8C%E5%B0%8F%E5%AE%9E%E9%AA%8C">三、Java 可运行小实验</a></li><li><a href="#%E5%9B%9B-%E6%80%8E%E4%B9%88%E8%AF%81%E6%98%8E%E8%BF%99%E5%A5%97%E6%96%B9%E6%A1%88%E5%80%BC%E5%BE%97%E5%81%9A">四、怎么证明这套方案值得做？</a></li><li><a href="#%E4%BA%94-%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">五、面试追问</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
