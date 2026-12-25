@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="从工具调用到可验收任务，整理工作流、上下文、超时和回归评估。">
-<title>用 Java 做 Agent 的实践提纲 · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<title>用 Java 做 Agent 的实践提纲 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
 <script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
 </head>
 <body><a class="skip" href="#main">跳到正文</a>
@@ -10,7 +13,7 @@
 <nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
 <a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
 <button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
-<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details open><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="java-agent.html" aria-current="page">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details open><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="java-agent.html" aria-current="page">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../agent.html">Agent 与工程化</a></div><h1>用 Java 做 Agent 的实践提纲</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%BB%8E%E4%B8%80%E4%B8%AA%E4%BB%BB%E5%8A%A1%E5%BC%80%E5%A7%8B">从一个任务开始</a></li><li><a href="#%E6%8A%8A%E8%BF%90%E8%A1%8C%E6%8B%86%E5%BC%80%E7%9C%8B">把运行拆开看</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li></ul></details><article class="prose"><h2 id="从一个任务开始">从一个任务开始</h2>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details open><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="java-agent.html" aria-current="page">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="../practice/agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="../practice/python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="../practice/remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="../practice/model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="../practice/agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="../practice/classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="../practice/json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="../practice/agent-progressive-tool-discovery.html">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details open><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="java-agent.html" aria-current="page">用 Java 做 Agent 的实践提纲</a></li></ul></details><details><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="../practice/agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="../practice/agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="../practice/python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="../practice/remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="../practice/model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="../practice/agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="../practice/classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="../practice/json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="../practice/agent-progressive-tool-discovery.html">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../agent.html">Agent 与工程化</a></div><h1>用 Java 做 Agent 的实践提纲</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%BB%8E%E4%B8%80%E4%B8%AA%E4%BB%BB%E5%8A%A1%E5%BC%80%E5%A7%8B">从一个任务开始</a></li><li><a href="#%E6%8A%8A%E8%BF%90%E8%A1%8C%E6%8B%86%E5%BC%80%E7%9C%8B">把运行拆开看</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li><a href="#%E5%85%88%E6%8A%8A-agent-loop-%E6%8B%86%E6%88%90%E8%83%BD%E6%A3%80%E6%9F%A5%E7%9A%84%E7%8A%B6%E6%80%81">先把 Agent Loop 拆成能检查的状态</a></li><li><a href="#10-%E5%88%86%E9%92%9F%E7%BB%83%E4%B9%A0-%E6%8A%8A%E4%B8%A4%E4%B8%AA%E7%89%88%E6%9C%AC%E6%A3%80%E6%9F%A5%E5%86%99%E6%88%90%E7%BA%AF-java">10 分钟练习：把两个版本检查写成纯 Java</a></li><li class=indent><a href="#%E4%BB%8E%E5%8D%95%E7%BA%BF%E7%A8%8B%E7%BB%83%E4%B9%A0%E5%88%B0%E7%94%9F%E4%BA%A7%E7%B3%BB%E7%BB%9F-%E8%BF%98%E5%B7%AE%E4%BB%80%E4%B9%88">从单线程练习到生产系统，还差什么？</a></li><li><a href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8D%E6%98%AF%E5%94%AF%E4%B8%80%E7%9A%84%E7%8A%B6%E6%80%81%E5%AD%98%E5%82%A8">上下文不是唯一的状态存储</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B-%E5%9B%9B%E4%B8%AA%E5%9B%9E%E7%AD%94">面试自测：四个回答</a></li></ul></details><article class="prose"><h2 id="从一个任务开始">从一个任务开始</h2>
 <p>以公开模拟的商品属性审核为例。工具读取属性和候选值，工作流安排读取、判断、预览三个阶段，涉及正式提交时设置明确的人为确认。每一步保存输入、输出、耗时和错误类型，后续能看到失败发生在哪一环。</p>
 <h2 id="把运行拆开看">把运行拆开看</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -56,8 +59,136 @@
 <li>慢来自模型首 token、工具调度还是第二轮推理？怎样用事件时间戳判断？</li>
 <li>工作流固定路径和 Agent 动态决策，可以怎样用在同一个任务里？</li>
 </ul>
-<p>后续公开 Demo 将用模拟数据实现待确认、失败重试和只读回归用例，附一套可复现验证流程。</p>
-</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../rag/retrieval-notes.html"><small>上一篇</small>Elasticsearch 向量检索与 RAG 复盘</a><a href="../practice/SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html"><small>下一篇</small>SDD 规范驱动开发：从入门到工程化实践</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%BB%8E%E4%B8%80%E4%B8%AA%E4%BB%BB%E5%8A%A1%E5%BC%80%E5%A7%8B">从一个任务开始</a></li><li><a href="#%E6%8A%8A%E8%BF%90%E8%A1%8C%E6%8B%86%E5%BC%80%E7%9C%8B">把运行拆开看</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li></ul></nav></aside></div>
+<p>下面用一个纯 Java 的小练习把这些问题拆开，先看运行时最容易忽略的两条状态约束。</p>
+<h2 id="先把-agent-loop-拆成能检查的状态">先把 Agent Loop 拆成能检查的状态</h2>
+<p>假设做一个虚构的图书推荐公告助手。用户要求整理若干书目、生成公告预览，确认后才能发布；其中查询目录是只读工具。模型负责理解需求和生成文本，但预览是否获批、查询结果是否属于当前执行尝试，应由 Java 代码判定。</p>
+<p>有两个经常被混淆的编号：</p>
+<ul>
+<li><strong>预览版本（revision）</strong>：用户看的是某一份具体内容。修改公告后，旧版确认不能授权新版。确认记录应绑定任务、版本、内容摘要和有权确认的人，而不是只存一个 approved 布尔值。</li>
+<li><strong>执行尝试（attempt）</strong>：只读查询超时后允许重新执行。旧请求的回调可能随后才到，它不能把新任务提前标记为完成。对同一个业务提交的重试，幂等键却仍应保持不变；尝试编号不等于业务幂等键。</li>
+</ul>
+<p><img alt="上方：新预览使旧批准失效；下方：超时后旧尝试的返回不能推进新尝试" decoding="async" loading="lazy" src="../../media/agent-version-guards.webp"/></p>
+<p>这两条约束很像后端的乐观锁：状态变更必须符合当前版本，而不是收到一个事件就更新。不要让模型根据自然语言自行推断旧确认是否还有效。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>当前上下文</th>
+<th>预期状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修改预览至 V2</td>
+<td>V1 等待确认</td>
+<td>V2 等待确认</td>
+</tr>
+<tr>
+<td>对 V1 的确认晚到</td>
+<td>V2 等待确认</td>
+<td>拒绝，仍待确认</td>
+</tr>
+<tr>
+<td>确认 V2</td>
+<td>V2 等待确认</td>
+<td>V2 已确认</td>
+</tr>
+<tr>
+<td>第 1 次只读查询超时</td>
+<td>第 1 次运行中</td>
+<td>允许启动第 2 次</td>
+</tr>
+<tr>
+<td>第 1 次查询成功回调晚到</td>
+<td>第 2 次运行中</td>
+<td>忽略旧回调，仍运行中</td>
+</tr>
+<tr>
+<td>第 2 次成功回调</td>
+<td>第 2 次运行中</td>
+<td>完成</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-分钟练习-把两个版本检查写成纯-java">10 分钟练习：把两个版本检查写成纯 Java</h2>
+<p>保存为 <code>AgentStateLab.java</code>，使用 JDK 21（本次验证环境）运行 <code>java AgentStateLab.java</code>。这里仅模拟一个任务，两条独立的小状态机；没有模型、数据库、真实工具或发布操作，不依赖第三方框架。</p>
+<pre tabindex="0"><code class="language-java">class AgentStateLab {
+    enum PreviewStatus { PENDING, APPROVED }
+    enum RunStatus { RUNNING, TIMED_OUT, DONE }
+
+    record Preview(int revision, PreviewStatus status) {
+        Preview revise() {
+            return new Preview(revision + 1, PreviewStatus.PENDING);
+        }
+        Preview approve(int seenRevision) {
+            if (seenRevision != revision || status != PreviewStatus.PENDING)
+                return this;
+            return new Preview(revision, PreviewStatus.APPROVED);
+        }
+    }
+
+    record Run(int attempt, RunStatus status) {
+        Run timeout(int eventAttempt) {
+            if (eventAttempt != attempt || status != RunStatus.RUNNING)
+                return this;
+            return new Run(attempt, RunStatus.TIMED_OUT);
+        }
+        Run retry() {
+            if (status != RunStatus.TIMED_OUT) return this;
+            return new Run(attempt + 1, RunStatus.RUNNING);
+        }
+        Run complete(int eventAttempt) {
+            if (eventAttempt != attempt || status != RunStatus.RUNNING)
+                return this;
+            return new Run(attempt, RunStatus.DONE);
+        }
+    }
+
+    static void check(boolean ok) {
+        if (!ok) throw new AssertionError();
+    }
+
+    public static void main(String[] args) {
+        var p1 = new Preview(1, PreviewStatus.PENDING);
+        var p2 = p1.revise();
+        check(p2.approve(1) == p2);
+        var approved = p2.approve(2);
+        check(approved.status() == PreviewStatus.APPROVED);
+        check(approved.approve(2) == approved);
+        check(approved.revise().status() == PreviewStatus.PENDING);
+
+        var r1 = new Run(1, RunStatus.RUNNING);
+        var expired = r1.timeout(1);
+        check(expired.complete(1) == expired);
+        var r2 = expired.retry();
+        check(r2.complete(1) == r2);
+        check(r2.timeout(1) == r2);
+        var done = r2.complete(2);
+        check(done.status() == RunStatus.DONE);
+        check(done.complete(2) == done);
+        check(done.retry() == done);
+        System.out.println("stale approval rejected; late result ignored; current result accepted");
+    }
+}
+</code></pre>
+<p>预期输出：<code>stale approval rejected; late result ignored; current result accepted</code>。代码中的 check 即使没开启 JVM 的 <code>-ea</code> 也会执行。</p>
+<p>试着去掉 <code>eventAttempt != attempt</code>，再运行：旧回调的断言就会失败。去掉预览的版本判断，旧确认同样会提前改变新版本的状态。测试故意在新尝试仍为 RUNNING 时注入旧回调，而不是只测成功路径。</p>
+<h3 id="从单线程练习到生产系统-还差什么">从单线程练习到生产系统，还差什么？</h3>
+<ul>
+<li>持久化状态转换：例如在事务里以任务 ID、当前 attempt、RUNNING 状态为条件更新，只有影响行数为 1 才接受结果；并记录事件 ID，识别重复投递。另一个修改者同时更新时，不能靠先查后写。</li>
+<li>绑定实际确认内容：预览版本必须是不可变内容的引用。确认接口从服务端读取用户身份及当前版本，执行前重新校验内容哈希、权限和审批有效期。不能接受模型自报的确认。</li>
+<li>处理真实副作用：超时不证明工具未成功。练习只覆盖只读结果的晚到；涉及发布等写入，应先查真实业务状态，使用稳定幂等键和对账。数据库状态保护与外部副作用的去重是不同问题。</li>
+<li>真正的验收：模拟两个并发回调、进程重启以及响应丢失，检查持久化结果与下游真实记录。上面的不可变对象练习没有证明事务原子性或崩溃恢复。</li>
+</ul>
+<h2 id="上下文不是唯一的状态存储">上下文不是唯一的状态存储</h2>
+<p>一个查询工具返回几千条书目，不必把每条都塞给模型。保存原始结果，用受权限约束的 resultId 和版本引用它；给模型保留摘要（总条数、筛选条件、遗漏范围、关键证据及引用）、当前目标、禁止事项和流程进度。预览是否已通过、当前 attempt 等仍读取服务端权威状态。如果必须再次查询，只读分页比重复把整个工具返回放入 Prompt 更易控量。摘要截断了关键限制，不能靠“模型应该记得”兜底。</p>
+<h2 id="面试自测-四个回答">面试自测：四个回答</h2>
+<p><strong>1. 工具超时、重复或乱序回调，怎么处理？</strong> 先区分只读与写入、可重试错误与确定性错误。为每次尝试设截止时间和编号，状态转换时同时校验当前编号及状态；成功结果仅接受一次。对不确定的写入结果，先查询业务状态再决定是否重试，幂等键绑定原业务意图。</p>
+<p><strong>2. 为什么工具大结果只传引用？</strong> 降低上下文长度与误读风险，并允许按需分页读取。摘要保留来源版本、筛选条件、关键证据和剩余约束。引用只能由具备相应访问权限的工具解析，不能把引用 ID 当作访问凭据。</p>
+<p><strong>3. Agent 响应慢如何定位？</strong> 用同一 runId 串起排队、模型请求和首 delta、工具开始结束、下一次模型调用、最终结果等时间戳；跨服务看 trace span，区分串行耗时和并行关键路径。首条有用反馈与最终任务完成分开统计，再查成功率及 P95 延迟，而非只盯首 token。</p>
+<p><strong>4. Workflow 与 ReAct 怎么结合？</strong> 把必须经过的数据校验、确认、写入、最终验收固化为状态路径；将需要理解语义或探索未知信息的节点交给 Agent Loop。给动态节点约束工具范围、预算、停止条件；一旦返回结构化结果，再由确定性代码决定下一状态。两者并不互斥。</p>
+<p>延伸练习：在这个 Demo 的极小核心上加一个 <code>taskId</code>，创建两个任务且 attempt 都为 1，验证 A 的回调无法改变 B 的状态。再考虑状态如何持久化。先证明边界正确，再接真实模型和工具。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../rag/retrieval-notes.html"><small>上一篇</small>Elasticsearch 向量检索与 RAG 复盘</a><a href="../practice/agent-first-useful-feedback.html"><small>下一篇</small>Agent 慢，先量第一条有用反馈</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%BB%8E%E4%B8%80%E4%B8%AA%E4%BB%BB%E5%8A%A1%E5%BC%80%E5%A7%8B">从一个任务开始</a></li><li><a href="#%E6%8A%8A%E8%BF%90%E8%A1%8C%E6%8B%86%E5%BC%80%E7%9C%8B">把运行拆开看</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B">面试自测</a></li><li><a href="#%E5%85%88%E6%8A%8A-agent-loop-%E6%8B%86%E6%88%90%E8%83%BD%E6%A3%80%E6%9F%A5%E7%9A%84%E7%8A%B6%E6%80%81">先把 Agent Loop 拆成能检查的状态</a></li><li><a href="#10-%E5%88%86%E9%92%9F%E7%BB%83%E4%B9%A0-%E6%8A%8A%E4%B8%A4%E4%B8%AA%E7%89%88%E6%9C%AC%E6%A3%80%E6%9F%A5%E5%86%99%E6%88%90%E7%BA%AF-java">10 分钟练习：把两个版本检查写成纯 Java</a></li><li class=indent><a href="#%E4%BB%8E%E5%8D%95%E7%BA%BF%E7%A8%8B%E7%BB%83%E4%B9%A0%E5%88%B0%E7%94%9F%E4%BA%A7%E7%B3%BB%E7%BB%9F-%E8%BF%98%E5%B7%AE%E4%BB%80%E4%B9%88">从单线程练习到生产系统，还差什么？</a></li><li><a href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8D%E6%98%AF%E5%94%AF%E4%B8%80%E7%9A%84%E7%8A%B6%E6%80%81%E5%AD%98%E5%82%A8">上下文不是唯一的状态存储</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%87%AA%E6%B5%8B-%E5%9B%9B%E4%B8%AA%E5%9B%9E%E7%AD%94">面试自测：四个回答</a></li></ul></nav></aside></div>
 <footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
 <dialog id="search-dialog" aria-labelledby="search-title">
 <div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
