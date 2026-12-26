@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="一、 AI 编程的困境与 Vibe Coding 的局限 在 AI 辅助编程的早期，开发者通常直接在对话框中输入需求，例如：“帮我写一个用户登录页面”。这种模式在处理简单的单文件脚本时非常高效。然而，随着项目复杂度的提升， 直接对话生成代码">
-<title>SDD 规范驱动开发：从入门到工程化实践 · 从 Java 到 AI</title><link rel="stylesheet" href="../../site.css">
+<meta name="description" content="用虚构的 CSV 导出需求演示增量规格与回归门禁：新功能测试通过，为什么还要拦住发布？">
+<title>SDD 规范驱动开发：从入门到工程化实践 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
 <script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
 </head>
 <body><a class="skip" href="#main">跳到正文</a>
@@ -10,164 +13,174 @@
 <nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
 <a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
 <button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
-<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html" aria-current="page">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸numpy+pandas训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html" aria-current="page">SDD 规范驱动开发：从入门到工程化实践</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>SDD 规范驱动开发：从入门到工程化实践</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-ai-%E7%BC%96%E7%A8%8B%E7%9A%84%E5%9B%B0%E5%A2%83%E4%B8%8E-vibe-coding-%E7%9A%84%E5%B1%80%E9%99%90">一、 AI 编程的困境与 Vibe Coding 的局限</a></li><li><a href="#%E4%BA%8C-%E4%BB%80%E4%B9%88%E6%98%AF-sdd-%E8%A7%84%E6%A0%BC%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91">二、 什么是 SDD（规格驱动开发）？</a></li><li class=indent><a href="#sdd-%E6%A0%B8%E5%BF%83%E7%90%86%E5%BF%B5%E6%B5%81%E7%A8%8B%E5%9B%BE">🔄 SDD 核心理念流程图</a></li><li><a href="#%E4%B8%89-%E4%B8%BB%E6%B5%81%E5%B7%A5%E5%85%B7%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94-openspec-vs-spec-kit-vs-cursor-plan-mode">三、 主流工具横向对比：OpenSpec vs Spec-Kit vs Cursor Plan Mode</a></li><li class=indent><a href="#3-1-%E6%A0%B8%E5%BF%83%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94">3.1 核心差异对比</a></li><li class=indent><a href="#3-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4-openspec-%E6%9B%B4%E9%80%82%E5%90%88-%E6%88%90%E7%86%9F%E7%B3%BB%E7%BB%9F">3.2 为什么说 OpenSpec 更适合“成熟系统”？</a></li><li><a href="#%E5%9B%9B-openspec-%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97">四、 OpenSpec 工作流实战指南</a></li><li class=indent><a href="#4-1-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C-%E9%A1%B9%E7%9B%AE%E5%88%9D%E5%A7%8B%E5%8C%96">4.1 准备工作：项目初始化</a></li><li class=indent><a href="#4-2-%E5%BC%80%E5%8F%91%E9%97%AD%E7%8E%AF-%E4%BB%A5-%E6%96%B0%E5%A2%9E%E9%BB%91%E5%90%8D%E5%8D%95%E5%8A%9F%E8%83%BD-%E4%B8%BA%E4%BE%8B">4.2 开发闭环（以“新增黑名单功能”为例）</a></li><li class=indent><a href="#openspec-%E6%A0%B8%E5%BF%83%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC%E5%9B%BE">🔄 OpenSpec 核心指令流转图</a></li><li><a href="#%E4%BA%94-%E8%BF%9B%E9%98%B6-%E5%A6%82%E4%BD%95%E4%B8%BA-ai-%E5%BB%BA%E7%AB%8B-%E7%BB%9D%E5%AF%B9%E9%A2%86%E5%9F%9F">五、 进阶：如何为 AI 建立“绝对领域”？</a></li><li class=indent><a href="#1-%E7%BA%A6%E6%9D%9F%E5%B1%82-rules-%E5%91%8A%E8%AF%89-ai-%E7%A6%81%E6%AD%A2%E4%BB%80%E4%B9%88">1. 约束层（Rules）—— 告诉 AI“禁止什么”</a></li><li class=indent><a href="#2-%E7%A4%BA%E8%8C%83%E5%B1%82-templates-%E5%91%8A%E8%AF%89-ai-%E6%A0%87%E5%87%86%E4%BA%A7%E5%87%BA%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7">2. 示范层（Templates）—— 告诉 AI“标准产出长什么样”</a></li><li class=indent><a href="#3-%E8%A7%86%E8%A7%89%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%B1%82-mcp-%E7%9B%B4%E8%BF%9E-%E6%B6%88%E9%99%A4%E4%BF%A1%E6%81%AF%E6%96%AD%E5%B1%82">3. 视觉与接口层（MCP 直连）—— 消除信息断层</a></li><li><a href="#%E5%85%AD-%E7%BB%93%E8%AF%AD-%E5%BC%80%E5%8F%91%E8%80%85%E8%A7%92%E8%89%B2%E7%9A%84%E9%87%8D%E6%9E%84">六、 结语：开发者角色的重构</a></li></ul></details><article class="prose"><h2 id="一-ai-编程的困境与-vibe-coding-的局限">一、 AI 编程的困境与 Vibe Coding 的局限</h2>
-<p>在 AI 辅助编程的早期，开发者通常直接在对话框中输入需求，例如：“帮我写一个用户登录页面”。这种模式在处理简单的单文件脚本时非常高效。然而，随着项目复杂度的提升，<strong>直接对话生成代码</strong>的模式暴露出致命的缺陷：</p>
-<ol>
-<li><strong>AI 的“失忆症”</strong>：AI 的上下文窗口有限。当会话关闭或上下文过长时，AI 会忘记之前的架构决策，导致后续生成的代码风格突变，甚至推翻之前的设计。</li>
-<li><strong>缺乏全局视角（信息孤岛）</strong>：AI 无法自动感知团队的代码规范（Rules）、接口契约（API）或设计稿（UI）。它只能依靠“幻觉”或通用训练数据去盲猜你的意图。</li>
-<li><strong>“一条龙”执行的脆弱性</strong>：当一个复杂需求被一条 Prompt 直接触发时，如果 AI 在第一步（架构设计）理解错误，后续生成的所有代码都将是垃圾。人类想要干预或纠正的成本极高。</li>
-</ol>
-<p>面对这些问题，<strong>Vibe Coding（氛围编程）</strong> 提出了一种新理念：“先把你想要什么说清楚，再让 AI 动手写代码”。</p>
-<p>而 <strong>SDD（Specification Driven Development，规格驱动开发）</strong> 就是 Vibe Coding 理念在工程实践中的终极形态。</p>
-<hr/>
-<h2 id="二-什么是-sdd-规格驱动开发">二、 什么是 SDD（规格驱动开发）？</h2>
-<p>SDD 的核心哲学是：<strong>用结构化的规范和工作流，把 AI 的不确定性消除在执行之前。</strong></p>
-<p>在 SDD 模式下：</p>
-<ol>
-<li><strong>规格即真理源（Single Source of Truth）</strong>：需求、设计、测试标准不只存在于人的脑子里，而是物理落地为 Markdown 文件（Specs）。AI 写代码的唯一依据就是这些文档。</li>
-<li><strong>开发流程重塑</strong>：从“思考 -&gt; 直接写代码”，变为“提案 -&gt; 规格说明 -&gt; 技术设计 -&gt; 任务拆解 -&gt; 编码执行”。</li>
-<li><strong>AI 的角色转变</strong>：AI 不再是试图猜你心思的“魔法师”，而是变成了一个<strong>极度服从、无限耐心、但缺乏业务常识的“顶级外包执行者”</strong>。它严格按照你确认过的任务清单（tasks.md）逐一执行。</li>
-</ol>
-<h3 id="sdd-核心理念流程图">🔄 SDD 核心理念流程图</h3>
-<img alt="spec-workflow" decoding="async" loading="lazy" src="../../media/spec-workflow.png" width="500"/><hr/>
-<h2 id="三-主流工具横向对比-openspec-vs-spec-kit-vs-cursor-plan-mode">三、 主流工具横向对比：OpenSpec vs Spec-Kit vs Cursor Plan Mode</h2>
-<p>目前市面上支持 SDD 理念的工具主要分为三类，它们在“规范的持久化”和“对成熟项目的友好度”上有着本质区别。</p>
-<h3 id="3-1-核心差异对比">3.1 核心差异对比</h3>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html" aria-current="page">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="agent-progressive-tool-discovery.html">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li><li><a href="agent-refactor-decision.html">Agent 重构该不该换 Python？先算每个有效任务的成本</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html" aria-current="page">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="agent-progressive-tool-discovery.html">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li><li><a href="agent-refactor-decision.html">Agent 重构该不该换 Python？先算每个有效任务的成本</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>SDD 规范驱动开发：从入门到工程化实践</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-%E5%85%88%E6%8A%8A%E5%9B%9B%E7%B1%BB%E4%BF%A1%E6%81%AF%E5%88%86%E5%BC%80">一、先把四类信息分开</a></li><li><a href="#%E4%BA%8C-%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7-%E5%85%88%E7%9C%8B%E8%A6%81%E6%8C%81%E4%B9%85%E5%8C%96%E4%BB%80%E4%B9%88">二、选择工具：先看要持久化什么</a></li><li><a href="#%E4%B8%89-%E5%A2%9E%E9%87%8F%E8%A7%84%E6%A0%BC-%E6%96%B0%E9%9C%80%E6%B1%82%E4%B8%8D%E7%AD%89%E4%BA%8E%E5%AE%8C%E6%95%B4%E9%9C%80%E6%B1%82">三、增量规格：新需求不等于完整需求</a></li><li><a href="#%E5%9B%9B-%E4%BA%94%E5%88%86%E9%92%9F%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%BB%83%E4%B9%A0-%E6%96%B0%E7%9A%84%E6%B5%8B%E8%AF%95%E9%80%9A%E8%BF%87-%E6%97%A7%E8%A1%8C%E4%B8%BA%E9%80%80%E5%8C%96">四、五分钟可运行练习：新的测试通过，旧行为退化</a></li><li><a href="#%E4%BA%94-%E6%8A%8A%E8%A7%84%E8%8C%83%E4%BB%8E-markdown-%E6%8E%A5%E5%88%B0%E7%9C%9F%E5%AE%9E%E4%BA%A4%E4%BB%98">五、把规范从 Markdown 接到真实交付</a></li><li><a href="#%E5%85%AD-%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">六、面试追问</a></li></ul></details><article class="prose"><p>AI 帮忙写了一个导出功能。第一轮测试通过了，第二轮把导出上限从 100 改到 200，再隐藏邮箱字段。刚改完的两个功能都通过测试，旧的排序却没了。如果只检查本轮需求，就会漏掉这个回归。</p>
+<p><strong>SDD（Specification-Driven Development，规范驱动开发）</strong> 的价值不是要求 AI 写更多文档，而是将容易丢失的需求、设计决定和验收条件放进能审查、能版本化、能验证的工程产物里。</p>
+<h2 id="一-先把四类信息分开">一、先把四类信息分开</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th style="text-align:left">特性维度</th>
-<th style="text-align:left">Cursor Plan Mode (计划模式)</th>
-<th style="text-align:left">GitHub Spec-Kit</th>
-<th style="text-align:left">OpenSpec (开源生态)</th>
+<th>文档</th>
+<th>回答的问题</th>
+<th>例如</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>存在形态</strong></td>
-<td style="text-align:left">IDE 内置的暂态特性</td>
-<td style="text-align:left">存放在 <code>.specify/</code> 下的文档模板</td>
-<td style="text-align:left">存放在 <code>openspec/</code> 下的体系化框架</td>
+<td>提案（proposal）</td>
+<td>为什么改、改到什么范围？</td>
+<td>控制导出文件大小、减少不必要字段</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>状态持久化</strong></td>
-<td style="text-align:left">❌ 仅存在于内存中，重启即丢失</td>
-<td style="text-align:left">✅ 留存文档，但缺乏系统合并机制</td>
-<td style="text-align:left">✅ 强版本控制，支持 Delta 增量与归档</td>
+<td>规格（spec）</td>
+<td>哪些外部行为必须成立？</td>
+<td>上限 200、按 ID 升序、邮箱不输出</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>流程严谨度</strong></td>
-<td style="text-align:left">思考 -&gt; 执行 (单阶段)</td>
-<td style="text-align:left">宪章 -&gt; 规格 -&gt; 方案 -&gt; 任务</td>
-<td style="text-align:left">提案 -&gt; 设计 -&gt; 任务 -&gt; 编码 -&gt; 验证 -&gt; 归档</td>
+<td>设计（design）</td>
+<td>怎样实现、有哪些取舍？</td>
+<td>先排序再截断，用 CSV 库序列化</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>执行可控性</strong></td>
-<td style="text-align:left">人工干预难，一错到底</td>
-<td style="text-align:left">依赖手动勾选任务状态</td>
-<td style="text-align:left"><code>/opsx:apply</code> 自动按复选框执行，支持断点续传</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>对成熟老项目的友好度</strong></td>
-<td style="text-align:left">高（即扫即改）</td>
-<td style="text-align:left">低（要求一次性写全架构）</td>
-<td style="text-align:left"><strong>极高（独创 Delta Spec 增量架构）</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong>最佳适用场景</strong></td>
-<td style="text-align:left">快速修Bug、探索性尝试</td>
-<td style="text-align:left">个人项目、从零开始的新项目</td>
-<td style="text-align:left"><strong>中大型工程、团队协作、核心系统重构</strong></td>
+<td>任务（tasks）</td>
+<td>怎么分步完成与检验？</td>
+<td>写回归测试、调整查询、运行整个测试组</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="3-2-为什么说-openspec-更适合-成熟系统">3.2 为什么说 OpenSpec 更适合“成熟系统”？</h3>
-<p>传统的文档驱动开发面临的最大挑战是“历史包袱”：一个运行了三年的老项目，你不可能为了用 AI 编程，先把几十万行代码的 Spec 全部补齐。</p>
-<p>OpenSpec 巧妙地用 <strong>“Delta Specs（增量规格）”</strong> 解决了这个问题：</p>
-<ol>
-<li>它允许你先针对<strong>本次要修改的小模块</strong>生成一份局部文档（存在 <code>openspec/changes/</code> 里）。</li>
-<li>开发完成后，通过 <code>/opsx:archive</code> 命令，自动将这份局部文档合并进主目录（<code>openspec/specs/</code>）。</li>
-<li>随着日常需求的不断迭代，系统的核心规范会被“蚂蚁搬家”似地一点点补全。这是一种<strong>对遗留系统零侵入、平滑过渡</strong>的架构设计。</li>
-</ol>
-<hr/>
-<h2 id="四-openspec-工作流实战指南">四、 OpenSpec 工作流实战指南</h2>
-<p>接下来，我们将以接入内部 <code>CodeFlicker</code> 插件为例，演示一个标准 SDD 开发闭环。</p>
-<h3 id="4-1-准备工作-项目初始化">4.1 准备工作：项目初始化</h3>
-<pre tabindex="0"><code class="language-bash"># 1. 全局安装支持 CodeFlicker 的 OpenSpec 版本
-# 请先查阅 OpenSpec 官方安装说明，再按本机支持的工具配置
+<p>需求写得清楚不等于实现一定正确。规格评审负责减少歧义，技术评审关注实现和风险，测试验证可观测的行为；三者不能相互替代。</p>
+<p><img alt="旧流程示意：意图澄清、行为契约、架构方案和任务拆分，再到代码执行" decoding="async" loading="lazy" src="../../media/spec-workflow.png"/></p>
+<p>对于代码拼写、局部样式等低风险问题，简短的目标和检查项可能已经足够；对于跨模块变更、接口协议和数据写入，需要更完整的规格与验收。</p>
+<h2 id="二-选择工具-先看要持久化什么">二、选择工具：先看要持久化什么</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>主要用途</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDE 计划模式</td>
+<td>先确认改动范围，再执行代码</td>
+<td>是否保存计划、如何恢复，以具体工具版本为准</td>
+</tr>
+<tr>
+<td>GitHub Spec Kit</td>
+<td>用规格、方案、任务组织开发</td>
+<td>不必为每个小改动强行引入完整流程</td>
+</tr>
+<tr>
+<td>OpenSpec</td>
+<td>以变更提案和增量规格组织演进</td>
+<td>归档前要审查变更和现有规范的冲突</td>
+</tr>
+</tbody>
+</table></div>
+<p>参考：<a href="https://github.com/Fission-AI/OpenSpec">OpenSpec 官方项目</a>、<a href="https://github.com/github/spec-kit">GitHub Spec Kit 官方项目</a>。命令、支持的编辑器和目录结构可能随版本变化，安装前查看当前官方文档。这里演示通用流程，不依赖某个编码助手。</p>
+<p>对多年演进的系统，不需要一开始就把几十万行代码的规范全部补齐。先从当前要改的模块补起，同时记录旧行为，逐步将已确认的增量规格合并回有效规格集。这就是增量规格适合存量工程的原因。</p>
+<h2 id="三-增量规格-新需求不等于完整需求">三、增量规格：新需求不等于完整需求</h2>
+<p>以下是一个完全虚构的图书目录 CSV 导出功能。其中 ID 唯一，标题和邮箱均是虚构数据。</p>
+<p>第一版：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>有效要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>可被标准 CSV 解析器读取，包含 id、title</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>返回至多 100 条；不足 100 条时完整返回</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>按数字 ID 升序排序后截断</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二版的变更：</p>
+<ul>
+<li>修改 R2：上限改为 200。</li>
+<li>新增 R4：导出列只能有 id、title，邮箱字段不得输出。</li>
+<li>R1、R3 未修改，仍然有效。</li>
+</ul>
+<p><img alt="规格 v1 将 R2 上限从 100 更新为 200，增加 R4 隐藏邮箱；R1 与 R3 保持有效；第二版门禁包括 R1、R2、R3、R4" decoding="async" loading="lazy" src="../../media/sdd-spec-version-regression.webp"/></p>
+<p><strong>本轮改动测试 = R2 + R4；第二版完整回归 = R1 + R2（新版）+ R3 + R4。</strong> 旧的 100 条上限已经被替代，不能同时把旧上限和新上限作为发布条件。对于撤销的要求也应标记状态，保留历史而不继续执行旧断言。</p>
+<h2 id="四-五分钟可运行练习-新的测试通过-旧行为退化">四、五分钟可运行练习：新的测试通过，旧行为退化</h2>
+<p>这段 Python 标准库实验模拟 Java 后端的独立验收测试。故意让候选实现使用输入顺序，验证只测试新增和修改项会漏掉旧排序。数据是虚构的，不使用真实邮箱或服务。</p>
+<pre tabindex="0"><code class="language-python">import csv
+import io
 
-# 2. 在你的业务项目根目录下执行初始化
-openspec init --tools codeflicker
+rows = [
+    {"id": i, "title": f"Book {i}", "email": f"book{i}@example.invalid"}
+    for i in range(205, 0, -1)
+]
+
+def export_books(items, *, fix_order):
+    selected = sorted(items, key=lambda x: x["id"]) if fix_order else items
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=["id", "title"],
+                            extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(selected[:200])
+    return out.getvalue()
+
+def verify(exporter):
+    text = exporter(rows)
+    reader = csv.DictReader(io.StringIO(text))
+    fields = reader.fieldnames or []
+    parsed = list(reader)
+    ids = [int(r["id"]) for r in parsed]
+
+    return {
+        "R1": {"id", "title"} &lt;= set(fields)
+              and all(r["title"] for r in parsed),
+        "R2": len(parsed) == 200
+              and len(list(csv.DictReader(io.StringIO(exporter(rows[:3]))))) == 3
+              and len(list(csv.DictReader(io.StringIO(exporter([]))))) == 0,
+        "R3": ids == list(range(1, 201)),
+        "R4": fields == ["id", "title"] and "@example.invalid" not in text,
+    }
+
+for label, fixed in [("candidate", False), ("fixed", True)]:
+    checks = verify(lambda items: export_books(items, fix_order=fixed))
+    changed_only = all(checks[r] for r in ("R2", "R4"))
+    full = all(checks.values())
+    print(label, checks, "changed_only:", changed_only, "full:", full)
+    assert changed_only and full == fixed
 </code></pre>
-<p>执行后，项目根目录会生成两个重要文件夹：</p>
-<ul>
-<li><code>.codeflicker/</code>：存放供 AI 读取的指令规则（Commands 和 Skills）。</li>
-<li><code>openspec/</code>：存放系统的规格文档。</li>
-</ul>
-<h3 id="4-2-开发闭环-以-新增黑名单功能-为例">4.2 开发闭环（以“新增黑名单功能”为例）</h3>
-<h4 id="阶段-1-提案与设计-propose">阶段 1：提案与设计 (Propose)</h4>
-<p>在 CodeFlicker 对话框中输入：</p>
-<pre tabindex="0"><code class="language-text">/opsx:propose 增加一个用户黑名单功能，支持在管理后台添加/移除黑名单，被拉黑的用户登录时提示"账号异常"
+<p>输出（实际运行）：</p>
+<pre tabindex="0"><code class="language-text">candidate {'R1': True, 'R2': True, 'R3': False, 'R4': True} changed_only: True full: False
+fixed {'R1': True, 'R2': True, 'R3': True, 'R4': True} changed_only: True full: True
 </code></pre>
-<p><strong>AI 的动作：</strong>
-AI 不会直接写代码！它会在 <code>openspec/changes/add-blacklist/</code> 目录下生成四个核心文件：</p>
+<p>候选实现只通过本轮变化的两个测试，完整回归却拒绝它；修复排序后四项都通过。测试检查的是最终导出文件，不读取函数内部变量，所以可以替换成 Java HTTP 接口返回的 CSV。实际服务还应补上转义字符、权限、分页一致性、重复 ID、并发数据变更和大数据量等测试。这里没有运行真实服务，也不能证明所有邮箱泄漏路径均被拦截。</p>
+<h2 id="五-把规范从-markdown-接到真实交付">五、把规范从 Markdown 接到真实交付</h2>
+<p>可以用任意支持版本控制的工程流程：</p>
+<ol>
+<li><strong>提出变更</strong>：列清楚目标、影响范围及不改的行为。遗留系统先从真实回归样例提取现有行为，不把历史缺陷误当作需求。</li>
+<li><strong>审查设计</strong>：核对 API 契约、数据、权限、失败与恢复；必要时让负责人明确未决问题。</li>
+<li><strong>执行任务</strong>：每个任务关联一个需求 ID。代码改完不是自动完成，至少要有相关测试结果。</li>
+<li><strong>独立验收</strong>：用外部入口和最终产物检查有效规格，保留失败样例与证据。不能让执行者为了通过验收而随意删除测试。</li>
+<li><strong>归档</strong>：仅在验收通过后，把确认的规格变更纳入主规格。保存代码与规格版本，方便重启、回滚和追溯。</li>
+</ol>
+<p>还可分三层降低 AI 执行偏差：</p>
 <ul>
-<li><code>proposal.md</code>：需求背景。</li>
-<li><code>specs/</code>：本次需求涉及的行为说明（Given/When/Then 格式）。</li>
-<li><code>design.md</code>：它打算用什么表结构、建什么接口。</li>
-<li><code>tasks.md</code>：详细的代码修改步骤（带 <code>[ ]</code> 复选框）。</li>
+<li>规则层：命名、依赖约束和安全边界。安全权限应由运行时执行，而不是仅靠文档。</li>
+<li>示例层：提供已经验证的 CRUD、接口和测试模板，减少重复解释。</li>
+<li>接口层：让编码助手在授权范围内读取真实 API Schema、公开需求文档；读取接口不等于自动理解业务，仍要验证。</li>
 </ul>
-<p><strong>人类的动作（关键！）：</strong>
-打开这些 Markdown 文件进行 Review。如果发现 AI 想用 Redis 存黑名单，但你希望存 MySQL，直接在 <code>design.md</code> 和 <code>tasks.md</code> 里把字改掉。</p>
-<h4 id="阶段-2-执行编码-apply">阶段 2：执行编码 (Apply)</h4>
-<p>当你确认任务清单无误后，对 AI 输入：</p>
-<pre tabindex="0"><code class="language-text">/opsx:apply
-</code></pre>
-<p><strong>AI 的动作：</strong>
-AI 化身为“顶级外包”，它会打开 <code>tasks.md</code>，看到第一步 <code>[ ] 创建 UserBlacklist 实体类</code>，去写代码。写完后把 <code>[ ]</code> 改为 <code>[x]</code>，然后接着做第二步。
-如果中间遇到了编译错误，你只需修复错误，再次输入 <code>/opsx:apply</code>，AI 会从上一个没打勾的地方<strong>断点续传</strong>。</p>
-<h4 id="阶段-3-验证与沉淀-verify-archive">阶段 3：验证与沉淀 (Verify &amp; Archive)</h4>
-<p>功能测试跑通后，输入：</p>
-<pre tabindex="0"><code class="language-text">/opsx:verify
-</code></pre>
-<p>让 AI 检查代码是否完全实现了最初在 <code>specs/</code> 中约定的逻辑。</p>
-<p>确认无误后，输入终结指令：</p>
-<pre tabindex="0"><code class="language-text">/opsx:archive
-</code></pre>
-<p><strong>AI 的动作：</strong>
-将 <code>changes/add-blacklist/</code> 目录从“开发中”移入“归档区”，同时将此次黑名单的规范<strong>合并</strong>到系统主目录 <code>openspec/specs/</code> 中。从此，你的系统又多了一份永远最新的“说明书”。</p>
-<h3 id="openspec-核心指令流转图">🔄 OpenSpec 核心指令流转图</h3>
-<img alt="openspec" decoding="async" loading="lazy" src="../../media/openspec.png" width="600"/><hr/>
-<h2 id="五-进阶-如何为-ai-建立-绝对领域">五、 进阶：如何为 AI 建立“绝对领域”？</h2>
-<p>根据得物、淘特等大厂的落地经验，如果只用 OpenSpec，AI 依然可能在代码细节上写得不够“地道”。我们需要配合<strong>三层规范体系</strong>，建立 AI 的执行护城河：</p>
-<h3 id="1-约束层-rules-告诉-ai-禁止什么">1. 约束层（Rules）—— 告诉 AI“禁止什么”</h3>
-<p>在项目的根目录下建立规范文档（如 <code>.codeflicker/rules/</code>），明确底线。</p>
-<ul>
-<li><strong>示例</strong>：禁止使用 <code>any</code> 类型；接口命名必须是 <code>fetchXxxApi</code>；样式必须使用 Tailwind。</li>
-</ul>
-<h3 id="2-示范层-templates-告诉-ai-标准产出长什么样">2. 示范层（Templates）—— 告诉 AI“标准产出长什么样”</h3>
-<p>AI 极度擅长“照猫画虎”。在项目里留几个标准的模板文件（如标准的 CRUD 表格、标准表单）。</p>
-<ul>
-<li><strong>应用</strong>：在 <code>/opsx:propose</code> 时，你可以加上一句：“请参考 <code>templates/pro-table.tsx</code> 来设计本次的新列表页”。这样生成的代码将具备极高的一致性。</li>
-</ul>
-<h3 id="3-视觉与接口层-mcp-直连-消除信息断层">3. 视觉与接口层（MCP 直连）—— 消除信息断层</h3>
-<p>AI 经常因为不知道后端接口长什么样而瞎编 Mock 数据。引入 MCP（模型上下文协议）工具是破局点：</p>
-<ul>
-<li>配置能够读取 Swagger/YApi 接口文档的 MCP 工具。</li>
-<li>配置能够读取飞书产品 PRD 的 MCP 工具。</li>
-<li><strong>终极形态</strong>：在写代码前，AI 已经通过 MCP 拉取了最真实的后端入参，写出来的类型定义 100% 准确，实现<strong>零联调返工</strong>。</li>
-</ul>
-<hr/>
-<h2 id="六-结语-开发者角色的重构">六、 结语：开发者角色的重构</h2>
-<p>接入 SDD 规范后，我们必须要转变一个观念：<strong>AI Coding 不仅仅是用 AI 自动生成代码，而是用结构化的规范把不确定性消除在执行之前。</strong></p>
-<p>你的角色将发生以下重构：</p>
-<ul>
-<li><strong>从“代码执行者” 变为 “系统规划师”</strong>：能写出让 AI 可靠执行的规范（Spec），其价值远高于亲手写出同等功能的代码。</li>
-<li><strong>质量前置</strong>：传统的 Code Review 发生在代码写完后（成本高），现在转移到了 <strong>Spec Review</strong> 阶段。只要大方向（design.md）是对的，AI 产出的代码下限就不会低。</li>
-</ul>
-<p><strong>选择建议</strong>：
-对于修改拼写、调整间距等<strong>小颗粒需求</strong>，直接使用 Cursor Chat 即扫即改；但对于<strong>核心逻辑重构、复杂业务新模块</strong>，必须强制走 <code>/opsx:propose</code> 的 SDD 闭环，这是保证工程质量在 AI 时代不腐化的唯一出路。</p>
-</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="../agent/java-agent.html"><small>上一篇</small>用 Java 做 Agent 的实践提纲</a><span></span></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-ai-%E7%BC%96%E7%A8%8B%E7%9A%84%E5%9B%B0%E5%A2%83%E4%B8%8E-vibe-coding-%E7%9A%84%E5%B1%80%E9%99%90">一、 AI 编程的困境与 Vibe Coding 的局限</a></li><li><a href="#%E4%BA%8C-%E4%BB%80%E4%B9%88%E6%98%AF-sdd-%E8%A7%84%E6%A0%BC%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91">二、 什么是 SDD（规格驱动开发）？</a></li><li class=indent><a href="#sdd-%E6%A0%B8%E5%BF%83%E7%90%86%E5%BF%B5%E6%B5%81%E7%A8%8B%E5%9B%BE">🔄 SDD 核心理念流程图</a></li><li><a href="#%E4%B8%89-%E4%B8%BB%E6%B5%81%E5%B7%A5%E5%85%B7%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94-openspec-vs-spec-kit-vs-cursor-plan-mode">三、 主流工具横向对比：OpenSpec vs Spec-Kit vs Cursor Plan Mode</a></li><li class=indent><a href="#3-1-%E6%A0%B8%E5%BF%83%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94">3.1 核心差异对比</a></li><li class=indent><a href="#3-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4-openspec-%E6%9B%B4%E9%80%82%E5%90%88-%E6%88%90%E7%86%9F%E7%B3%BB%E7%BB%9F">3.2 为什么说 OpenSpec 更适合“成熟系统”？</a></li><li><a href="#%E5%9B%9B-openspec-%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97">四、 OpenSpec 工作流实战指南</a></li><li class=indent><a href="#4-1-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C-%E9%A1%B9%E7%9B%AE%E5%88%9D%E5%A7%8B%E5%8C%96">4.1 准备工作：项目初始化</a></li><li class=indent><a href="#4-2-%E5%BC%80%E5%8F%91%E9%97%AD%E7%8E%AF-%E4%BB%A5-%E6%96%B0%E5%A2%9E%E9%BB%91%E5%90%8D%E5%8D%95%E5%8A%9F%E8%83%BD-%E4%B8%BA%E4%BE%8B">4.2 开发闭环（以“新增黑名单功能”为例）</a></li><li class=indent><a href="#openspec-%E6%A0%B8%E5%BF%83%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC%E5%9B%BE">🔄 OpenSpec 核心指令流转图</a></li><li><a href="#%E4%BA%94-%E8%BF%9B%E9%98%B6-%E5%A6%82%E4%BD%95%E4%B8%BA-ai-%E5%BB%BA%E7%AB%8B-%E7%BB%9D%E5%AF%B9%E9%A2%86%E5%9F%9F">五、 进阶：如何为 AI 建立“绝对领域”？</a></li><li class=indent><a href="#1-%E7%BA%A6%E6%9D%9F%E5%B1%82-rules-%E5%91%8A%E8%AF%89-ai-%E7%A6%81%E6%AD%A2%E4%BB%80%E4%B9%88">1. 约束层（Rules）—— 告诉 AI“禁止什么”</a></li><li class=indent><a href="#2-%E7%A4%BA%E8%8C%83%E5%B1%82-templates-%E5%91%8A%E8%AF%89-ai-%E6%A0%87%E5%87%86%E4%BA%A7%E5%87%BA%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7">2. 示范层（Templates）—— 告诉 AI“标准产出长什么样”</a></li><li class=indent><a href="#3-%E8%A7%86%E8%A7%89%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%B1%82-mcp-%E7%9B%B4%E8%BF%9E-%E6%B6%88%E9%99%A4%E4%BF%A1%E6%81%AF%E6%96%AD%E5%B1%82">3. 视觉与接口层（MCP 直连）—— 消除信息断层</a></li><li><a href="#%E5%85%AD-%E7%BB%93%E8%AF%AD-%E5%BC%80%E5%8F%91%E8%80%85%E8%A7%92%E8%89%B2%E7%9A%84%E9%87%8D%E6%9E%84">六、 结语：开发者角色的重构</a></li></ul></nav></aside></div>
+<h2 id="六-面试追问">六、面试追问</h2>
+<p><strong>Q：SDD 和 TDD 有什么区别？</strong> SDD 先持久化目标行为、设计约束和验收范围，TDD 用失败测试、实现、重构逐步交付行为。可以结合：把规格中的 Given/When/Then 场景转成测试。只有规格说明，没有可执行验证，不等于 TDD。</p>
+<p><strong>Q：为什么不能只测这次改动？</strong> 新增、修改和未修改的需求都可能因为同一段代码变更受到影响。要根据依赖范围选择回归，同时对被替代的旧规格更新或停用测试。</p>
+<p><strong>Q：AI 能否自行判断任务完成并归档？</strong> 可以辅助整理证据，但不能把模型自评当作唯一验收标准。发布门禁读取可信测试结果、权限与业务副作用；对于高风险操作还要有独立审批。</p>
+<p>相关实践：<a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a>；<a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a>。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="json-keyed-snapshot-diff.html"><small>上一篇</small>两份 JSON 不一样，先区分缺失、别名和真正的值变化</a><a href="agent-progressive-tool-discovery.html"><small>下一篇</small>Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-%E5%85%88%E6%8A%8A%E5%9B%9B%E7%B1%BB%E4%BF%A1%E6%81%AF%E5%88%86%E5%BC%80">一、先把四类信息分开</a></li><li><a href="#%E4%BA%8C-%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7-%E5%85%88%E7%9C%8B%E8%A6%81%E6%8C%81%E4%B9%85%E5%8C%96%E4%BB%80%E4%B9%88">二、选择工具：先看要持久化什么</a></li><li><a href="#%E4%B8%89-%E5%A2%9E%E9%87%8F%E8%A7%84%E6%A0%BC-%E6%96%B0%E9%9C%80%E6%B1%82%E4%B8%8D%E7%AD%89%E4%BA%8E%E5%AE%8C%E6%95%B4%E9%9C%80%E6%B1%82">三、增量规格：新需求不等于完整需求</a></li><li><a href="#%E5%9B%9B-%E4%BA%94%E5%88%86%E9%92%9F%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%BB%83%E4%B9%A0-%E6%96%B0%E7%9A%84%E6%B5%8B%E8%AF%95%E9%80%9A%E8%BF%87-%E6%97%A7%E8%A1%8C%E4%B8%BA%E9%80%80%E5%8C%96">四、五分钟可运行练习：新的测试通过，旧行为退化</a></li><li><a href="#%E4%BA%94-%E6%8A%8A%E8%A7%84%E8%8C%83%E4%BB%8E-markdown-%E6%8E%A5%E5%88%B0%E7%9C%9F%E5%AE%9E%E4%BA%A4%E4%BB%98">五、把规范从 Markdown 接到真实交付</a></li><li><a href="#%E5%85%AD-%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">六、面试追问</a></li></ul></nav></aside></div>
 <footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
 <dialog id="search-dialog" aria-labelledby="search-title">
 <div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
