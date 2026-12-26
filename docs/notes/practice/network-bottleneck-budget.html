@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用同一组虚构的请求、模型权重和往返延迟，区分局域网带宽、跨网瓶颈与串行调用等待。">
+<title>AI 服务慢，升级万兆网卡有用吗？先算传输预算 · 从 Java 到 AI</title>
+<link rel="icon" sizes="any" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js" data-index="../../search-index.js" data-root="../../index.html"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="top-inner"><a href="../../index.html" class="brand">从 Java 到 AI</a>
+<nav class="primary" aria-label="主导航"><a href="../../start.html" class="top-link selected">学习路线</a>
+<a href="../../projects.html" class="top-link">项目</a><a href="../../about.html" class="top-link">关于我</a></nav>
+<button type="button" class="search-button" data-search aria-label="搜索笔记"><span class="glass" aria-hidden="true"></span><span>搜索</span><kbd>⌘ K</kbd></button></div></header>
+<details class="mobile-contents"><summary>学习目录</summary><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="agent-progressive-tool-discovery.html">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li><li><a href="agent-refactor-decision.html">Agent 重构该不该换 Python？先算每个有效任务的成本</a></li><li><a href="network-bottleneck-budget.html" aria-current="page">AI 服务慢，升级万兆网卡有用吗？先算传输预算</a></li></ul></details></nav></details><div class="reading-layout"><aside class="sidebar"><p class="aside-title">学习目录</p><nav aria-label="学习目录"><details><summary><a href="../../start.html" class="chapter-label">转型路线</a></summary><ul><li><a href="../start/progress.html">学到哪了，以及下一步怎么走</a></li><li><a href="../start/interview.html">面试怎么复盘这条路线</a></li><li><a href="../start/Java%20%E7%A8%8B%E5%BA%8F%E5%91%98%20AI%20%E8%BD%AC%E5%9E%8B%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%EF%BC%88%E6%9C%80%E7%BB%88%E7%89%88%EF%BC%89.html">Java 程序员 AI 转型学习路线（最终定稿）</a></li></ul></details><details><summary><a href="../../python.html" class="chapter-label">Python 与数据处理</a></summary><ul><li><a href="../python/numpy-100%20%E7%AC%AC%201-23%20%E9%A2%98%20%E5%A4%8D%E7%9B%98%E7%AC%94%E8%AE%B0.html">numpy-100 第 1-23 题 · 复盘笔记</a></li><li><a href="../python/numpy_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Numpy 读码速查（基于 100 题提炼）</a></li><li><a href="../python/pandas_%E8%AF%BB%E7%A0%81%E9%80%9F%E6%9F%A5.html">Pandas 读码速查（基于 pandas_exercises 11 章 27 个数据集提炼）</a></li><li><a href="../python/%E5%92%8C%E9%B2%B8numpy%2Bpandas%E8%AE%AD%E7%BB%83%E8%90%A5%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">和鲸 NumPy + Pandas 训练营复习笔记</a></li></ul></details><details><summary><a href="../../math.html" class="chapter-label">数学与机器学习</a></summary><ul><li><a href="../math/%E7%AC%AC1-5%E7%AB%A0%20%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0.html">第 1-5 章：机器学习基础复习</a></li><li><a href="../math/%E7%AC%AC6-10%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9E%8B%E6%80%BB%E7%BB%93.html">参数化模型总结：从线性模型到深度学习</a></li><li><a href="../math/%E7%AC%AC6%E7%AB%A0%20%E9%80%BB%E8%BE%91%E6%96%AF%E8%B0%9B%E5%9B%9E%E5%BD%92%EF%BC%88Logistic%20Regression%EF%BC%89%E6%80%BB%E7%BB%93.html">第6章 逻辑斯谛回归（Logistic Regression）</a></li><li><a href="../math/%E7%AC%AC7%E7%AB%A0%20%E5%8F%8C%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.html">双线性模型（Bilinear Model）</a></li><li><a href="../math/%E7%AC%AC11%E7%AB%A0%20%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%20SVM.html">第 11 章 支持向量机 SVM</a></li></ul></details><details><summary><a href="../../deep-learning.html" class="chapter-label">深度学习</a></summary><ul><li><a href="../deep-learning/%E7%AC%AC8%E7%AB%A0%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">神经网络基础与 MLP</a></li><li><a href="../deep-learning/%E7%AC%AC9%E7%AB%A0%20%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88CNN%EF%BC%89.html">第9章 卷积神经网络（CNN）</a></li><li><a href="../deep-learning/%E7%AC%AC10%E7%AB%A0%20%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88RNN%EF%BC%89.html">第10章 循环神经网络（RNN）</a></li></ul></details><details><summary><a href="../../llm.html" class="chapter-label">NLP 与大模型</a></summary><ul><li><a href="../llm/transformer.html">Transformer 从输入到输出</a></li><li><a href="../llm/rope-kv-cache.html">RoPE、GQA 与 KV Cache</a></li><li><a href="../llm/happy-llm-chapter-five.html">Happy-LLM 第五章怎么学</a></li><li><a href="../llm/finetuning.html">大模型实战取舍与微调验证</a></li></ul></details><details><summary><a href="../../rag.html" class="chapter-label">Embedding 与 RAG</a></summary><ul><li><a href="../rag/retrieval-notes.html">Elasticsearch 向量检索与 RAG 复盘</a></li></ul></details><details><summary><a href="../../agent.html" class="chapter-label">Agent 与工程化</a></summary><ul><li><a href="../agent/java-agent.html">用 Java 做 Agent 的实践提纲</a></li></ul></details><details open><summary><a href="../../practice.html" class="chapter-label">工程实践</a></summary><ul><li><a href="agent-first-useful-feedback.html">Agent 慢，先量第一条有用反馈</a></li><li><a href="agent-memory-restart-test.html">Agent 说「记住了」，重启后怎么验？</a></li><li><a href="python-java-row-parity.html">Python 迁到 Java，准确率一样不代表行为一样</a></li><li><a href="remote-inference-service-boundary.html">把 GPU 做成服务：开发机真的借到了显卡吗？</a></li><li><a href="model-memory-pressure-swap-rate.html">模型加载后内存快满了，为什么系统还不一定卡？</a></li><li><a href="agent-workflow-real-entry-tests.html">为什么单测全绿，Agent 任务还是跑不通？</a></li><li><a href="classifier-candidate-coverage.html">分类准确率卡住了，先查正确答案有没有进候选</a></li><li><a href="json-keyed-snapshot-diff.html">两份 JSON 不一样，先区分缺失、别名和真正的值变化</a></li><li><a href="SDD%E8%A7%84%E8%8C%83%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E8%B7%B5.html">SDD 规范驱动开发：从入门到工程化实践</a></li><li><a href="agent-progressive-tool-discovery.html">Agent 工具越多越难选？试试按需加载，但不要把它当权限控制</a></li><li><a href="agent-refactor-decision.html">Agent 重构该不该换 Python？先算每个有效任务的成本</a></li><li><a href="network-bottleneck-budget.html" aria-current="page">AI 服务慢，升级万兆网卡有用吗？先算传输预算</a></li></ul></details></nav></aside><main id="main" class="reading-content"><div class="crumb"><a href="../../index.html">首页</a> / <a href="../../practice.html">工程实践</a></div><h1>AI 服务慢，升级万兆网卡有用吗？先算传输预算</h1><details class="mobile-page-toc"><summary>本页目录</summary><ul><li><a href="#%E4%B8%80-%E7%BD%91%E5%8D%A1%E9%80%9F%E7%8E%87%E4%B8%8D%E6%98%AF%E7%AB%AF%E5%88%B0%E7%AB%AF%E9%80%9F%E7%8E%87">一、网卡速率不是端到端速率</a></li><li><a href="#%E4%BA%8C-%E5%B8%A6%E5%AE%BD%E5%A4%9F%E4%BA%86-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B0%8F%E8%AF%B7%E6%B1%82%E4%BB%8D%E7%84%B6%E6%85%A2">二、带宽够了，为什么小请求仍然慢？</a></li><li><a href="#%E4%B8%89-%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E9%A2%84%E7%AE%97%E8%AE%A1%E7%AE%97%E5%99%A8">三、一个可运行的预算计算器</a></li><li><a href="#%E5%9B%9B-%E5%AE%9E%E9%99%85%E6%8E%92%E6%9F%A5%E6%97%B6%E8%AE%B0%E5%BD%95%E4%BB%80%E4%B9%88">四、实际排查时记录什么</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">面试追问</a></li></ul></details><article class="prose"><p>假设 Java 应用与模型服务分别部署在两台机器上。模型推理慢时，换更快的网卡是否值得？先区分三件事：传输多少数据、经过哪条链路，以及请求要等待多少次往返。它们不一定是同一个瓶颈。</p>
+<h2 id="一-网卡速率不是端到端速率">一、网卡速率不是端到端速率</h2>
+<p>网口标称 2.5 Gbit/s，按十进制单位换算就是 312.5 MB/s；10 Gbit/s 则是 1250 MB/s。这是理论上限，不是文件复制实测速率。链路还有协议开销、磁盘读写、共享流量、拥塞等限制。</p>
+<p>假设发送端网口是 10 Gbit/s，但路径里还有一段 2.5 Gbit/s 链路，那么仅从这两段来看，端到端吞吐上限仍是 2.5 Gbit/s。再假设跨网发送方向只能利用 20 Mbit/s，升级两端局域网网卡也不会改变那一段的上限。上传和下载方向要分开考虑。</p>
+<p>用最乐观的单向传输预算：</p>
+<p><code>传输时间（秒） = 数据量（MB） × 8 / 路径瓶颈（Mbit/s）</code></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>虚构数据量</th>
+<th style="text-align:right">路径上限 2.5 Gbit/s</th>
+<th style="text-align:right">路径上限 10 Gbit/s</th>
+<th style="text-align:right">路径上限 20 Mbit/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 MB 请求</td>
+<td style="text-align:right">0.0064 秒</td>
+<td style="text-align:right">0.0016 秒</td>
+<td style="text-align:right">0.8 秒</td>
+</tr>
+<tr>
+<td>200 MB 媒体输入</td>
+<td style="text-align:right">0.64 秒</td>
+<td style="text-align:right">0.16 秒</td>
+<td style="text-align:right">80 秒</td>
+</tr>
+<tr>
+<td>20 GB 权重文件</td>
+<td style="text-align:right">64 秒</td>
+<td style="text-align:right">16 秒</td>
+<td style="text-align:right">8000 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里使用 MB=1,000,000 字节、GB=1000 MB，忽略开销。权重文件只在确实需要从远端存储加载或迁移时才产生这笔传输成本；热模型已经在推理机内存里时，每个请求并不需要搬运权重。</p>
+<h2 id="二-带宽够了-为什么小请求仍然慢">二、带宽够了，为什么小请求仍然慢？</h2>
+<p>假设每个工具请求携带 100 KB 输入、100 KB 输出，十次调用必须串行完成。为便于比较，假设连接已建立、总往返时间 RTT 为 80 ms、每次服务计算耗时 20 ms，串行且没有重叠。</p>
+<p>在 2.5 Gbit/s 的路径上，单次传输只需约 0.64 ms，但每次仍要支付 80 ms 往返时间和 20 ms 服务时间。把网口升级到 10 Gbit/s，对十次串行请求只能节省约 4.8 ms。若十个请求相互独立，且服务端支持批量处理，可以一次提交；即使计算仍然串行，总的往返等待也能减少。若后一步依赖前一步结果，则不能直接合并。</p>
+<p>这解释了为什么在 Agent 里，减少不必要的串行工具调用有时比升级网卡更值得优先考虑。批量查询也不是越大越好：还要检查权限、失败后的重试粒度、请求体大小和队列压力。</p>
+<h2 id="三-一个可运行的预算计算器">三、一个可运行的预算计算器</h2>
+<p>以下 Python 脚本只做数值计算，没有网络传输，也没有运行模型。每个数据量、带宽、时延都是假设值；实际 P95 需要真实测量。</p>
+<pre tabindex="0"><code class="language-python">def transfer_s(mb, mbps):
+    return mb * 8 / mbps
+
+def request_s(calls, calls_per_round, mbps):
+    assert calls % calls_per_round == 0
+    rounds = calls // calls_per_round
+    # 每项共 0.2 MB 双向数据，RTT 0.08s，
+    # 计算 0.02s；假设相同双向上限且无阶段重叠。
+    return (rounds * 0.08 + calls * 0.02
+            + transfer_s(calls * 0.2, mbps))
+
+for size in (2, 200, 20_000):
+    print(size, [round(transfer_s(size, rate), 4)
+                 for rate in (2500, 10000, 20)])
+
+slow = request_s(10, 1, 2500)
+fast = request_s(10, 1, 10000)
+batch = request_s(10, 10, 2500)
+print(f"serial-2.5G: {slow:.4f}s")
+print(f"serial-10G:  {fast:.4f}s")
+print(f"batch-2.5G:  {batch:.4f}s")
+assert abs((slow - fast) - 0.0048) &lt; 1e-9
+assert abs((slow - batch) - 0.72) &lt; 1e-9
+</code></pre>
+<p>运行后的输出：</p>
+<pre tabindex="0"><code class="language-text">2 [0.0064, 0.0016, 0.8]
+200 [0.64, 0.16, 80.0]
+20000 [64.0, 16.0, 8000.0]
+serial-2.5G: 1.0064s
+serial-10G:  1.0016s
+batch-2.5G:  0.2864s
+</code></pre>
+<p>在这组假设下，升级网口节约 4.8 ms，减少 9 次往返节约 720 ms。它不是批量 API 的真实跑分，也没有包含批量构造、排队、并行计算、TCP 慢启动等其他影响。</p>
+<h2 id="四-实际排查时记录什么">四、实际排查时记录什么</h2>
+<p>先维持同一个模型版本、请求内容和并发数，重复运行对照请求：</p>
+<ul>
+<li>在经过授权的网络两端单独测各方向可用吞吐和 RTT，不把网卡标称速度当成结果。</li>
+<li>区分冷模型载入、热模型推理、大文件上传、小文本调用；保持连接复用策略一致。</li>
+<li>在应用及推理服务分别记录传输字节数、排队、计算、首次有效响应与完整结果时间。不同计时边界不要直接相加。</li>
+<li>分离顺序依赖调用与独立查询；批量方案以相同结果、权限和失败处理语义验收，再比较 P50/P95 与错误率。</li>
+</ul>
+<p>如果需要先验证远端是否真的承担模型推理，可参考<a href="remote-inference-service-boundary.html">把 GPU 做成服务</a>。</p>
+<h2 id="面试追问">面试追问</h2>
+<p><strong>为什么万兆局域网不一定能让远程 Agent 更快？</strong> 因为端到端吞吐受路径瓶颈限制，小请求还可能主要在等待 RTT、排队或计算；换网卡不必然减少任何一个阶段的等待。</p>
+<p><strong>如何验证优化收益？</strong> 用相同任务与模型做控制变量实验，同时观察请求字节数、调用轮数、分阶段耗时和成功率。串行依赖不能靠简单批量化消除，别用破坏正确性换低延迟。</p>
+</article><nav class="pagination" aria-label="上一篇和下一篇"><a href="agent-refactor-decision.html"><small>上一篇</small>Agent 重构该不该换 Python？先算每个有效任务的成本</a><span></span></nav></main><aside class="right-rail"><nav class="article-toc" aria-label="本页目录"><p class="aside-title">本页目录</p><ul><li><a href="#%E4%B8%80-%E7%BD%91%E5%8D%A1%E9%80%9F%E7%8E%87%E4%B8%8D%E6%98%AF%E7%AB%AF%E5%88%B0%E7%AB%AF%E9%80%9F%E7%8E%87">一、网卡速率不是端到端速率</a></li><li><a href="#%E4%BA%8C-%E5%B8%A6%E5%AE%BD%E5%A4%9F%E4%BA%86-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B0%8F%E8%AF%B7%E6%B1%82%E4%BB%8D%E7%84%B6%E6%85%A2">二、带宽够了，为什么小请求仍然慢？</a></li><li><a href="#%E4%B8%89-%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E9%A2%84%E7%AE%97%E8%AE%A1%E7%AE%97%E5%99%A8">三、一个可运行的预算计算器</a></li><li><a href="#%E5%9B%9B-%E5%AE%9E%E9%99%85%E6%8E%92%E6%9F%A5%E6%97%B6%E8%AE%B0%E5%BD%95%E4%BB%80%E4%B9%88">四、实际排查时记录什么</a></li><li><a href="#%E9%9D%A2%E8%AF%95%E8%BF%BD%E9%97%AE">面试追问</a></li></ul></nav></aside></div>
+<footer class="footer"><div><a href="../../index.html">从 Java 到 AI</a><span>个人学习笔记 · 持续更新</span></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+<div class="search-dialog-inner"><div class="dialog-head"><h2 id="search-title">搜索笔记</h2><button type="button" data-close aria-label="关闭">×</button></div>
+<label class="sr-only" for="query">关键词</label><input id="query" type="search" placeholder="搜索 NumPy、CNN、Agent…" autocomplete="off">
+<p id="search-status" aria-live="polite"></p><ul id="search-results"></ul></div></dialog>
+</body></html>
